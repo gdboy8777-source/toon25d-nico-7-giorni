@@ -122,8 +122,9 @@ export function epShot(c: EpCtx): any {
   /* ----- bathroom mirror: foreground back-of-head + matched, mirrored reflection standing in the reflected room ----- */
   if (b.env === 'bagno_nico' && b.mirror) {
     const nd = Math.max(0.6, Math.min(1.2, dur / 4));
-    const real: P2 = [0, -2.35], refl: P2 = [0, -3.85];
-    const a: CamKey = {pos: [0.9 * side, 1.56, b.close ? 0.9 : 1.7], look: [0, 1.52, -3.8], fov: b.close ? 20 : 27};
+    const refl: P2 = [0, -3.85];
+    // camera = Nico's own eye line facing the mirror: the reflection is never hidden by a foreground head (physically correct POV)
+    const a: CamKey = {pos: [0.06 * side, 1.55, b.close ? -1.7 : -0.8], look: [0, 1.53, -3.85], fov: b.close ? 20 : 23};
     const shared = {seed, y: undefined as number | undefined};
     void shared; void nd;
     return {
@@ -131,7 +132,6 @@ export function epShot(c: EpCtx): any {
       cam: {a, b: c.pushed(a, c.push * 0.6), handheld: 0.25, dof: 40, focus: [{t: 0, p: [refl[0], 1.55, refl[1]]}]},
       actors: [
         c.subjActor(refl, {y: undefined, legs: false, flip: true, facing: -0.12 * side, ...hold, light: {shadeAmt: 0.22}}),
-        c.mateActor(real, {y: undefined, legs: false, back: true, lookX: 0, scale: 1.03, tint: '#b4bcd8'}),
       ],
     };
   }

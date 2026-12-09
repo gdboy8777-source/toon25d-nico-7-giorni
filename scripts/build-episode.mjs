@@ -42,7 +42,7 @@ const SC = {
   corVend: {s: [1.0, -8.0, 'stand'], a: [-0.2, -8.4, 'stand'], b: [1.9, -8.5, 'stand'], n1: [-0.5, -5.0, 'stand']},
   corLor: {z: [0.65, -1.0, 'stand'], n1: [-0.65, -1.0, 'stand']},
   partyNS: {n1: [-0.5, -2.2, 'stand'], s: [0.8, -2.2, 'stand'], z: [3.3, -2.6, 'stand'], a: [2.2, -2.0, 'stand']},
-  partyEdge: {n1: [-3.2, -1.7, 'stand'], n0: [-3.2, -1.7, 'stand']},
+  partyEdge: {n1: [-2.5, -1.7, 'stand'], n0: [-2.5, -1.7, 'stand']},
   partySZ: {s: [0.6, -2.4, 'stand'], z: [1.8, -2.4, 'stand'], a: [-0.6, -2.4, 'stand'], b: [-1.7, -2.5, 'stand'], n0: [-0.8, -2.2, 'stand'], m: [1.5, -1.2, 'stand']},
   sofa: {s: [-2.85, -4.72, 'sit'], a: [-2.05, -4.72, 'sit']},
   bed: {n0: [0.7, -3.2, 'sit'], n1: [0.7, -3.2, 'sit']},
