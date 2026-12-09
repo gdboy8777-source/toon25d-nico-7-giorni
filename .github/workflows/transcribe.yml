@@ -13,6 +13,8 @@ jobs:
           mkdir -p private && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SOURCE_PASSPHRASE -in private-source.tar.enc | tar -xz -C private
           ls -la private
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
       - run: pip install faster-whisper
       - name: Italian word-level transcription (faster-whisper medium, lang=it)
         run: |
