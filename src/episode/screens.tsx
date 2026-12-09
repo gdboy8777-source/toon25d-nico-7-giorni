@@ -222,8 +222,8 @@ export const PhoneVideoFrame: React.FC<{bar: number; label?: string}> = ({bar, l
   return (
     <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', fontFamily: F}}>
       <div style={{position: 'absolute', left: '50%', top: '50%', width: W, height: H, marginLeft: -W / 2, marginTop: -H / 2, borderRadius: 30,
-        boxShadow: '0 0 0 2400px rgba(6,5,12,0.93), 0 0 0 6px #1d1b2c', overflow: 'hidden', transform: `rotate(${Math.sin(f / 30) * 0.35}deg)`}}>
-        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, rgba(255,190,120,0.06), rgba(10,6,20,0.28) 100%)'}} />
+        boxShadow: '0 0 0 2400px rgba(8,6,16,0.84), 0 0 0 6px #1d1b2c', overflow: 'hidden', transform: `rotate(${Math.sin(f / 30) * 0.35}deg)`}}>
+        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, rgba(255,190,120,0.10), rgba(10,6,20,0.08) 100%)'}} />
         <div style={{position: 'absolute', top: 22, left: 24, display: 'flex', alignItems: 'center', gap: 10, color: '#fff', fontSize: 22, fontWeight: 800}}>
           <div style={{width: 16, height: 16, borderRadius: 8, background: '#ff3b3b', opacity: rec ? 1 : 0.15}} />REC 0:{String(7 + Math.floor(f / 30)).padStart(2, '0')}
         </div>

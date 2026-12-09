@@ -25,7 +25,7 @@ const ENV: Record<string, Env> = {
     sit: [-3.3, -3.5], stand: [-1.7, -2.0], ySit: -0.4, bounds: {x: [-4.5, 4.5], z: [-5.6, 4.8]},
     wide: {pos: [1.4, 2.0, 4.6], look: [-0.9, 1.1, -3.6], fov: 44},
     seats: [[-2.0, -3.5], [0.6, -3.5], [1.9, -3.5], [3.5, -3.5], [-3.3, -1.5], [-2.0, -1.5], [0.6, -1.5], [1.9, -1.5], [3.5, -1.5], [-3.3, 0.5], [0.6, 0.5], [1.9, 0.5]],
-    groups: [[1.8, -0.2], [3.3, -2.2]],
+    groups: [[3.4, -2.6]],
   },
   liceo_corridor: {
     sit: [-0.7, -1.0], stand: [-0.7, -1.0], ySit: -0.4, bounds: {x: [-2.2, 2.2], z: [-11, 3.9]},
@@ -44,7 +44,7 @@ const ENV: Record<string, Env> = {
     sit: [-2.8, -4.72], stand: [-0.8, -2.2], ySit: -0.42, bounds: {x: [-4.8, 4.8], z: [-5.4, 5.0]},
     wide: {pos: [-0.8, 1.9, 4.9], look: [0.2, 1.3, -4.0], fov: 44},
     seats: [[-3.9, -4.72], [-1.7, -4.72]],
-    groups: [[2.4, -2.4], [4.0, -0.8], [-4.0, -1.5], [0.8, -3.6]],
+    groups: [[3.0, -3.3], [-4.2, -2.8], [1.4, -0.4], [4.2, -0.6]],
   },
 };
 
@@ -123,7 +123,7 @@ export function epShot(c: EpCtx): any {
   if (b.env === 'bagno_nico' && b.mirror) {
     const nd = Math.max(0.6, Math.min(1.2, dur / 4));
     const real: P2 = [0, -2.35], refl: P2 = [0, -3.85];
-    const a: CamKey = {pos: [0.42 * side, 1.56, 0.1], look: [0, 1.56, -3.8], fov: b.close ? 17 : 24};
+    const a: CamKey = {pos: [0.9 * side, 1.56, b.close ? 0.9 : 1.7], look: [0, 1.52, -3.8], fov: b.close ? 20 : 27};
     const shared = {seed, y: undefined as number | undefined};
     void shared; void nd;
     return {
@@ -131,7 +131,7 @@ export function epShot(c: EpCtx): any {
       cam: {a, b: c.pushed(a, c.push * 0.6), handheld: 0.25, dof: 40, focus: [{t: 0, p: [refl[0], 1.55, refl[1]]}]},
       actors: [
         c.subjActor(refl, {y: undefined, legs: false, flip: true, facing: -0.12 * side, ...hold, light: {shadeAmt: 0.22}}),
-        c.mateActor(real, {y: undefined, legs: false, back: true, lookX: 0, scale: 1.03, tint: '#8f9ab8'}),
+        c.mateActor(real, {y: undefined, legs: false, back: true, lookX: 0, scale: 1.03, tint: '#b4bcd8'}),
       ],
     };
   }
@@ -139,7 +139,7 @@ export function epShot(c: EpCtx): any {
   /* ----- wide ----- */
   if (b.framing === 'wide' || b.framing === 'orbs') {
     const w = E.wide;
-    const a: CamKey = {pos: [w.pos[0] * side, w.pos[1], w.pos[2]], look: [w.look[0] * (side > 0 ? 1 : 0.6), w.look[1], w.look[2]], fov: w.fov};
+    const a: CamKey = {pos: [w.pos[0], w.pos[1], w.pos[2]], look: [w.look[0], w.look[1], w.look[2]], fov: w.fov + 2};
     const S1 = S0;
     const enter = !!b.walk && dur >= 2.0;
     const P1: P2 = b.at2 ?? rel(S1, 1.3 * side, 0.1);
@@ -176,7 +176,7 @@ export function epShot(c: EpCtx): any {
   if (b.framing === 'two' && two) {
     const P1: P2 = b.at2 ?? rel(S0, 1.25 * side, 0.15);
     const M: P2 = [(S0[0] + P1[0]) / 2, (S0[1] + P1[1]) / 2];
-    const a: CamKey = {pos: camAt(M, -0.05 * side, b.phone ? 3.0 : 4.2, 1.3 + (y1 ?? 0) * 0.5), look: lookAt(M, 0, -2.5, 1.3 + (y1 ?? 0) * 0.5), fov: b.phone ? 34 : 30};
+    const a: CamKey = {pos: camAt(M, -0.05 * side, b.phone ? 3.9 : 4.2, 1.3 + (y1 ?? 0) * 0.5), look: lookAt(M, 0, -2.5, 1.3 + (y1 ?? 0) * 0.5), fov: b.phone ? 40 : 30};
     return {
       ...c.base, ...c.whip,
       cam: {a, b: c.pushed(a, c.push), handheld: 0.4, dof: 28, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}, {t: Math.max(1, dur * 0.6), p: [P1[0], eye(y2), P1[1]]}]},

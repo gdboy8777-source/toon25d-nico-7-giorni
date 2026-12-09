@@ -74,9 +74,9 @@ const Chair: React.FC<{p: V; c?: string}> = ({p, c = '#3d6f8c'}) => (
 /* ===================================================================================================== AULA */
 export const LiceoAula: React.FC = () => {
   const {t} = useStage();
-  const floor = terrazzo('aula-floor', '#9d9aa2', 5, 6);
-  const wall = wallTex('aula-wall', '#7f9488', '#d8d1c0');
-  const side = wallTex('aula-wall-l', '#7f9488', '#d3ccbb');
+  const floor = terrazzo('aula-floor', '#b09a86', 5, 6);
+  const wall = wallTex('aula-wall', '#5f9a84', '#ead4a0');
+  const side = wallTex('aula-wall-l', '#5f9a84', '#e6cf9c');
   const sway = Math.sin(t * 0.7) * 0.012;
   const clockA = (t * 2 * Math.PI) / 60; // second hand
   const mapTex = canvasTex('aula-map', 256, 340, (ctx, w, h) => {
@@ -96,7 +96,7 @@ export const LiceoAula: React.FC = () => {
   const seats: Array<[number, number]> = [[-3.3, -3.5], [-2.0, -3.5], [0.6, -3.5], [1.9, -3.5], [3.5, -3.5], [-3.3, -1.5], [-2.0, -1.5], [0.6, -1.5], [1.9, -1.5], [3.5, -1.5], [-3.3, 0.5], [0.6, 0.5], [1.9, 0.5]];
   return (
     <group>
-      <hemisphereLight args={['#cfd8f0', '#3b3a52', 0.95]} />
+      <hemisphereLight args={['#f0e2d0', '#3b3a58', 0.95]} />
       {/* key: daylight through the three left windows (camera-left), soft; weak cool ceiling fill */}
       {[-4.4, -1.4, 1.6].map((z) => <pointLight key={z} position={[-4.3, 2.1, z]} color="#e4ecff" intensity={13} distance={9.5} decay={2} />)}
       {[-3.6, -0.2, 3.2].map((x) => <pointLight key={x} position={[x, 3.1, -1.4]} color="#f1f3ff" intensity={4.5} distance={8} decay={2} />)}
@@ -161,10 +161,10 @@ export const LiceoAula: React.FC = () => {
 
 /* ===================================================================================================== CORRIDOIO */
 export const LiceoCorridoio: React.FC = () => {
-  const floor = terrazzo('cor-floor', '#a29fa8', 3, 12);
-  const wall = wallTex('cor-wall', '#6f8a80', '#d5cfc0');
-  const wallA = rep(wallTex('cor-wall-a', '#6f8a80', '#d5cfc0'), 6, 1);
-  const wallB = rep(wallTex('cor-wall-b', '#6f8a80', '#d5cfc0'), 6, 1);
+  const floor = terrazzo('cor-floor', '#b29c86', 3, 12);
+  const wall = wallTex('cor-wall', '#5f9a84', '#ead4a0');
+  const wallA = rep(wallTex('cor-wall-a', '#5f9a84', '#ead4a0'), 6, 1);
+  const wallB = rep(wallTex('cor-wall-b', '#5f9a84', '#ead4a0'), 6, 1);
   const dR = canvasTex('cor-door', 128, 256, (ctx, w, h) => {
     ctx.fillStyle = '#8c6c46'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = 'rgba(0,0,0,0.12)'; for (let i = 0; i < 18; i++) ctx.fillRect(0, i * 14, w, 1);
@@ -188,7 +188,7 @@ export const LiceoCorridoio: React.FC = () => {
   const zs = [1.2, -2.2, -5.6, -9.0];
   return (
     <group>
-      <hemisphereLight args={['#d2d6f0', '#3a3a52', 0.9]} />
+      <hemisphereLight args={['#f0e2d0', '#3a3a58', 0.9]} />
       {zs.map((z) => <pointLight key={z} position={[0, 3.0, z]} color="#eef1ff" intensity={9} distance={7.5} decay={2} />)}
       <pointLight position={[0, 1.8, -13]} color="#dfe9ff" intensity={14} distance={10} decay={2} />
       {/* big courtyard windows on the left wall = directional daylight key from camera-left */}
@@ -322,13 +322,13 @@ const tileTex = (key: string, a: string, b: string, n = 8) =>
  * *reflection sprite* (posed identically, mirrored depth) can stand in it. The glass is a faint transparent pane with streak highlights.
  */
 export const BagnoNico: React.FC = () => {
-  const wall = tileTex('bag-wall', '#b9cad6', '#a3b8c8');
-  const wallA = rep(tileTex('bag-wall-a', '#b9cad6', '#a3b8c8'), 3, 1);
-  const wallB = rep(tileTex('bag-wall-b', '#b9cad6', '#a3b8c8'), 3, 1);
-  const wallC = rep(tileTex('bag-wall-c', '#b9cad6', '#a3b8c8'), 3, 1);
-  const wallD = rep(tileTex('bag-wall-d', '#b9cad6', '#a3b8c8'), 3, 1);
-  const floor = rep(tileTex('bag-floor', '#7d8aa0', '#6e7b92', 4), 3, 4);
-  const floor2 = rep(tileTex('bag-floor2', '#7d8aa0', '#6e7b92', 4), 3, 4);
+  const wall = tileTex('bag-wall', '#8fc0d6', '#74aac4');
+  const wallA = rep(tileTex('bag-wall-a', '#8fc0d6', '#74aac4'), 3, 1);
+  const wallB = rep(tileTex('bag-wall-b', '#8fc0d6', '#74aac4'), 3, 1);
+  const wallC = rep(tileTex('bag-wall-c', '#8fc0d6', '#74aac4'), 3, 1);
+  const wallD = rep(tileTex('bag-wall-d', '#8fc0d6', '#74aac4'), 3, 1);
+  const floor = rep(tileTex('bag-floor', '#7a8fb4', '#6a7fa6', 4), 3, 4);
+  const floor2 = rep(tileTex('bag-floor2', '#7a8fb4', '#6a7fa6', 4), 3, 4);
   const glass = canvasTex('bag-glass', 256, 192, (ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
     const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(210,225,255,0.20)'); g.addColorStop(0.5, 'rgba(210,225,255,0.04)'); g.addColorStop(1, 'rgba(210,225,255,0.12)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);

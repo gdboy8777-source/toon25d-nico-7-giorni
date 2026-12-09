@@ -81,7 +81,7 @@ export interface Look {
 /** Generic cast presets (change freely – this is a kit, not a story). */
 export const LOOKS: Record<string, Look> = {
   /* ===== Nico 7 giorni — original cast (before/after share skin, head and eye design; only hair, posture-clothes refinement change) ===== */
-  nicoBefore: {hair: 'curl', hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
+  nicoBefore: {hair: 'bob', hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
   nicoAfter: {hair: 'swoop', hairColor: '#2b2024', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
   sofia: {hair: 'long', hairColor: '#3a1f1a', top: 'jacket', topColor: '#7a3d72', inner: '#efe6d2', pants: '#2c2f4a', female: true, blush: true},
   leo: {hair: 'spiky', hairColor: '#2a1c14', top: 'hoodie', topColor: '#3f7a6a', pants: '#2b2d3d', backpack: true},
