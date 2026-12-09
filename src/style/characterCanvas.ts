@@ -80,6 +80,15 @@ export interface Look {
 
 /** Generic cast presets (change freely – this is a kit, not a story). */
 export const LOOKS: Record<string, Look> = {
+  /* ===== Nico 7 giorni — original cast (before/after share skin, head and eye design; only hair, posture-clothes refinement change) ===== */
+  nicoBefore: {hair: 'curl', hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
+  nicoAfter: {hair: 'swoop', hairColor: '#2b2024', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
+  sofia: {hair: 'long', hairColor: '#3a1f1a', top: 'jacket', topColor: '#7a3d72', inner: '#efe6d2', pants: '#2c2f4a', female: true, blush: true},
+  leo: {hair: 'spiky', hairColor: '#2a1c14', top: 'hoodie', topColor: '#3f7a6a', pants: '#2b2d3d', backpack: true},
+  lorenzo: {hair: 'swoop', hairColor: '#17131a', top: 'jacket', topColor: '#1d2438', inner: '#e8e4f0', pants: '#1f2236'},
+  amicaA: {hair: 'bob', hairColor: '#c9a14a', top: 'sweater', topColor: '#c46a82', pants: '#34405e', female: true, blush: true},
+  amicaB: {hair: 'bun', hairColor: '#4a2a1e', top: 'cardigan', topColor: '#4a8f8a', inner: '#efe6d2', pants: '#2d3b55', female: true, blush: true, glasses: true},
+  primoAnno: {hair: 'bob', hairColor: '#4a3a2e', top: 'sweater', topColor: '#7d8aa2', pants: '#2a2f45', backpack: true, size: 0.95},
   curlKid: {hair: 'curl', hairColor: '#2a2438', top: 'hoodie', topColor: '#e3a020', pants: '#3d5e93', backpack: true},
   bunGirl: {hair: 'bun', hairColor: '#7a4a2c', top: 'jacket', topColor: '#1f8a78', inner: '#e8e0d8', pants: '#2d3b55', female: true, blush: true, pencil: true},
   longGirl: {hair: 'long', hairColor: '#b5612f', top: 'cardigan', topColor: '#d9534a', inner: '#efe6d2', pants: '#4468a0', female: true, blush: true},

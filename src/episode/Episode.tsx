@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import {Stage, ShotSpec} from '../style/Stage';
 import {AgeStamp, Caption, NotebookInsert, SourceTag, Title} from '../style/Overlays';
 import {compileEpisode} from './recipes';
+import {PhoneScreen, PhoneVideoFrame} from './screens';
 import {splitBeats} from './split';
 import {Sfx, audioMix} from './sfx';
 import {resolveOrbs, validateStoryboard} from './validate';
@@ -26,6 +27,8 @@ export function timeline(sb: Storyboard, fps = epFps(sb)) {
 
 function overlayFor(b: Beat, ch: Channel, captions: boolean): React.ReactNode {
   const parts: React.ReactNode[] = [];
+  if (b.phone) parts.push(<PhoneVideoFrame key="pv" bar={ch.letterbox} />);
+  if (b.screen) parts.push(<PhoneScreen key="scr" screen={b.screen} side={(b.side ?? 1) as 1 | -1} bar={ch.letterbox} />);
   if (b.tag) parts.push(<SourceTag key="tag" text={b.tag} start={4} />);
   // v6: when the same beat carries an orb timer the stamp drops to the lower third (v5: stamp and orb label overlapped in close shots)
   if (b.stamp) parts.push(<AgeStamp key="stamp" y={b.stamp.y} m={b.stamp.m} d={b.stamp.d} left={b.orb != null || b.orb2 != null ? '80%' : '50%'} top={b.orb != null || b.orb2 != null ? '13%' : '12%'} size={44} start={4} lang={ch.lang} numerals={ch.numerals} />);

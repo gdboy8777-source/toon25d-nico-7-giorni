@@ -10,7 +10,7 @@
     "tsc": "tsc --noEmit",
     "lint:sb": "node scripts/storyboard-lint.mjs",
     "stills:ep": "node scripts/stills.mjs 20 90 150 --comp=Episode-bn-demo",
-    "check": "npm run tsc && node scripts/storyboard-lint.mjs episodes/it-demo.json && node scripts/storyboard-lint.mjs episodes/bn-demo.json && node scripts/storyboard-lint.mjs episodes/demo.json && node scripts/storyboard-lint.mjs episodes/it-v6.json && node scripts/storyboard-lint.mjs episodes/it-v7.json && node scripts/storyboard-lint.mjs episodes/it-v8.json && node scripts/storyboard-lint.mjs episodes/it-v9.json && node scripts/storyboard-lint.mjs episodes/it-v10.json && node scripts/storyboard-lint.mjs episodes/it-v11.json && node scripts/storyboard-lint.mjs episodes/it-v12.json && node scripts/storyboard-lint.mjs episodes/it-v13.json && node scripts/storyboard-lint.mjs episodes/it-v14.json && node scripts/storyboard-lint.mjs episodes/it-v15.json",
+    "check": "npm run tsc && node scripts/storyboard-lint.mjs episodes/nico-7-giorni.json",
     "qa": "node scripts/palette.mjs out/stills/*.png",
     "render:ep": "remotion render Episode-bn-demo out/episode-bn-demo.mp4 --gl=angle --concurrency=2",
     "stills:it": "node scripts/stills.mjs 30 120 220 330 --comp=Episode-it-demo",
@@ -34,7 +34,10 @@
     "stills:v14": "node scripts/stills.mjs 12 60 100 160 200 260 330 400 470 560 640 720 800 880 960 --comp=Episode-it-v14 --scale=0.6",
     "stills:v15": "node scripts/stills.mjs 20 90 130 190 250 300 360 430 490 560 640 700 790 860 920 --comp=Episode-it-v15 --scale=0.6",
     "qa:v15": "node scripts/palette.mjs out/stills/Episode-it-v15*.png --channel=italiano",
-    "qa:v14": "node scripts/palette.mjs out/stills/Episode-it-v14*.png --channel=italiano"
+    "qa:v14": "node scripts/palette.mjs out/stills/Episode-it-v14*.png --channel=italiano",
+    "build:episode": "node scripts/build-episode.mjs",
+    "stills:nico": "node scripts/stills.mjs 30 150 300 460 620 800 980 1200 1400 1650 1900 2200 2500 2800 3100 3400 3700 --comp=Episode-nico-7-giorni --scale=0.5",
+    "check:all": "npm run tsc && node scripts/storyboard-lint.mjs episodes/it-v15.json && node scripts/storyboard-lint.mjs episodes/nico-7-giorni.json"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

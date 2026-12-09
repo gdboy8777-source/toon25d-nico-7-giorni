@@ -16,6 +16,7 @@ import {Lungomare} from './italy5';
 import {Enoteca} from './italy6';
 import {Cucina} from './italy7';
 import {Palcoscenico} from './italy8';
+import {LiceoAula, LiceoCorridoio, CameraNico, BagnoNico, CasaMatteo} from './liceo';
 
 type V = [number, number, number];
 
@@ -568,6 +569,37 @@ export const ENVS = {
     grade: {tint: [0.98, 0.96, 1.03] as [number, number, number], vignette: 0.68, exposure: 0.76, contrast: 1.1, saturation: 0.84, bloom: 0.7},
     light: {rim: 0.6, shade: '#14143a', shadeAmt: 0.3, lightDir: 1},
     tint: '#f2eeff',
+  },
+  /* episode sets: Nico 7 giorni (liceo, casa, party) */
+  liceo_aula: {
+    C: LiceoAula, bg: '#5a5f80', fog: ['#666b8c', 14, 44],
+    grade: {tint: [0.99, 0.97, 1.02] as [number, number, number], vignette: 0.68, exposure: 0.6, contrast: 1.1, saturation: 0.7},
+    light: {rim: 0.5, shade: '#14143a', shadeAmt: 0.26, lightDir: -1},
+    tint: '#f0eeff',
+  },
+  liceo_corridor: {
+    C: LiceoCorridoio, bg: '#4c5072', fog: ['#575b80', 8, 30],
+    grade: {tint: [0.98, 0.97, 1.03] as [number, number, number], vignette: 0.68, exposure: 0.56, contrast: 1.12, saturation: 0.66},
+    light: {rim: 0.5, shade: '#14143a', shadeAmt: 0.3, lightDir: -1},
+    tint: '#eceeff',
+  },
+  camera_nico: {
+    C: CameraNico, bg: '#26294a', fog: ['#2c3055', 6, 20],
+    grade: {tint: [0.97, 0.96, 1.05] as [number, number, number], vignette: 0.74, exposure: 0.74, contrast: 1.1, saturation: 0.7, bloom: 0.55},
+    light: {rim: 0.5, shade: '#0c1038', shadeAmt: 0.36, lightDir: 1},
+    tint: '#d4dbff',
+  },
+  bagno_nico: {
+    C: BagnoNico, bg: '#3a4258', fog: ['#444c64', 6, 22],
+    grade: {tint: [0.97, 0.99, 1.04] as [number, number, number], vignette: 0.7, exposure: 0.6, contrast: 1.1, saturation: 0.6},
+    light: {rim: 0.4, shade: '#10162e', shadeAmt: 0.3, lightDir: 1},
+    tint: '#e6efff',
+  },
+  casa_matteo_party: {
+    C: CasaMatteo, bg: '#2c2145', fog: ['#34284f', 9, 34],
+    grade: {tint: [1.02, 0.97, 1.02] as [number, number, number], vignette: 0.72, exposure: 0.7, contrast: 1.12, saturation: 0.78, bloom: 0.7},
+    light: {rim: 0.6, shade: '#1a1238', shadeAmt: 0.32, lightDir: 1},
+    tint: '#ffe4c8',
   },
 } satisfies Record<string, EnvDef>;
 export type EnvName = keyof typeof ENVS;

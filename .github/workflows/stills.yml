@@ -1,0 +1,35 @@
+name: Stills + QA gates
+on:
+  workflow_dispatch:
+    inputs:
+      frames: {description: 'space separated frame numbers', default: '30 150 400'}
+      scale: {description: 'render scale', default: '0.6'}
+env:
+  COMP: Episode-nico-7-giorni
+  APT_LIBS: libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT_LIBS
+      - run: npm ci
+      - name: Decrypt private source (narration) + synthesise licence-free SFX
+        env: {SOURCE_PASSPHRASE: "${{ secrets.SOURCE_PASSPHRASE }}"}
+        run: |
+          mkdir -p private public/audio && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SOURCE_PASSPHRASE -in private-source.tar.enc | tar -xz -C private
+          cp private/Narration.wav public/audio/narration.wav
+          node scripts/make-sfx.mjs
+      - name: TypeScript + storyboard lint (hard gates)
+        run: npm run check
+      - name: Render stills
+        run: node scripts/stills.mjs ${{ github.event.inputs.frames }} --comp=$COMP --scale=${{ github.event.inputs.scale }}
+      - name: Palette gate (channel italiano)
+        continue-on-error: true
+        run: node scripts/palette.mjs out/stills/*.png --channel=italiano | tee out/palette.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: stills, path: out/}

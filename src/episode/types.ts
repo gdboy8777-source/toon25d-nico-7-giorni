@@ -18,6 +18,14 @@ export type Framing =
   | 'orbs'   // crowd with a timer on every head (bokeh)
   | 'insert'; // full-screen prop (notebook, ...) -- see `insert`
 
+
+export interface Screen {
+  kind: 'ad' | 'notif' | 'scan' | 'ask' | 'black' | 'sched' | 'timer' | 'chat' | 'feed' | 'story' | 'meme' | 'comments' | 'ending';
+  lines?: string[];
+  items?: Array<{me?: boolean; text: string}>;
+  from?: number; to?: number; big?: boolean;
+}
+
 export interface Beat {
   /** narration seconds (from transcript.tsv). Beats must be contiguous: beat[n].start == beat[n-1].end */
   start: number;
@@ -60,6 +68,18 @@ export interface Beat {
   cam?: 'push' | 'auto';
   /** camera drift side, +1 / -1; default alternates automatically so consecutive shots are not mirror twins */
   side?: 1 | -1;
+  /* ---- episode (nico-7-giorni) extensions: blocking, reverse angle, phone UI ---- */
+  pose?: 'sit' | 'stand'; pose2?: 'sit' | 'stand';
+  /** absolute floor position override for the subject / partner */
+  at?: [number, number]; at2?: [number, number];
+  /** reverse angle (camera looks the other way) + yaw (radians) */
+  rev?: boolean; yaw?: number;
+  /** bathroom: camera on the mirror (foreground back-of-head + matched mirrored reflection); close = tighter lens */
+  mirror?: boolean; close?: boolean;
+  /** subject walks into the shot; empty = no background people; hold = phone in hand */
+  walk?: boolean; empty?: boolean; hold?: boolean; phones?: boolean;
+  /** in-world phone UI overlay; phone:'video' = portrait recorded-video window (speaker inside is lip-synced) */
+  screen?: Screen; phone?: 'video';
   seed?: number;
 }
 

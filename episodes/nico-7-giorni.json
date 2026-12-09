@@ -1,0 +1,6424 @@
+{
+ "title": "E se diventassi il ragazzo più attraente della scuola… per 7 giorni?",
+ "channel": "italiano",
+ "fps": 30,
+ "audio": "audio/narration.wav",
+ "captions": false,
+ "beats": [
+  {
+   "start": 0,
+   "end": 4.36,
+   "text": "Venerdì, sono le undici e cinquantatré di sera.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "tod": "night",
+   "hold": true,
+   "seed": 1000
+  },
+  {
+   "start": 4.36,
+   "end": 12.3,
+   "text": "Ti restano sette minuti. Sette minuti prima che il tuo viso torni esattamente com'era una settimana fa.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "away",
+   "tod": "night",
+   "hold": true,
+   "seed": 1013
+  },
+  {
+   "start": 12.3,
+   "end": 15.88,
+   "text": "Sul telefono hai appena ricevuto un video.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "neutral",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "notif",
+    "lines": [
+     "Matteo",
+     "Ti ha inviato un video"
+    ]
+   },
+   "seed": 1026
+  },
+  {
+   "start": 15.88,
+   "end": 19.74,
+   "text": "È Sofia. La ragazza più popolare del liceo.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -0.4,
+    -2.3
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.3
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "happy",
+   "emo2": "laugh",
+   "tod": "night",
+   "seed": 1039
+  },
+  {
+   "start": 19.74,
+   "end": 23.32,
+   "text": "Nel video sta ridendo con le sue amiche.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -2.85,
+    -4.72
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -4.72
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "laugh",
+   "emo2": "laugh",
+   "tod": "night",
+   "phone": "video",
+   "seed": 1052
+  },
+  {
+   "start": 23.32,
+   "end": 27.09,
+   "text": "No, ragazze, ma secondo voi mi piace davvero Nico?",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -2.85,
+    -4.72
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -4.72
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "laugh",
+   "emo2": "laugh",
+   "speaker": 0,
+   "tod": "night",
+   "phone": "video",
+   "seed": 1065
+  },
+  {
+   "start": 27.09,
+   "end": 29.78,
+   "text": "Era solo per far ingelosire Lorenzo.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -2.85,
+    -4.72
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -4.72
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "smug",
+   "emo2": "laugh",
+   "speaker": 0,
+   "tod": "night",
+   "phone": "video",
+   "seed": 1078
+  },
+  {
+   "start": 29.78,
+   "end": 31.64,
+   "text": "Qualcuno ride.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 1091
+  },
+  {
+   "start": 31.64,
+   "end": 35.28,
+   "text": "Il video è già stato condiviso decine di volte.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Condiviso 47 volte",
+     "Hahaha, non ci credo",
+     "Ma è vero??",
+     "Povero ragazzo"
+    ]
+   },
+   "seed": 1104
+  },
+  {
+   "start": 35.28,
+   "end": 40.41,
+   "text": "E la cosa peggiore è che, per qualche giorno, ci avevi creduto anche tu.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "camera",
+   "tod": "night",
+   "hold": true,
+   "seed": 1117
+  },
+  {
+   "start": 40.41,
+   "end": 44.88,
+   "text": "Ma per capire come sei arrivato a questo punto, bisogna tornare a sette giorni prima.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "gaze": "away",
+   "tod": "night",
+   "seed": 1130
+  },
+  {
+   "start": 44.88,
+   "end": 47.78,
+   "text": "Quando eri ancora praticamente invisibile.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "bored",
+   "tod": "day",
+   "transition": "whip",
+   "seed": 1143
+  },
+  {
+   "start": 47.78,
+   "end": 50.13,
+   "text": "Hai diciassette anni.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "bored",
+   "gaze": "away",
+   "tod": "day",
+   "yaw": -0.5,
+   "seed": 1156
+  },
+  {
+   "start": 50.13,
+   "end": 53.3,
+   "text": "Ti chiami Nico e frequenti la quarta superiore.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "shy",
+   "gaze": "away",
+   "tod": "day",
+   "yaw": -0.35,
+   "seed": 1169
+  },
+  {
+   "start": 53.3,
+   "end": 57.62,
+   "text": "Non sei uno sfigato. Non sei nemmeno particolarmente antipatico.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "deadpan",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 1182
+  },
+  {
+   "start": 57.62,
+   "end": 61.92,
+   "text": "Semplicemente, non sei uno di quelli che attirano l'attenzione.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "bored",
+   "tod": "day",
+   "seed": 1195
+  },
+  {
+   "start": 61.92,
+   "end": 67.3,
+   "text": "A scuola hai qualche amico, ma quando arriva il fine settimana nessuno pensa davvero di invitarti.",
+   "env": "liceo_aula",
+   "framing": "ots",
+   "cast": [
+    "nicoBefore",
+    "itRagazzo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -2.55
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "seed": 1208
+  },
+  {
+   "start": 67.3,
+   "end": 70.94,
+   "text": "Le ragazze ti parlano quando devono chiederti gli appunti.",
+   "env": "liceo_aula",
+   "framing": "two",
+   "cast": [
+    "nicoBefore",
+    "bobGirl"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.3,
+    -2.5
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "neutral",
+   "emo2": "happy",
+   "tod": "day",
+   "seed": 1221
+  },
+  {
+   "start": 70.94,
+   "end": 74.4,
+   "text": "I ragazzi ti cercano quando hanno bisogno di una mano con qualcosa.",
+   "env": "liceo_aula",
+   "framing": "two",
+   "cast": [
+    "nicoBefore",
+    "itRagazzo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -2.55
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "shy",
+   "emo2": "happy",
+   "tod": "day",
+   "seed": 1234
+  },
+  {
+   "start": 74.4,
+   "end": 76.44,
+   "text": "E poi c'è Sofia.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -0.5,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    0.9,
+    -1.8
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "smug",
+   "emo2": "happy",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 1247
+  },
+  {
+   "start": 76.44,
+   "end": 79.22,
+   "text": "La conosci da quasi due anni.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "emo": "shy",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 1260
+  },
+  {
+   "start": 79.22,
+   "end": 84.42,
+   "text": "Ha migliaia di follower, esce sempre con le persone giuste e sembra conoscere tutti.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -0.3,
+    -1.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1,
+    -2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "happy",
+   "emo2": "laugh",
+   "tod": "day",
+   "walk": true,
+   "seed": 1273
+  },
+  {
+   "start": 84.42,
+   "end": 87.12,
+   "text": "Una volta hai provato a scriverle.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "shy",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "Sofia"
+    ],
+    "items": [
+     {
+      "me": true,
+      "text": "Ciao Sofia, hai capito l'esercizio di mate?"
+     }
+    ]
+   },
+   "seed": 1286
+  },
+  {
+   "start": 87.12,
+   "end": 89.42,
+   "text": "Ha visualizzato il messaggio.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "Sofia"
+    ],
+    "items": [
+     {
+      "me": true,
+      "text": "Ciao Sofia, hai capito l'esercizio di mate?"
+     },
+     {
+      "text": "Visualizzato  ✓✓"
+     }
+    ]
+   },
+   "seed": 1299
+  },
+  {
+   "start": 89.42,
+   "end": 91.48,
+   "text": "Non ha mai risposto.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 1312
+  },
+  {
+   "start": 91.48,
+   "end": 96.52,
+   "text": "Venerdì sera sei a casa, sdraiato sul letto, mentre scorri Instagram.",
+   "env": "camera_nico",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "bored",
+   "tod": "night",
+   "transition": "whip",
+   "hold": true,
+   "seed": 1325
+  },
+  {
+   "start": 96.52,
+   "end": 99.68,
+   "text": "Ti compare una pubblicità piuttosto strana.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 1338
+  },
+  {
+   "start": 99.68,
+   "end": 103.88,
+   "text": "Vuoi diventare la persona più attraente della tua scuola?",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "ad",
+    "lines": [
+     "Vuoi diventare la persona più attraente della tua scuola?"
+    ]
+   },
+   "seed": 1351
+  },
+  {
+   "start": 103.88,
+   "end": 108.48,
+   "text": "Sotto c'è un pulsante. Prova gratuita. Sette giorni.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "neutral",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "ad",
+    "lines": [
+     "Vuoi diventare la persona più attraente della tua scuola?",
+     "PROVA GRATUITA — 7 GIORNI"
+    ]
+   },
+   "seed": 1364
+  },
+  {
+   "start": 108.48,
+   "end": 110.75,
+   "text": "Ridi.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "laugh",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 1377
+  },
+  {
+   "start": 110.75,
+   "end": 113.24,
+   "text": "Pensi sia uno di quei filtri stupidi.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "deadpan",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 1390
+  },
+  {
+   "start": 113.24,
+   "end": 115.16,
+   "text": "Ma poi leggi un'altra frase.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 1403
+  },
+  {
+   "start": 115.16,
+   "end": 119.79,
+   "text": "Scopri cosa succede quando nessuno riesce più a ignorarti.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "ad",
+    "lines": [
+     "Scopri cosa succede quando nessuno riesce più a ignorarti.",
+     "PROVA GRATUITA — 7 GIORNI"
+    ]
+   },
+   "seed": 1416
+  },
+  {
+   "start": 119.79,
+   "end": 122.74,
+   "text": "Carichi una tua foto.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "neutral",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "scan",
+    "lines": [
+     "Carica una foto…"
+    ]
+   },
+   "seed": 1429
+  },
+  {
+   "start": 122.74,
+   "end": 125.09,
+   "text": "L'app analizza il tuo viso.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "awe",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "scan",
+    "lines": [
+     "Analisi del viso…"
+    ]
+   },
+   "seed": 1442
+  },
+  {
+   "start": 125.09,
+   "end": 127.15,
+   "text": "Poi compare una domanda.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 1455
+  },
+  {
+   "start": 127.15,
+   "end": 130.06,
+   "text": "Vuoi attivare la trasformazione?",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "neutral",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "ask",
+    "to": 0,
+    "lines": [
+     "Vuoi attivare la trasformazione?"
+    ]
+   },
+   "seed": 1468
+  },
+  {
+   "start": 130.06,
+   "end": 133.22,
+   "text": "Senza pensarci troppo, premi sì.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "smug",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "ask",
+    "lines": [
+     "Vuoi attivare la trasformazione?"
+    ]
+   },
+   "seed": 1481
+  },
+  {
+   "start": 133.22,
+   "end": 136.13,
+   "text": "Lo schermo diventa nero.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "black",
+    "lines": [
+     "Trasformazione programmata. Attivazione: 00:00"
+    ]
+   },
+   "seed": 1494
+  },
+  {
+   "start": 136.13,
+   "end": 138.25,
+   "text": "E non succede assolutamente niente.",
+   "env": "camera_nico",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "sleepy",
+   "tod": "night",
+   "seed": 1507
+  },
+  {
+   "start": 138.25,
+   "end": 140.34,
+   "text": "Almeno, per qualche ora.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "sleepy",
+   "gaze": "away",
+   "tod": "night",
+   "yaw": 0.2,
+   "seed": 1520
+  },
+  {
+   "start": 140.34,
+   "end": 144.36,
+   "text": "La mattina successiva ti svegli e vai in bagno.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "sleepy",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "rev": true,
+   "seed": 1533
+  },
+  {
+   "start": 144.36,
+   "end": 146.48,
+   "text": "Ti guardi allo specchio.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore",
+    "nicoBefore"
+   ],
+   "emo": "sleepy",
+   "tod": "day",
+   "mirror": true,
+   "seed": 1546
+  },
+  {
+   "start": 146.48,
+   "end": 148.51,
+   "text": "Ti blocchi.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "surprised",
+   "tod": "day",
+   "mirror": true,
+   "seed": 1559
+  },
+  {
+   "start": 148.51,
+   "end": 151.61,
+   "text": "Il tuo viso è completamente diverso.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "awe",
+   "tod": "day",
+   "mirror": true,
+   "close": true,
+   "seed": 1572
+  },
+  {
+   "start": 151.61,
+   "end": 154.46,
+   "text": "I capelli sembrano appena usciti da un salone.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gesture": "up",
+   "tod": "day",
+   "rev": true,
+   "seed": 1585
+  },
+  {
+   "start": 154.46,
+   "end": 156.36,
+   "text": "La pelle è perfetta.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "awe",
+   "tod": "day",
+   "mirror": true,
+   "close": true,
+   "seed": 1598
+  },
+  {
+   "start": 156.36,
+   "end": 160.48,
+   "text": "I tuoi lineamenti sono cambiati, ma sei ancora riconoscibile.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "confused",
+   "tod": "day",
+   "mirror": true,
+   "seed": 1611
+  },
+  {
+   "start": 160.48,
+   "end": 164.81,
+   "text": "Sembri una versione di te stesso che non è mai esistita.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "awe",
+   "gaze": "camera",
+   "tod": "day",
+   "rev": true,
+   "seed": 1624
+  },
+  {
+   "start": 164.81,
+   "end": 166.2,
+   "text": "Prendi il telefono.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "rev": true,
+   "seed": 1637
+  },
+  {
+   "start": 166.2,
+   "end": 168.43,
+   "text": "L'app è ancora aperta.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "rev": true,
+   "screen": {
+    "kind": "timer",
+    "lines": [
+     "TRASFORMAZIONE ATTIVA",
+     "ON"
+    ],
+    "to": 100
+   },
+   "seed": 1650
+  },
+  {
+   "start": 168.43,
+   "end": 170.9,
+   "text": "Sei giorni e ventitré ore rimanenti.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "rev": true,
+   "screen": {
+    "kind": "timer",
+    "lines": [
+     "TEMPO RIMANENTE",
+     "6g 23h"
+    ],
+    "to": 99
+   },
+   "seed": 1663
+  },
+  {
+   "start": 170.9,
+   "end": 172.65,
+   "text": "Pensi sia impossibile.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "confused",
+   "gaze": "camera",
+   "tod": "day",
+   "rev": true,
+   "seed": 1676
+  },
+  {
+   "start": 172.65,
+   "end": 174.6,
+   "text": "Ma hai altro a cui pensare.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "neutral",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 1689
+  },
+  {
+   "start": 174.6,
+   "end": 176.67,
+   "text": "Arrivi a scuola.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "neutral",
+   "tod": "day",
+   "walk": true,
+   "seed": 1702
+  },
+  {
+   "start": 176.67,
+   "end": 180.73,
+   "text": "Mentre attraversi il corridoio, due ragazze smettono di parlare.",
+   "env": "liceo_corridor",
+   "framing": "two",
+   "cast": [
+    "bobGirl",
+    "blondeGirl"
+   ],
+   "at": [
+    -1,
+    -1.3
+   ],
+   "pose": "stand",
+   "at2": [
+    0.5,
+    -1.7
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "surprised",
+   "emo2": "awe",
+   "tod": "day",
+   "seed": 1715
+  },
+  {
+   "start": 180.73,
+   "end": 182.09,
+   "text": "Una sussurra:",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "bobGirl",
+    "blondeGirl"
+   ],
+   "at": [
+    -1,
+    -1.3
+   ],
+   "pose": "stand",
+   "at2": [
+    0.5,
+    -1.7
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "sly",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 1728
+  },
+  {
+   "start": 182.09,
+   "end": 183.08,
+   "text": "Ma quello è Nico?",
+   "env": "liceo_corridor",
+   "framing": "two",
+   "cast": [
+    "bobGirl",
+    "blondeGirl"
+   ],
+   "at": [
+    -1,
+    -1.3
+   ],
+   "pose": "stand",
+   "at2": [
+    0.5,
+    -1.7
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "surprised",
+   "emo2": "awe",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 1741
+  },
+  {
+   "start": 183.08,
+   "end": 184.68,
+   "text": "L'altra si gira.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "blondeGirl",
+    "bobGirl"
+   ],
+   "at": [
+    0.5,
+    -1.7
+   ],
+   "pose": "stand",
+   "at2": [
+    -1,
+    -1.3
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "surprised",
+   "tod": "day",
+   "seed": 1754
+  },
+  {
+   "start": 184.68,
+   "end": 187.01,
+   "text": "Aspetta, davvero?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "blondeGirl",
+    "bobGirl"
+   ],
+   "at": [
+    0.5,
+    -1.7
+   ],
+   "pose": "stand",
+   "at2": [
+    -1,
+    -1.3
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "awe",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 1767
+  },
+  {
+   "start": 187.01,
+   "end": 187.9,
+   "text": "Entri in classe.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "shy",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 1780
+  },
+  {
+   "start": 187.9,
+   "end": 189.54,
+   "text": "Il tuo amico Leo ti guarda.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.05,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "surprised",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 1793
+  },
+  {
+   "start": 189.54,
+   "end": 191.42,
+   "text": "Fra, che hai combinato?",
+   "env": "liceo_aula",
+   "framing": "two",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.05,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "excited",
+   "emo2": "shy",
+   "speaker": 0,
+   "gesture": "shrug",
+   "tod": "day",
+   "seed": 1806
+  },
+  {
+   "start": 191.42,
+   "end": 192.91,
+   "text": "In che senso?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "confused",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 1819
+  },
+  {
+   "start": 192.91,
+   "end": 195.51,
+   "text": "Ma ti sei visto allo specchio stamattina?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.05,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "excited",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 1832
+  },
+  {
+   "start": 195.51,
+   "end": 197.6,
+   "text": "Poi Sofia si avvicina al tuo banco.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.3,
+    -2.5
+   ],
+   "pose": "stand",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "happy",
+   "tod": "day",
+   "walk": true,
+   "seed": 1845
+  },
+  {
+   "start": 197.6,
+   "end": 198.76,
+   "text": "Ehi, Nico.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.3,
+    -2.5
+   ],
+   "pose": "stand",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "happy",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 1858
+  },
+  {
+   "start": 198.76,
+   "end": 200.22,
+   "text": "La guardi.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.3,
+    -2.5
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "shy",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 1871
+  },
+  {
+   "start": 200.22,
+   "end": 201.08,
+   "text": "Ciao.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.3,
+    -2.5
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "shy",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 1884
+  },
+  {
+   "start": 201.08,
+   "end": 202.38,
+   "text": "Lei sorride.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.3,
+    -2.5
+   ],
+   "pose": "stand",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "happy",
+   "tod": "day",
+   "seed": 1897
+  },
+  {
+   "start": 202.38,
+   "end": 205.24,
+   "text": "Hai cambiato qualcosa? Stai benissimo.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.3,
+    -2.5
+   ],
+   "pose": "stand",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "smug",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 1910
+  },
+  {
+   "start": 205.24,
+   "end": 209.42,
+   "text": "Per la prima volta da quando la conosci, è lei a iniziare una conversazione.",
+   "env": "liceo_aula",
+   "framing": "ots",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.3,
+    -2.5
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "awe",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 1923
+  },
+  {
+   "start": 209.42,
+   "end": 212,
+   "text": "E tu non vuoi che finisca.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "proud",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 1936
+  },
+  {
+   "start": 212,
+   "end": 215.41,
+   "text": "Nei giorni successivi succede qualcosa di assurdo.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "proud",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 1949
+  },
+  {
+   "start": 215.41,
+   "end": 218.56,
+   "text": "Ricevi richieste di amicizia da ragazze che non hai mai visto.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "feed",
+    "from": 312,
+    "to": 1240,
+    "lines": [
+     "nico",
+     "Nuova richiesta: Giulia",
+     "Nuova richiesta: Chiara",
+     "Nuova richiesta: Martina"
+    ]
+   },
+   "seed": 1962
+  },
+  {
+   "start": 218.56,
+   "end": 220.16,
+   "text": "Una ti scrive:",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "Giulia"
+    ],
+    "items": [
+     {
+      "text": "Ciao Nico!"
+     }
+    ]
+   },
+   "seed": 1975
+  },
+  {
+   "start": 220.16,
+   "end": 221.44,
+   "text": "Ma sei single?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "Giulia"
+    ],
+    "items": [
+     {
+      "text": "Ciao Nico!"
+     },
+     {
+      "text": "Ma sei single?"
+     }
+    ]
+   },
+   "seed": 1988
+  },
+  {
+   "start": 221.44,
+   "end": 225.51,
+   "text": "Un'altra ti manda una foto e ti chiede se vi siete già incontrati.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "Martina"
+    ],
+    "items": [
+     {
+      "text": "Ti ho mandato una foto"
+     },
+     {
+      "text": "Ci siamo già incontrati?"
+     }
+    ]
+   },
+   "seed": 2001
+  },
+  {
+   "start": 225.51,
+   "end": 229.16,
+   "text": "Durante l'intervallo, una ragazza di un'altra classe si avvicina.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter",
+    "blondeGirl"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    0.7,
+    -1
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "neutral",
+   "emo2": "happy",
+   "tod": "day",
+   "seed": 2014
+  },
+  {
+   "start": 229.16,
+   "end": 231.9,
+   "text": "Nico, vero? Ti seguo su Instagram.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "blondeGirl",
+    "nicoAfter"
+   ],
+   "at": [
+    0.7,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.6,
+    -1
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "happy",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2027
+  },
+  {
+   "start": 231.9,
+   "end": 233.7,
+   "text": "Non hai idea di chi sia.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "blondeGirl"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    0.7,
+    -1
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "confused",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 2040
+  },
+  {
+   "start": 233.7,
+   "end": 236.08,
+   "text": "Eppure lei conosce già il tuo nome.",
+   "env": "liceo_corridor",
+   "framing": "two",
+   "cast": [
+    "nicoAfter",
+    "blondeGirl"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    0.7,
+    -1
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "surprised",
+   "emo2": "happy",
+   "tod": "day",
+   "seed": 2053
+  },
+  {
+   "start": 236.08,
+   "end": 241.16,
+   "text": "Nel frattempo, il tuo profilo passa da poche centinaia a migliaia di follower.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "proud",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "feed",
+    "from": 312,
+    "to": 4800,
+    "lines": [
+     "nico",
+     "Nuovi follower: +4.488"
+    ]
+   },
+   "seed": 2066
+  },
+  {
+   "start": 241.16,
+   "end": 244.01,
+   "text": "Sofia comincia a mettere like alle tue storie.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "happy",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Notifiche",
+     "sofia.r ha messo mi piace alla tua storia",
+     "sofia.r ha messo mi piace a 4 foto"
+    ]
+   },
+   "seed": 2079
+  },
+  {
+   "start": 244.01,
+   "end": 245.35,
+   "text": "Poi ti scrive.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "excited",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "seed": 2092
+  },
+  {
+   "start": 245.35,
+   "end": 246.44,
+   "text": "Che fai sabato sera?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Che fai sabato sera?"
+     }
+    ]
+   },
+   "seed": 2105
+  },
+  {
+   "start": 246.44,
+   "end": 248.24,
+   "text": "Non lo so ancora. Perché?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "shy",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Che fai sabato sera?"
+     },
+     {
+      "me": true,
+      "text": "Non lo so ancora. Perché?"
+     }
+    ]
+   },
+   "seed": 2118
+  },
+  {
+   "start": 248.24,
+   "end": 251.14,
+   "text": "Vieni alla festa di Matteo. Ci sarò anch'io.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "awe",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Che fai sabato sera?"
+     },
+     {
+      "me": true,
+      "text": "Non lo so ancora. Perché?"
+     },
+     {
+      "text": "Vieni alla festa di Matteo. Ci sarò anch'io."
+     }
+    ]
+   },
+   "seed": 2131
+  },
+  {
+   "start": 251.14,
+   "end": 255.26,
+   "text": "Rileggi il messaggio. Due volte. Poi tre.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "happy",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Che fai sabato sera?"
+     },
+     {
+      "me": true,
+      "text": "Non lo so ancora. Perché?"
+     },
+     {
+      "text": "Vieni alla festa di Matteo. Ci sarò anch'io."
+     }
+    ]
+   },
+   "seed": 2144
+  },
+  {
+   "start": 255.26,
+   "end": 258.41,
+   "text": "Leo, seduto accanto a te, nota il sorriso.",
+   "env": "liceo_aula",
+   "framing": "two",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "happy",
+   "emo2": "worried",
+   "tod": "day",
+   "transition": "whip",
+   "seed": 2157
+  },
+  {
+   "start": 258.41,
+   "end": 259.16,
+   "text": "È Sofia?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.05,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "neutral",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2170
+  },
+  {
+   "start": 259.16,
+   "end": 260.65,
+   "text": "Forse.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "shy",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2183
+  },
+  {
+   "start": 260.65,
+   "end": 262.53,
+   "text": "Ah. Capito.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.05,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "deadpan",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2196
+  },
+  {
+   "start": 262.53,
+   "end": 263.57,
+   "text": "Che c'è?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "confused",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2209
+  },
+  {
+   "start": 263.57,
+   "end": 267.64,
+   "text": "Niente. Solo che fino alla settimana scorsa non ti rispondeva nemmeno.",
+   "env": "liceo_aula",
+   "framing": "ots",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "at": [
+    -2.05,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "sad",
+   "speaker": 0,
+   "gaze": "away",
+   "tod": "day",
+   "seed": 2222
+  },
+  {
+   "start": 267.64,
+   "end": 269.44,
+   "text": "Non gli dai importanza.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "smug",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 2235
+  },
+  {
+   "start": 269.44,
+   "end": 272.33,
+   "text": "Adesso hai finalmente l'attenzione che volevi.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "proud",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 2248
+  },
+  {
+   "start": 272.33,
+   "end": 274.88,
+   "text": "E non hai nessuna intenzione di rinunciarci.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "smug",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 2261
+  },
+  {
+   "start": 274.88,
+   "end": 277.03,
+   "text": "Sabato sera arrivi alla festa.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "shy",
+   "tod": "night",
+   "transition": "whip",
+   "walk": true,
+   "seed": 2274
+  },
+  {
+   "start": 277.03,
+   "end": 279.92,
+   "text": "Ci sono praticamente tutti quelli del liceo.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "away",
+   "tod": "night",
+   "seed": 2287
+  },
+  {
+   "start": 279.92,
+   "end": 282.76,
+   "text": "Sofia ti vede e viene subito verso di te.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "happy",
+   "emo2": "surprised",
+   "tod": "night",
+   "walk": true,
+   "seed": 2300
+  },
+  {
+   "start": 282.76,
+   "end": 284.48,
+   "text": "Pensavo non venissi.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "happy",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2313
+  },
+  {
+   "start": 284.48,
+   "end": 287.46,
+   "text": "Avevo detto che sarei venuto.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "smug",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2326
+  },
+  {
+   "start": 287.46,
+   "end": 290.54,
+   "text": "Parlate, ridete e fate qualche foto.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "laugh",
+   "emo2": "laugh",
+   "tod": "night",
+   "seed": 2339
+  },
+  {
+   "start": 290.54,
+   "end": 292.9,
+   "text": "A un certo punto ti prende sottobraccio.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "happy",
+   "emo2": "surprised",
+   "gesture": "hold",
+   "tod": "night",
+   "seed": 2352
+  },
+  {
+   "start": 292.9,
+   "end": 295.76,
+   "text": "Ti devo chiedere una cosa.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "sly",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2365
+  },
+  {
+   "start": 295.76,
+   "end": 297.86,
+   "text": "Dimmi.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "happy",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2378
+  },
+  {
+   "start": 297.86,
+   "end": 299.56,
+   "text": "Hai presente Lorenzo?",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "neutral",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2391
+  },
+  {
+   "start": 299.56,
+   "end": 301.71,
+   "text": "Certo che lo conosci.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "deadpan",
+   "gaze": "away",
+   "tod": "night",
+   "seed": 2404
+  },
+  {
+   "start": 301.71,
+   "end": 305.51,
+   "text": "Era il ragazzo più popolare della scuola prima che tutti iniziassero a parlare di te.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "lorenzo",
+    "amicaA"
+   ],
+   "at": [
+    3.3,
+    -2.6
+   ],
+   "pose": "stand",
+   "at2": [
+    2.2,
+    -2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "gaze": "camera",
+   "tod": "night",
+   "seed": 2417
+  },
+  {
+   "start": 305.51,
+   "end": 306.92,
+   "text": "Ed è anche l'ex di Sofia.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "bored",
+   "gaze": "away",
+   "tod": "night",
+   "seed": 2430
+  },
+  {
+   "start": 306.92,
+   "end": 308.46,
+   "text": "Lei continua:",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "worried",
+   "tod": "night",
+   "seed": 2443
+  },
+  {
+   "start": 308.46,
+   "end": 314.74,
+   "text": "Mi sta scrivendo di nuovo. Non lo sopporto. Continua a comportarsi come se fossi ancora interessata a lui.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "disgust",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2456
+  },
+  {
+   "start": 314.74,
+   "end": 317.22,
+   "text": "E io cosa c'entro?",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "confused",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2469
+  },
+  {
+   "start": 317.22,
+   "end": 318.58,
+   "text": "Sofia sorride.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "tod": "night",
+   "seed": 2482
+  },
+  {
+   "start": 318.58,
+   "end": 322.86,
+   "text": "Potresti aiutarmi a fargli capire che sono andata avanti.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "sly",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2495
+  },
+  {
+   "start": 322.86,
+   "end": 325.8,
+   "text": "Capisci subito cosa intende.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "worried",
+   "gaze": "partner",
+   "tod": "night",
+   "seed": 2508
+  },
+  {
+   "start": 325.8,
+   "end": 328.67,
+   "text": "Vuoi che facciamo finta di stare insieme?",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "confused",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 2521
+  },
+  {
+   "start": 328.67,
+   "end": 332.595,
+   "text": "Solo per stasera. Dai, che problema c'è?",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "happy",
+   "speaker": 0,
+   "gesture": "shrug",
+   "tod": "night",
+   "seed": 2534
+  },
+  {
+   "start": 332.595,
+   "end": 334.14,
+   "text": "Dovresti rifiutare.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "seed": 2547
+  },
+  {
+   "start": 334.14,
+   "end": 335.82,
+   "text": "Ma guardi la sala.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "worried",
+   "gaze": "away",
+   "tod": "night",
+   "seed": 2560
+  },
+  {
+   "start": 335.82,
+   "end": 338.08,
+   "text": "Tutti vi stanno osservando.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "camera",
+   "tod": "night",
+   "seed": 2573
+  },
+  {
+   "start": 338.08,
+   "end": 340.98,
+   "text": "Lorenzo è dall'altra parte della stanza.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "lorenzo"
+   ],
+   "at": [
+    3.3,
+    -2.6
+   ],
+   "pose": "stand",
+   "emo": "smug",
+   "gaze": "camera",
+   "tod": "night",
+   "seed": 2586
+  },
+  {
+   "start": 340.98,
+   "end": 343.36,
+   "text": "E sta guardando proprio voi due.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "lorenzo"
+   ],
+   "at": [
+    3.3,
+    -2.6
+   ],
+   "pose": "stand",
+   "emo": "deadpan",
+   "gaze": "camera",
+   "tod": "night",
+   "seed": 2599
+  },
+  {
+   "start": 343.36,
+   "end": 346.07,
+   "text": "Quindi accetti.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "proud",
+   "gaze": "partner",
+   "tod": "night",
+   "seed": 2612
+  },
+  {
+   "start": 346.07,
+   "end": 348.13,
+   "text": "Sofia pubblica una storia.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "smug",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 2625
+  },
+  {
+   "start": 348.13,
+   "end": 350.93,
+   "text": "Una vostra foto. Sopra scrive:",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "nicoAfter"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.5,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "happy",
+   "emo2": "happy",
+   "tod": "night",
+   "seed": 2638
+  },
+  {
+   "start": 350.93,
+   "end": 354.08,
+   "text": "Finalmente qualcuno che mi capisce.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "smug",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "story",
+    "to": 640,
+    "lines": [
+     "Finalmente qualcuno che mi capisce."
+    ]
+   },
+   "seed": 2651
+  },
+  {
+   "start": 354.08,
+   "end": 357.74,
+   "text": "Nel giro di pochi minuti arrivano centinaia di reazioni.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "story",
+    "to": 640,
+    "lines": [
+     "Finalmente qualcuno che mi capisce."
+    ]
+   },
+   "seed": 2664
+  },
+  {
+   "start": 357.74,
+   "end": 359.84,
+   "text": "Lorenzo se ne va dalla festa.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "lorenzo"
+   ],
+   "at": [
+    3.3,
+    -2.6
+   ],
+   "pose": "stand",
+   "emo": "disgust",
+   "gaze": "away",
+   "react": "shake",
+   "tod": "night",
+   "seed": 2677
+  },
+  {
+   "start": 359.84,
+   "end": 362.34,
+   "text": "Sofia guarda il telefono e sorride.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "smug",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 2690
+  },
+  {
+   "start": 362.34,
+   "end": 365.16,
+   "text": "Tu pensi che stia sorridendo per te.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "sofia"
+   ],
+   "at": [
+    -0.5,
+    -2.2
+   ],
+   "pose": "stand",
+   "at2": [
+    0.8,
+    -2.2
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "happy",
+   "gaze": "partner",
+   "tod": "night",
+   "seed": 2703
+  },
+  {
+   "start": 365.16,
+   "end": 366.5,
+   "text": "Non è così.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia"
+   ],
+   "at": [
+    0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "deadpan",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 2716
+  },
+  {
+   "start": 366.5,
+   "end": 369.36,
+   "text": "Lunedì mattina sei in corridoio.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -5
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 2729
+  },
+  {
+   "start": 369.36,
+   "end": 371.61,
+   "text": "Sofia è vicino alle macchinette con due sue amiche.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    1,
+    -8
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.2,
+    -8.4
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "happy",
+   "emo2": "laugh",
+   "tod": "day",
+   "seed": 2742
+  },
+  {
+   "start": 371.61,
+   "end": 374,
+   "text": "Ti avvicini per salutarla.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -3
+   ],
+   "pose": "stand",
+   "emo": "happy",
+   "tod": "day",
+   "walk": true,
+   "seed": 2755
+  },
+  {
+   "start": 374,
+   "end": 377.32,
+   "text": "Ma prima di raggiungerle, senti una conversazione.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -3
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "away",
+   "react": "tilt",
+   "tod": "day",
+   "seed": 2768
+  },
+  {
+   "start": 377.32,
+   "end": 380.44,
+   "text": "Allora? Tu e Nico state insieme?",
+   "env": "liceo_corridor",
+   "framing": "two",
+   "cast": [
+    "amicaA",
+    "sofia"
+   ],
+   "at": [
+    -0.2,
+    -8.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1,
+    -8
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "excited",
+   "emo2": "smug",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2781
+  },
+  {
+   "start": 380.44,
+   "end": 382.05,
+   "text": "Sofia ride.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    1,
+    -8
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.2,
+    -8.4
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "laugh",
+   "tod": "day",
+   "seed": 2794
+  },
+  {
+   "start": 382.05,
+   "end": 383.46,
+   "text": "Ma no, dai.",
+   "env": "liceo_corridor",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    1,
+    -8
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.2,
+    -8.4
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2807
+  },
+  {
+   "start": 383.46,
+   "end": 386.46,
+   "text": "Però alla festa sembravate una coppia.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "amicaA",
+    "sofia"
+   ],
+   "at": [
+    -0.2,
+    -8.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1,
+    -8
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "happy",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2820
+  },
+  {
+   "start": 386.46,
+   "end": 390.52,
+   "text": "Mi serviva solo per far ingelosire Lorenzo. E ha funzionato benissimo.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    1,
+    -8
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.2,
+    -8.4
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "sly",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2833
+  },
+  {
+   "start": 390.52,
+   "end": 393.36,
+   "text": "Le sue amiche scoppiano a ridere.",
+   "env": "liceo_corridor",
+   "framing": "two",
+   "cast": [
+    "amicaA",
+    "amicaB"
+   ],
+   "at": [
+    -0.2,
+    -8.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1.9,
+    -8.5
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "laugh",
+   "emo2": "laugh",
+   "tod": "day",
+   "seed": 2846
+  },
+  {
+   "start": 393.36,
+   "end": 395.32,
+   "text": "E Nico? Ci è cascato?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "amicaB",
+    "sofia"
+   ],
+   "at": [
+    1.9,
+    -8.5
+   ],
+   "pose": "stand",
+   "at2": [
+    1,
+    -8
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "sly",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2859
+  },
+  {
+   "start": 395.32,
+   "end": 397.4,
+   "text": "Secondo te?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "amicaB"
+   ],
+   "at": [
+    1,
+    -8
+   ],
+   "pose": "stand",
+   "at2": [
+    1.9,
+    -8.5
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "smug",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 2872
+  },
+  {
+   "start": 397.4,
+   "end": 398.99,
+   "text": "Non senti più il resto.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.5,
+    -3
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "yaw": 0.15,
+   "seed": 2885
+  },
+  {
+   "start": 398.99,
+   "end": 401.62,
+   "text": "Ti allontani senza farti vedere.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "tod": "day",
+   "walk": true,
+   "seed": 2898
+  },
+  {
+   "start": 401.62,
+   "end": 404.96,
+   "text": "Dopo qualche minuto Sofia ti scrive.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "notif",
+    "lines": [
+     "sofia.r",
+     "Ti ha scritto"
+    ]
+   },
+   "seed": 2911
+  },
+  {
+   "start": 404.96,
+   "end": 406.76,
+   "text": "Ehi, stasera ci sei?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Ehi, stasera ci sei?"
+     }
+    ]
+   },
+   "seed": 2924
+  },
+  {
+   "start": 406.76,
+   "end": 409.14,
+   "text": "La fissi per qualche secondo.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "deadpan",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Ehi, stasera ci sei?"
+     }
+    ]
+   },
+   "seed": 2937
+  },
+  {
+   "start": 409.14,
+   "end": 410.8,
+   "text": "Poi rispondi:",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Ehi, stasera ci sei?"
+     }
+    ]
+   },
+   "seed": 2950
+  },
+  {
+   "start": 410.8,
+   "end": 412.64,
+   "text": "Lascia perdere.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Ehi, stasera ci sei?"
+     },
+     {
+      "me": true,
+      "text": "Lascia perdere."
+     }
+    ]
+   },
+   "seed": 2963
+  },
+  {
+   "start": 412.64,
+   "end": 413.94,
+   "text": "Lei visualizza.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "text": "Ehi, stasera ci sei?"
+     },
+     {
+      "me": true,
+      "text": "Lascia perdere."
+     },
+     {
+      "text": "Visualizzato  ✓✓"
+     }
+    ]
+   },
+   "seed": 2976
+  },
+  {
+   "start": 413.94,
+   "end": 416,
+   "text": "Ma che ti prende?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "me": true,
+      "text": "Lascia perdere."
+     },
+     {
+      "text": "Ma che ti prende?"
+     }
+    ]
+   },
+   "seed": 2989
+  },
+  {
+   "start": 416,
+   "end": 417.64,
+   "text": "Lo sai benissimo.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "angry",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "me": true,
+      "text": "Lascia perdere."
+     },
+     {
+      "text": "Ma che ti prende?"
+     },
+     {
+      "me": true,
+      "text": "Lo sai benissimo."
+     }
+    ]
+   },
+   "seed": 3002
+  },
+  {
+   "start": 417.64,
+   "end": 419.99,
+   "text": "Passano trenta secondi.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "seed": 3015
+  },
+  {
+   "start": 419.99,
+   "end": 424.79,
+   "text": "Nico, non ti ho mai detto che stavamo insieme. Non montarti la testa.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "sofia.r"
+    ],
+    "items": [
+     {
+      "me": true,
+      "text": "Lo sai benissimo."
+     },
+     {
+      "text": "Nico, non ti ho mai detto che stavamo insieme. Non montarti la testa."
+     }
+    ]
+   },
+   "seed": 3028
+  },
+  {
+   "start": 424.79,
+   "end": 426.64,
+   "text": "Non rispondi.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 3041
+  },
+  {
+   "start": 426.64,
+   "end": 428.72,
+   "text": "Ma non è finita.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 3054
+  },
+  {
+   "start": 428.72,
+   "end": 432.19,
+   "text": "Poco dopo, Lorenzo ti ferma in corridoio.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "lorenzo",
+    "nicoAfter"
+   ],
+   "at": [
+    0.65,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.65,
+    -1
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "emo2": "worried",
+   "tod": "day",
+   "walk": true,
+   "seed": 3067
+  },
+  {
+   "start": 432.19,
+   "end": 433.74,
+   "text": "Allora, nuovo arrivato.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "lorenzo",
+    "nicoAfter"
+   ],
+   "at": [
+    0.65,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.65,
+    -1
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3080
+  },
+  {
+   "start": 433.74,
+   "end": 435.15,
+   "text": "Che vuoi?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "lorenzo"
+   ],
+   "at": [
+    -0.65,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    0.65,
+    -1
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "angry",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3093
+  },
+  {
+   "start": 435.15,
+   "end": 436.1,
+   "text": "Lui sorride.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "lorenzo",
+    "nicoAfter"
+   ],
+   "at": [
+    0.65,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.65,
+    -1
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "tod": "day",
+   "seed": 3106
+  },
+  {
+   "start": 436.1,
+   "end": 438.46,
+   "text": "Niente. Volevo solo ringraziarti.",
+   "env": "liceo_corridor",
+   "framing": "ots",
+   "cast": [
+    "lorenzo",
+    "nicoAfter"
+   ],
+   "at": [
+    0.65,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.65,
+    -1
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3119
+  },
+  {
+   "start": 438.46,
+   "end": 439.7,
+   "text": "Per cosa?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "lorenzo"
+   ],
+   "at": [
+    -0.65,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    0.65,
+    -1
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "confused",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3132
+  },
+  {
+   "start": 439.7,
+   "end": 443.66,
+   "text": "Per avermi fatto capire quanto facilmente Sofia possa usare qualcuno.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "lorenzo",
+    "nicoAfter"
+   ],
+   "at": [
+    0.65,
+    -1
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.65,
+    -1
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "deadpan",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3145
+  },
+  {
+   "start": 443.66,
+   "end": 445.56,
+   "text": "Poi se ne va.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.65,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 3158
+  },
+  {
+   "start": 445.56,
+   "end": 448.49,
+   "text": "Non sai cosa ti dà più fastidio.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.65,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "seed": 3171
+  },
+  {
+   "start": 448.49,
+   "end": 450.09,
+   "text": "Che Sofia ti abbia usato?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.65,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "jealous",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 3184
+  },
+  {
+   "start": 450.09,
+   "end": 452.02,
+   "text": "O che Lorenzo abbia ragione?",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.65,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 3197
+  },
+  {
+   "start": 452.02,
+   "end": 453.86,
+   "text": "Martedì.",
+   "env": "liceo_corridor",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 3210
+  },
+  {
+   "start": 453.86,
+   "end": 456.51,
+   "text": "La tua foto alla festa è ancora in giro.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "story",
+    "to": 1900,
+    "lines": [
+     "Foto dalla festa di Matteo"
+    ]
+   },
+   "seed": 3223
+  },
+  {
+   "start": 456.51,
+   "end": 461.19,
+   "text": "Qualcuno crea un meme con una tua vecchia fotografia e quella nuova.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "meme",
+    "lines": [
+     "Aggiornamento disponibile",
+     "condiviso 312 volte"
+    ]
+   },
+   "seed": 3236
+  },
+  {
+   "start": 461.19,
+   "end": 462.6,
+   "text": "La didascalia dice:",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "neutral",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "meme",
+    "lines": [
+     "Aggiornamento disponibile",
+     "condiviso 312 volte"
+    ]
+   },
+   "seed": 3249
+  },
+  {
+   "start": 462.6,
+   "end": 466.53,
+   "text": "Aggiornamento disponibile: Nico due punto zero.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "meme",
+    "big": true,
+    "lines": [
+     "Aggiornamento disponibile: Nico 2.0",
+     "condiviso 312 volte"
+    ]
+   },
+   "seed": 3262
+  },
+  {
+   "start": 466.53,
+   "end": 468.6,
+   "text": "All'inizio ridi anche tu.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "laugh",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "meme",
+    "lines": [
+     "Aggiornamento disponibile: Nico 2.0",
+     "condiviso 312 volte"
+    ]
+   },
+   "seed": 3275
+  },
+  {
+   "start": 468.6,
+   "end": 473.14,
+   "text": "Poi iniziano i commenti. C'è chi dice che sei un'altra persona.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Commenti (1.204)",
+     "Ma è un'altra persona?"
+    ]
+   },
+   "seed": 3288
+  },
+  {
+   "start": 473.14,
+   "end": 476.79,
+   "text": "Chi sostiene che usi filtri. Chi vuole sapere cosa hai fatto.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Commenti (1.204)",
+     "Ma è un'altra persona?",
+     "Usa i filtri, è ovvio",
+     "Cosa si è fatto??"
+    ]
+   },
+   "seed": 3301
+  },
+  {
+   "start": 476.79,
+   "end": 481.19,
+   "text": "E chi continua a chiederti se Sofia sia davvero la tua ragazza.",
+   "env": "liceo_corridor",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -0.6,
+    -1
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Commenti (1.204)",
+     "Usa i filtri, è ovvio",
+     "Cosa si è fatto??",
+     "Ma Sofia è davvero la sua ragazza?"
+    ]
+   },
+   "seed": 3314
+  },
+  {
+   "start": 481.19,
+   "end": 484.79,
+   "text": "A scuola, ogni volta che entri in una stanza, qualcuno ha già il telefono in mano.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "tod": "day",
+   "walk": true,
+   "phones": true,
+   "seed": 3327
+  },
+  {
+   "start": 484.79,
+   "end": 489.9,
+   "text": "Non puoi più fare una cosa senza che diventi una storia.",
+   "env": "liceo_aula",
+   "framing": "ots",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "worried",
+   "gaze": "camera",
+   "tod": "day",
+   "phones": true,
+   "seed": 3340
+  },
+  {
+   "start": 489.9,
+   "end": 492.45,
+   "text": "Leo non ti scrive da due giorni.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "chat",
+    "lines": [
+     "Leo"
+    ],
+    "items": [
+     {
+      "text": "Ci vediamo da me sabato?"
+     },
+     {
+      "me": true,
+      "text": "Ok, ti scrivo"
+     },
+     {
+      "text": "Ultimo accesso: 2 giorni fa"
+     }
+    ]
+   },
+   "seed": 3353
+  },
+  {
+   "start": 492.45,
+   "end": 494.62,
+   "text": "Alla fine lo trovi fuori da scuola.",
+   "env": "piazza",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "side": 1,
+   "emo": "worried",
+   "emo2": "deadpan",
+   "tod": "day",
+   "transition": "whip",
+   "walk": true,
+   "seed": 3366
+  },
+  {
+   "start": 494.62,
+   "end": 496.97,
+   "text": "Oh, tutto a posto?",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "side": 1,
+   "emo": "shy",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3379
+  },
+  {
+   "start": 496.97,
+   "end": 498.34,
+   "text": "Lui ti guarda.",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "side": -1,
+   "emo": "deadpan",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 3392
+  },
+  {
+   "start": 498.34,
+   "end": 500.46,
+   "text": "Adesso ti ricordi che esisto?",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "side": -1,
+   "emo": "sad",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3405
+  },
+  {
+   "start": 500.46,
+   "end": 502.1,
+   "text": "Dai, non fare così.",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "side": 1,
+   "emo": "worried",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3418
+  },
+  {
+   "start": 502.1,
+   "end": 509.79,
+   "text": "Non faccio così. È che quando ti cercavo io, non avevi tempo. Adesso che ti stanno tutti dietro, hai bisogno di un amico?",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "side": -1,
+   "emo": "sad",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3431
+  },
+  {
+   "start": 509.79,
+   "end": 511.59,
+   "text": "Rimani in silenzio.",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "leo"
+   ],
+   "side": 1,
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "seed": 3444
+  },
+  {
+   "start": 511.59,
+   "end": 513.05,
+   "text": "Lui prende lo zaino.",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "side": -1,
+   "emo": "deadpan",
+   "gaze": "away",
+   "gesture": "hold",
+   "tod": "day",
+   "seed": 3457
+  },
+  {
+   "start": 513.05,
+   "end": 514.36,
+   "text": "Ci vediamo, Nico.",
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "leo",
+    "nicoAfter"
+   ],
+   "side": -1,
+   "emo": "deadpan",
+   "speaker": 0,
+   "tod": "day",
+   "seed": 3470
+  },
+  {
+   "start": 514.36,
+   "end": 516.54,
+   "text": "E se ne va.",
+   "env": "piazza",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "emo": "sad",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 3483
+  },
+  {
+   "start": 516.54,
+   "end": 518.24,
+   "text": "Quella sera torni a casa.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "tired",
+   "tod": "night",
+   "transition": "whip",
+   "walk": true,
+   "seed": 3496
+  },
+  {
+   "start": 518.24,
+   "end": 521.05,
+   "text": "L'app è ancora sul telefono.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "tired",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "timer",
+    "lines": [
+     "TRASFORMAZIONE ATTIVA",
+     "ON"
+    ],
+    "to": 20
+   },
+   "seed": 3509
+  },
+  {
+   "start": 521.05,
+   "end": 523.7,
+   "text": "Un giorno e dodici ore rimanenti.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "timer",
+    "lines": [
+     "TEMPO RIMANENTE",
+     "1g 12h"
+    ],
+    "to": 20
+   },
+   "seed": 3522
+  },
+  {
+   "start": 523.7,
+   "end": 527.5,
+   "text": "Per la prima volta, speri che il tempo passi più lentamente.",
+   "env": "camera_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0.7,
+    -3.2
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "camera",
+   "tod": "night",
+   "hold": true,
+   "seed": 3535
+  },
+  {
+   "start": 527.5,
+   "end": 529.56,
+   "text": "Venerdì sera.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "tod": "night",
+   "transition": "whip",
+   "walk": true,
+   "seed": 3548
+  },
+  {
+   "start": 529.56,
+   "end": 532.15,
+   "text": "Sono quasi le undici e cinquantatré.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "gaze": "down",
+   "tod": "night",
+   "yaw": -0.3,
+   "hold": true,
+   "seed": 3561
+  },
+  {
+   "start": 532.15,
+   "end": 533.84,
+   "text": "Sei di nuovo alla festa di Matteo.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "away",
+   "tod": "night",
+   "seed": 3574
+  },
+  {
+   "start": 533.84,
+   "end": 535.89,
+   "text": "Sofia è lì.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "lorenzo"
+   ],
+   "at": [
+    0.6,
+    -2.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1.8,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "happy",
+   "emo2": "smug",
+   "tod": "night",
+   "seed": 3587
+  },
+  {
+   "start": 535.89,
+   "end": 538.32,
+   "text": "Ti vede, ma non viene a salutarti.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "lorenzo"
+   ],
+   "at": [
+    0.6,
+    -2.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1.8,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "deadpan",
+   "gaze": "camera",
+   "tod": "night",
+   "seed": 3600
+  },
+  {
+   "start": 538.32,
+   "end": 540.21,
+   "text": "È impegnata a parlare con Lorenzo.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "lorenzo"
+   ],
+   "at": [
+    0.6,
+    -2.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1.8,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "happy",
+   "emo2": "smug",
+   "tod": "night",
+   "seed": 3613
+  },
+  {
+   "start": 540.21,
+   "end": 544.13,
+   "text": "A un certo punto lui le mette un braccio intorno alle spalle.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "lorenzo",
+    "sofia"
+   ],
+   "at": [
+    1.8,
+    -2.4
+   ],
+   "pose": "stand",
+   "at2": [
+    0.6,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": -1,
+   "emo": "smug",
+   "emo2": "happy",
+   "gesture": "hold",
+   "tod": "night",
+   "seed": 3626
+  },
+  {
+   "start": 544.13,
+   "end": 545.6,
+   "text": "Lei non si allontana.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "lorenzo"
+   ],
+   "at": [
+    0.6,
+    -2.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1.8,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "smug",
+   "tod": "night",
+   "seed": 3639
+  },
+  {
+   "start": 545.6,
+   "end": 547,
+   "text": "Guardi il telefono.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "seed": 3652
+  },
+  {
+   "start": 547,
+   "end": 551.17,
+   "text": "Il video di cui abbiamo parlato all'inizio è appena stato pubblicato.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "story",
+    "to": 12,
+    "lines": [
+     "sofia.r ha pubblicato un video"
+    ]
+   },
+   "seed": 3665
+  },
+  {
+   "start": 551.17,
+   "end": 553.22,
+   "text": "Sofia ride davanti alla telecamera.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -2.85,
+    -4.72
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -4.72
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "laugh",
+   "emo2": "laugh",
+   "tod": "night",
+   "phone": "video",
+   "seed": 3678
+  },
+  {
+   "start": 553.22,
+   "end": 555.96,
+   "text": "Era solo per far ingelosire Lorenzo.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "amicaA"
+   ],
+   "at": [
+    -2.85,
+    -4.72
+   ],
+   "pose": "sit",
+   "at2": [
+    -2.05,
+    -4.72
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "smug",
+   "emo2": "laugh",
+   "speaker": 0,
+   "tod": "night",
+   "phone": "video",
+   "seed": 3691
+  },
+  {
+   "start": 555.96,
+   "end": 557.94,
+   "text": "Leggi i commenti.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Commenti"
+    ]
+   },
+   "seed": 3704
+  },
+  {
+   "start": 557.94,
+   "end": 559.3,
+   "text": "Povero Nico.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Commenti",
+     "Povero Nico."
+    ]
+   },
+   "seed": 3717
+  },
+  {
+   "start": 559.3,
+   "end": 561.9,
+   "text": "Ma davvero pensava che lei fosse interessata?",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Commenti",
+     "Povero Nico.",
+     "Ma davvero pensava che lei fosse interessata?"
+    ]
+   },
+   "seed": 3730
+  },
+  {
+   "start": 561.9,
+   "end": 563.58,
+   "text": "Che figura.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Commenti",
+     "Povero Nico.",
+     "Ma davvero pensava che lei fosse interessata?",
+     "Che figura."
+    ]
+   },
+   "seed": 3743
+  },
+  {
+   "start": 563.58,
+   "end": 564.91,
+   "text": "Il tuo telefono",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "timer",
+    "big": true,
+    "lines": [
+     "TRASFORMAZIONE IN SCADENZA",
+     "7 MIN",
+     "hot"
+    ],
+    "to": 12
+   },
+   "seed": 3756
+  },
+  {
+   "start": 564.91,
+   "end": 565.72,
+   "text": "vibra.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "tired",
+   "gaze": "away",
+   "tod": "night",
+   "yaw": -0.2,
+   "empty": true,
+   "seed": 3769
+  },
+  {
+   "start": 565.72,
+   "end": 568.37,
+   "text": "Ti restano trenta secondi.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "screen": {
+    "kind": "timer",
+    "big": true,
+    "lines": [
+     "TRASFORMAZIONE IN SCADENZA",
+     "0:30",
+     "hot"
+    ],
+    "to": 3
+   },
+   "seed": 3782
+  },
+  {
+   "start": 568.37,
+   "end": 569.23,
+   "text": "Vai in bagno.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "tod": "night",
+   "transition": "whip",
+   "walk": true,
+   "rev": true,
+   "seed": 3795
+  },
+  {
+   "start": 569.23,
+   "end": 571.69,
+   "text": "Ti guardi allo specchio.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "worried",
+   "tod": "night",
+   "mirror": true,
+   "seed": 3808
+  },
+  {
+   "start": 571.69,
+   "end": 575.47,
+   "text": "Per sette giorni hai avuto tutto quello che volevi.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "sad",
+   "tod": "night",
+   "mirror": true,
+   "close": true,
+   "seed": 3821
+  },
+  {
+   "start": 575.47,
+   "end": 579.31,
+   "text": "Eppure, in quel momento, vorresti soltanto tornare indietro.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "camera",
+   "tod": "night",
+   "rev": true,
+   "seed": 3834
+  },
+  {
+   "start": 579.31,
+   "end": 581.17,
+   "text": "Dieci secondi.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "rev": true,
+   "screen": {
+    "kind": "timer",
+    "big": true,
+    "lines": [
+     "TRASFORMAZIONE IN SCADENZA",
+     "0:10",
+     "hot"
+    ],
+    "to": 1
+   },
+   "seed": 3847
+  },
+  {
+   "start": 581.17,
+   "end": 583.68,
+   "text": "Il tuo viso inizia a cambiare.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "surprised",
+   "tod": "night",
+   "mirror": true,
+   "seed": 3860
+  },
+  {
+   "start": 583.68,
+   "end": 584.593,
+   "text": "Tre.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "terrified",
+   "tod": "night",
+   "mirror": true,
+   "close": true,
+   "title": {
+    "words": [
+     "3"
+    ]
+   },
+   "seed": 3873
+  },
+  {
+   "start": 584.593,
+   "end": 585.568,
+   "text": "Due.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "terrified",
+   "tod": "night",
+   "mirror": true,
+   "close": true,
+   "title": {
+    "words": [
+     "2"
+    ]
+   },
+   "seed": 3886
+  },
+  {
+   "start": 585.568,
+   "end": 586.03,
+   "text": "Uno.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoAfter",
+    "nicoAfter"
+   ],
+   "emo": "sad",
+   "tod": "night",
+   "mirror": true,
+   "close": true,
+   "title": {
+    "words": [
+     "1"
+    ]
+   },
+   "seed": 3899
+  },
+  {
+   "start": 586.03,
+   "end": 589.48,
+   "text": "Lo specchio ti restituisce il tuo vecchio volto.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore",
+    "nicoBefore"
+   ],
+   "emo": "sad",
+   "tod": "night",
+   "mirror": true,
+   "close": true,
+   "seed": 3912
+  },
+  {
+   "start": 589.48,
+   "end": 591.68,
+   "text": "La trasformazione è finita.",
+   "env": "bagno_nico",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    0,
+    0.9
+   ],
+   "pose": "stand",
+   "emo": "deadpan",
+   "gaze": "down",
+   "tod": "night",
+   "hold": true,
+   "rev": true,
+   "screen": {
+    "kind": "black",
+    "lines": [
+     "TRASFORMAZIONE TERMINATA"
+    ]
+   },
+   "seed": 3925
+  },
+  {
+   "start": 591.68,
+   "end": 593.16,
+   "text": "Torni in sala.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "tod": "night",
+   "transition": "whip",
+   "walk": true,
+   "seed": 3938
+  },
+  {
+   "start": 593.16,
+   "end": 595.04,
+   "text": "Qualcuno ti guarda.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "seed": 3951
+  },
+  {
+   "start": 595.04,
+   "end": 596.31,
+   "text": "Una ragazza sussurra:",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "amicaB",
+    "amicaA"
+   ],
+   "at": [
+    -1.7,
+    -2.5
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.6,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "sly",
+   "emo2": "surprised",
+   "tod": "night",
+   "seed": 3964
+  },
+  {
+   "start": 596.31,
+   "end": 598.48,
+   "text": "Aspetta... ma non era Nico?",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "amicaB",
+    "amicaA"
+   ],
+   "at": [
+    -1.7,
+    -2.5
+   ],
+   "pose": "stand",
+   "at2": [
+    -0.6,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "confused",
+   "speaker": 0,
+   "tod": "night",
+   "seed": 3977
+  },
+  {
+   "start": 598.48,
+   "end": 599.86,
+   "text": "Un altro ride.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "itRagazzo"
+   ],
+   "at": [
+    1.5,
+    -1.2
+   ],
+   "pose": "stand",
+   "emo": "laugh",
+   "tod": "night",
+   "seed": 3990
+  },
+  {
+   "start": 599.86,
+   "end": 602.51,
+   "text": "Sofia ti osserva per un secondo.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "sofia",
+    "lorenzo"
+   ],
+   "at": [
+    0.6,
+    -2.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1.8,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "deadpan",
+   "gaze": "camera",
+   "tod": "night",
+   "seed": 4003
+  },
+  {
+   "start": 602.51,
+   "end": 604,
+   "text": "Poi torna a parlare con Lorenzo.",
+   "env": "casa_matteo_party",
+   "framing": "two",
+   "cast": [
+    "sofia",
+    "lorenzo"
+   ],
+   "at": [
+    0.6,
+    -2.4
+   ],
+   "pose": "stand",
+   "at2": [
+    1.8,
+    -2.4
+   ],
+   "pose2": "stand",
+   "side": 1,
+   "emo": "smug",
+   "emo2": "smug",
+   "tod": "night",
+   "seed": 4016
+  },
+  {
+   "start": 604,
+   "end": 606.31,
+   "text": "Nessuno ti ferma.",
+   "env": "casa_matteo_party",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "away",
+   "tod": "night",
+   "seed": 4029
+  },
+  {
+   "start": 606.31,
+   "end": 607.98,
+   "text": "Nessuno ti chiede cosa sia successo.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -0.8,
+    -2.2
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "seed": 4042
+  },
+  {
+   "start": 607.98,
+   "end": 610.98,
+   "text": "La festa continua come se niente fosse.",
+   "env": "casa_matteo_party",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.9,
+    -1.7
+   ],
+   "pose": "stand",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "night",
+   "yaw": 0.25,
+   "seed": 4055
+  },
+  {
+   "start": 610.98,
+   "end": 613.43,
+   "text": "Lunedì mattina.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "tired",
+   "tod": "day",
+   "transition": "whip",
+   "seed": 4068
+  },
+  {
+   "start": 613.43,
+   "end": 615.12,
+   "text": "Sei seduto in fondo alla classe.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "tired",
+   "gaze": "away",
+   "tod": "day",
+   "yaw": -0.5,
+   "seed": 4081
+  },
+  {
+   "start": 615.12,
+   "end": 617.74,
+   "text": "Il tuo profilo Instagram sta perdendo follower.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "feed",
+    "from": 4800,
+    "to": 3900,
+    "lines": [
+     "nico"
+    ]
+   },
+   "seed": 4094
+  },
+  {
+   "start": 617.74,
+   "end": 621.42,
+   "text": "Il video di Sofia ha superato centomila visualizzazioni.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "comments",
+    "lines": [
+     "Video di Sofia",
+     "100.000+ visualizzazioni",
+     "Povero Nico.",
+     "Che figura."
+    ]
+   },
+   "seed": 4107
+  },
+  {
+   "start": 621.42,
+   "end": 624.04,
+   "text": "Leo è seduto dall'altra parte dell'aula.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "nicoBefore",
+    "leo"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    1.9,
+    -1.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "sad",
+   "emo2": "sad",
+   "tod": "day",
+   "seed": 4120
+  },
+  {
+   "start": 624.04,
+   "end": 625.44,
+   "text": "Non vi parlate più.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "leo"
+   ],
+   "at": [
+    1.9,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 4133
+  },
+  {
+   "start": 625.44,
+   "end": 627.65,
+   "text": "Tutto è tornato come prima.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 4146
+  },
+  {
+   "start": 627.65,
+   "end": 629.86,
+   "text": "O almeno, quasi tutto.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "seed": 4159
+  },
+  {
+   "start": 629.86,
+   "end": 633.34,
+   "text": "Mentre stai per spegnere il telefono, ricevi una notifica.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "notif",
+    "lines": [
+     "App",
+     "Nuova notifica"
+    ]
+   },
+   "seed": 4172
+  },
+  {
+   "start": 633.34,
+   "end": 634.44,
+   "text": "È l'app.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "notif",
+    "lines": [
+     "App",
+     "Nuova notifica"
+    ]
+   },
+   "seed": 4185
+  },
+  {
+   "start": 634.44,
+   "end": 638.96,
+   "text": "La tua prova è terminata. Sotto appare una nuova domanda.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "deadpan",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "ending",
+    "lines": [
+     "APP",
+     "La tua prova è terminata."
+    ]
+   },
+   "seed": 4198
+  },
+  {
+   "start": 638.96,
+   "end": 642.36,
+   "text": "Vuoi assegnare la prossima trasformazione a qualcun altro?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "ask",
+    "to": 0,
+    "lines": [
+     "Vuoi assegnare la prossima trasformazione a qualcun altro?"
+    ]
+   },
+   "seed": 4211
+  },
+  {
+   "start": 642.36,
+   "end": 644.43,
+   "text": "Non tocchi niente.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "deadpan",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "ask",
+    "to": 0,
+    "lines": [
+     "Vuoi assegnare la prossima trasformazione a qualcun altro?"
+    ]
+   },
+   "seed": 4224
+  },
+  {
+   "start": 644.43,
+   "end": 645.54,
+   "text": "Blocchi lo schermo.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "black",
+    "lines": [
+     ""
+    ]
+   },
+   "seed": 4237
+  },
+  {
+   "start": 645.54,
+   "end": 651.36,
+   "text": "Ma, qualche banco più avanti, un ragazzo del primo anno sta fissando il proprio telefono.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "primoAnno",
+    "nicoBefore"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "worried",
+   "emo2": "sad",
+   "tod": "day",
+   "seed": 4250
+  },
+  {
+   "start": 651.36,
+   "end": 653.54,
+   "text": "È uno di quelli che nessuno nota.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "shy",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "seed": 4263
+  },
+  {
+   "start": 653.54,
+   "end": 655.05,
+   "text": "Apre una pubblicità.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "confused",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "ad",
+    "lines": [
+     "Vuoi diventare il ragazzo più attraente della scuola?",
+     "PROVA GRATUITA — 7 GIORNI"
+    ]
+   },
+   "seed": 4276
+  },
+  {
+   "start": 655.05,
+   "end": 658.03,
+   "text": "La stessa che avevi visto tu.",
+   "env": "liceo_aula",
+   "framing": "ots",
+   "cast": [
+    "nicoBefore",
+    "primoAnno"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -2,
+    -1.5
+   ],
+   "pose2": "sit",
+   "side": 1,
+   "emo": "worried",
+   "gaze": "partner",
+   "tod": "day",
+   "seed": 4289
+  },
+  {
+   "start": 658.03,
+   "end": 661.23,
+   "text": "Vuoi diventare il ragazzo più attraente della scuola?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "ad",
+    "lines": [
+     "Vuoi diventare il ragazzo più attraente della scuola?",
+     "PROVA GRATUITA — 7 GIORNI"
+    ]
+   },
+   "seed": 4302
+  },
+  {
+   "start": 661.23,
+   "end": 662,
+   "text": "Esita.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "seed": 4315
+  },
+  {
+   "start": 662,
+   "end": 663.74,
+   "text": "Poi guarda i suoi compagni.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "shy",
+   "gaze": "camera",
+   "tod": "day",
+   "yaw": 0.3,
+   "seed": 4328
+  },
+  {
+   "start": 663.74,
+   "end": 666.17,
+   "text": "Nessuno lo sta guardando.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "away",
+   "tod": "day",
+   "seed": 4341
+  },
+  {
+   "start": 666.17,
+   "end": 667.38,
+   "text": "Quindi preme sì.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "worried",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "ask",
+    "lines": [
+     "Vuoi attivare la trasformazione?"
+    ]
+   },
+   "seed": 4354
+  },
+  {
+   "start": 667.38,
+   "end": 671.73,
+   "text": "Lo schermo diventa nero. E compare una nuova scritta.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "surprised",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "black",
+    "lines": [
+     ""
+    ]
+   },
+   "seed": 4367
+  },
+  {
+   "start": 671.73,
+   "end": 673.84,
+   "text": "Nuova trasformazione attivata.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "primoAnno"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "emo": "neutral",
+   "gaze": "down",
+   "tod": "day",
+   "hold": true,
+   "screen": {
+    "kind": "black",
+    "lines": [
+     "Nuova trasformazione attivata."
+    ]
+   },
+   "seed": 4380
+  },
+  {
+   "start": 673.84,
+   "end": 676.76,
+   "text": "Perché, a quanto pare, non eri il primo.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "sad",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 4393
+  },
+  {
+   "start": 676.76,
+   "end": 678.8,
+   "text": "E non sarai nemmeno l'ultimo.",
+   "env": "liceo_aula",
+   "framing": "wide",
+   "cast": [
+    "primoAnno",
+    "nicoBefore"
+   ],
+   "at": [
+    -2,
+    -1.5
+   ],
+   "pose": "sit",
+   "at2": [
+    -3.3,
+    -3.5
+   ],
+   "pose2": "sit",
+   "side": -1,
+   "emo": "neutral",
+   "emo2": "sad",
+   "tod": "day",
+   "seed": 4406
+  },
+  {
+   "start": 678.8,
+   "end": 680.12,
+   "text": "E tu?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "deadpan",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 4419
+  },
+  {
+   "start": 680.12,
+   "end": 685.8,
+   "text": "Accetteresti di diventare il ragazzo più attraente della scuola, sapendo che tutto potrebbe finire così?",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "neutral",
+   "gaze": "camera",
+   "tod": "day",
+   "seed": 4432
+  },
+  {
+   "start": 685.8,
+   "end": 687.63,
+   "text": "Scrivi la tua risposta nei commenti.",
+   "env": "liceo_aula",
+   "framing": "close",
+   "cast": [
+    "nicoBefore"
+   ],
+   "at": [
+    -3.3,
+    -3.5
+   ],
+   "pose": "sit",
+   "emo": "neutral",
+   "gaze": "camera",
+   "tod": "day",
+   "screen": {
+    "kind": "ending",
+    "lines": [
+     "E TU?",
+     "Scrivi la tua risposta nei commenti."
+    ]
+   },
+   "seed": 4445
+  }
+ ]
+}

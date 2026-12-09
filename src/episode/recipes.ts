@@ -8,6 +8,7 @@ import {act} from '../perform/acting';
 import type {Arms, Face} from '../style/characterCanvas';
 import type {Channel} from '../channel';
 import type {Beat} from './types';
+import {epShot, EP_ENVS, TEEN_POOL} from './epshot';
 
 /**
  * Framing recipes: (beat, duration, index) -> ShotSpec.
@@ -273,7 +274,7 @@ function compileShot(b: Beat, i: number, ctx: CompileCtx): CompiledShot {
   const lang = ctx.ch?.lang;
   // v15: backstage people for the opera stage (a stage full of street extras = wrong place)
   const OPERA = ['itMacchinista', 'itBallerina', 'itSuggeritrice', 'itMaestro', 'itCritico', 'itSoprano', 'itTenore', 'itImpresario'];
-  const pool = b.env === 'palco' ? OPERA : (lang && POOLS[lang]) || EXTRAS;
+  const pool = EP_ENVS.has(String(b.env)) ? TEEN_POOL : b.env === 'palco' ? OPERA : (lang && POOLS[lang]) || EXTRAS;
   const boost = ctx.ch?.acting?.gestureBoost;
   // v6: principals never appear a second time in the background (v5 stills showed the hero's clone standing next to him)
   const principals = new Set<string>(b.cast);
@@ -315,6 +316,8 @@ function compileShot(b: Beat, i: number, ctx: CompileCtx): CompiledShot {
     // v15: an OTS foreground head is a back-lit silhouette in the film (dark, soft rim) — never a bright disc that competes with the speaker
     ...(extra.back && !extra.tint ? {tint: '#8f88aa'} : {}), ...extra, scale: (extra.scale ?? 1) * kidK(mate), ...withTilt(A1, extra),
   });
+
+  if (EP_ENVS.has(String(b.env))) return epShot({b, dur, side, push, seed, subjActor, mateActor, groups, walkers, pool: bgPool.length ? bgPool : pool, pushed, lookBias, A0, A1, base, whip}) as CompiledShot;
 
   /* ------------------------------------------------------------------ bus: two seats, window mullions */
   if (b.env === 'bus') {

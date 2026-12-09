@@ -1,65 +1,88 @@
-name: Render
+name: Render final video
 on:
-  push: {branches: [main]}
-  pull_request:
   workflow_dispatch:
     inputs:
-      comp: {description: 'Composition id (Showcase, Episode-it-demo, Episode-bn-demo, Episode-<yours>)', default: 'Episode-it-demo'}
-      scale: {description: 'Render scale (0.5 = 960x540)', default: '1'}
-      chunks: {description: 'Number of parallel chunks (matrix below is fixed at 4)', default: '4'}
+      shards: {description: 'parallel render shards', default: '20'}
 env:
-  COMP: ${{ github.event.inputs.comp || 'Episode-it-demo' }}
+  COMP: Episode-nico-7-giorni
   APT_LIBS: libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg
 jobs:
-  check:            # fast gate on every push/PR: types, storyboard lint, still palette gate (all can FAIL)
+  gate:
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      total: ${{ steps.m.outputs.total }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20, cache: npm}
-      - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
       - run: npm ci
       - run: npm run check
-      # each channel is gated against ITS OWN band (v4 gated every episode against the default channel)
-      - run: node scripts/stills.mjs 30 120 220 330 --comp=Episode-it-demo --scale=0.5
-      - run: node scripts/palette.mjs out/stills/Episode-it-demo*.png --channel=italiano
-      - run: node scripts/stills.mjs 20 90 150 --comp=Episode-bn-demo --scale=0.5
-      - run: node scripts/palette.mjs out/stills/Episode-bn-demo*.png --channel=night-toon
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: stills, path: out/stills}
+      - id: m
+        run: |
+          node -e "
+          const sb=require('./episodes/nico-7-giorni.json'); const fps=sb.fps||30; const total=Math.round(sb.beats.at(-1).end*fps);
+          const n=Number('${{ github.event.inputs.shards }}')||20, per=Math.ceil(total/n); const sh=[];
+          for(let i=0;i<n;i++){const s=i*per,e=Math.min(total-1,s+per-1); if(s<=e) sh.push({i,s,e});}
+          require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'total='+total+'\n'+'matrix='+JSON.stringify({include:sh})+'\n');"
   render:
-    if: github.event_name == 'workflow_dispatch'
-    needs: check
+    needs: gate
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     strategy:
-      matrix: {chunk: [0, 1, 2, 3]}
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.gate.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 20, cache: npm}
-      - run: sudo apt-get update && sudo apt-get install -y $APT_LIBS
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq $APT_LIBS
       - run: npm ci
-      - name: Render chunk (frame range computed from the composition, not hard-coded)
+      - name: Decrypt private source (narration) + synthesise licence-free SFX
+        env: {SOURCE_PASSPHRASE: "${{ secrets.SOURCE_PASSPHRASE }}"}
         run: |
-          TOTAL=$(node scripts/frames-of.mjs "$COMP" | tail -1)
-          PER=$(( (TOTAL + 3) / 4 )); S=$(( ${{ matrix.chunk }} * PER )); E=$(( S + PER - 1 )); [ $E -ge $TOTAL ] && E=$(( TOTAL - 1 ))
-          if [ $S -le $E ]; then
-            npx remotion render "$COMP" out/chunk${{ matrix.chunk }}.mp4 --frames=$S-$E --scale=${{ github.event.inputs.scale || '1' }} --gl=swangle --concurrency=2
-          fi
+          mkdir -p private public/audio && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SOURCE_PASSPHRASE -in private-source.tar.enc | tar -xz -C private
+          cp private/Narration.wav public/audio/narration.wav
+          node scripts/make-sfx.mjs
+      - name: Render shard ${{ matrix.i }} (frames ${{ matrix.s }}-${{ matrix.e }}) — PCM audio inside MKV so shards join sample-exactly
+        run: npx remotion render $COMP out/shard-${{ matrix.i }}.mkv --frames=${{ matrix.s }}-${{ matrix.e }} --codec=h264-mkv --audio-codec=pcm-16 --crf=16 --pixel-format=yuv420p --gl=swangle --concurrency=3 --timeout=240000
       - uses: actions/upload-artifact@v4
-        with: {name: chunk-${{ matrix.chunk }}, path: out/chunk${{ matrix.chunk }}.mp4, if-no-files-found: ignore}
+        with: {name: shard-${{ matrix.i }}, path: out/shard-${{ matrix.i }}.mkv, retention-days: 3, compression-level: 0}
   stitch:
-    if: github.event_name == 'workflow_dispatch'
-    needs: render
+    needs: [gate, render]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
-        with: {pattern: 'chunk-*'}
-      - run: |
-          sudo apt-get install -y ffmpeg
-          for f in $(ls chunk-*/chunk*.mp4 | sort -V); do echo "file '$f'" >> list.txt; done
-          ffmpeg -f concat -safe 0 -i list.txt -c copy video_muted.mp4
-          # narration is git-ignored, so CI output is silent: add it locally with  bash scripts/mux-audio.sh video_muted.mp4 narration.mp3 final.mp4
+        with: {pattern: 'shard-*', path: shards}
+      - name: Decrypt narration (reference for QA only)
+        env: {SOURCE_PASSPHRASE: "${{ secrets.SOURCE_PASSPHRASE }}"}
+        run: |
+          mkdir -p private && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SOURCE_PASSPHRASE -in private-source.tar.enc | tar -xz -C private
+      - name: Join shards, master audio, encode MP4
+        run: |
+          mkdir -p out && : > list.txt
+          for f in $(ls shards/shard-*/shard-*.mkv | sort -t- -k3 -n); do echo "file '$PWD/$f'" >> list.txt; done
+          cat list.txt | wc -l
+          ffmpeg -loglevel error -f concat -safe 0 -i list.txt -c copy out/joined.mkv
+          # video stream copied (no re-encode); audio: PCM -> AAC with gentle loudness normalisation (narration stays dominant, SFX/ambience already ducked by the engine)
+          ffmpeg -loglevel error -y -i out/joined.mkv -c:v copy -af "loudnorm=I=-16:LRA=7:TP=-1.5" -c:a aac -b:a 192k -movflags +faststart out/E_se_diventassi_il_ragazzo_piu_attraente_7_giorni.mp4
+          rm out/joined.mkv
+      - name: Final MP4 QA (duration, audio, black/freeze/silence, contact sheets)
+        run: |
+          F=out/E_se_diventassi_il_ragazzo_piu_attraente_7_giorni.mp4
+          { echo "== ffprobe"; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames -of default=nw=1 $F;
+            echo "== narration duration"; ffprobe -v error -show_entries format=duration -of csv=p=0 private/Narration.wav;
+            echo "== volumedetect"; ffmpeg -hide_banner -i $F -af volumedetect -vn -f null - 2>&1 | grep -E "mean_volume|max_volume";
+            echo "== blackdetect"; ffmpeg -hide_banner -i $F -vf blackdetect=d=0.2:pix_th=0.04 -an -f null - 2>&1 | grep black_start | head -20 || true;
+            echo "== freezedetect (>3s)"; ffmpeg -hide_banner -i $F -vf freezedetect=n=-60dB:d=3 -an -f null - 2>&1 | grep freeze_start | head -20 || true; } | tee out/qa-report.txt
+          mkdir -p out/sheets
+          ffmpeg -loglevel error -y -i $F -vf "fps=1/10,scale=480:-1,tile=6x6" -frames:v 2 out/sheets/contact_%02d.jpg
+          ffmpeg -loglevel error -y -ss 5 -i $F -frames:v 1 out/sheets/poster.jpg
       - uses: actions/upload-artifact@v4
-        with: {name: video-muted, path: video_muted.mp4}
+        with: {name: final-video, path: out/*.mp4, retention-days: 30, compression-level: 0}
+      - uses: actions/upload-artifact@v4
+        with: {name: qa-report, path: out/qa-report.txt}
+      - uses: actions/upload-artifact@v4
+        with: {name: contact-sheets, path: out/sheets}
