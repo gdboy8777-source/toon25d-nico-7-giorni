@@ -1,0 +1,232 @@
+{
+ "title": "v11 animator pass: terrazza al tramonto, egg heads, hair, necks, shoes",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 4.2,
+   "env": "terrazza",
+   "framing": "wide",
+   "cast": [
+    "itRagazza",
+    "itSommelier"
+   ],
+   "text": "Questa sera il tetto di Roma è tutto nostro.",
+   "caption": "Questa sera il tetto di Roma è tutto nostro.",
+   "emo": "awe",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "golden"
+  },
+  {
+   "start": 4.2,
+   "end": 7.2,
+   "env": "terrazza",
+   "framing": "close",
+   "cast": [
+    "itRagazza",
+    "itSommelier"
+   ],
+   "text": "Un calice di rosso, il tramonto, e nessuna fretta.",
+   "caption": "Un calice di rosso, il tramonto, e nessuna fretta.",
+   "emo": "dreamy",
+   "emo2": "love",
+   "speaker": 0,
+   "tod": "golden",
+   "gesture": "heart"
+  },
+  {
+   "start": 7.2,
+   "end": 9.8,
+   "env": "terrazza",
+   "framing": "ots",
+   "cast": [
+    "itSommelier",
+    "itRagazza"
+   ],
+   "text": "Signorina, questo vino ha cent'anni di storia!",
+   "caption": "Signorina, questo vino ha cent'anni di storia!",
+   "emo": "proud",
+   "emo2": "smug",
+   "speaker": 0,
+   "tod": "golden",
+   "gesture": "point",
+   "react": "nod"
+  },
+  {
+   "start": 9.8,
+   "end": 12.2,
+   "env": "terrazza",
+   "framing": "close",
+   "cast": [
+    "itRagazza",
+    "itSommelier"
+   ],
+   "text": "Cent'anni?! E chi lo ha assaggiato?",
+   "caption": "Cent'anni?! E chi lo ha assaggiato?",
+   "emo": "surprised",
+   "emo2": "confused",
+   "speaker": 0,
+   "tod": "golden",
+   "gesture": "shrug",
+   "react": "tilt"
+  },
+  {
+   "start": 12.2,
+   "end": 15.4,
+   "env": "terrazza",
+   "framing": "two",
+   "cast": [
+    "itChitarrista",
+    "itLavandaia"
+   ],
+   "text": "Giù in strada qualcuno suona una chitarra.",
+   "caption": "Giù in strada qualcuno suona una chitarra.",
+   "emo": "sing",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "dusk",
+   "react": "nod"
+  },
+  {
+   "start": 15.4,
+   "end": 17.6,
+   "env": "terrazza",
+   "framing": "close",
+   "cast": [
+    "itLavandaia",
+    "itChitarrista"
+   ],
+   "text": "Mamma mia, di nuovo la stessa canzone!",
+   "caption": "Mamma mia, di nuovo la stessa canzone!",
+   "emo": "laugh",
+   "emo2": "embarrassed",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "hip"
+  },
+  {
+   "start": 17.6,
+   "end": 21.2,
+   "env": "terrazza",
+   "framing": "ots",
+   "cast": [
+    "itNipotinaLimoni",
+    "itLavandaia"
+   ],
+   "text": "Nonna, posso prendere un limone?",
+   "caption": "Nonna, posso prendere un limone?",
+   "emo": "puppy",
+   "emo2": "worried",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "up",
+   "react": "shake"
+  },
+  {
+   "start": 21.2,
+   "end": 23.2,
+   "env": "terrazza",
+   "framing": "close",
+   "cast": [
+    "itLavandaia",
+    "itNipotinaLimoni"
+   ],
+   "text": "No, no, no! Sono per la limonata!",
+   "caption": "No, no, no! Sono per la limonata!",
+   "emo": "angry",
+   "emo2": "cry",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "point"
+  },
+  {
+   "start": 23.2,
+   "end": 26.6,
+   "env": "terrazza",
+   "framing": "close",
+   "cast": [
+    "itNipotinaLimoni",
+    "itLavandaia"
+   ],
+   "text": "Uffa... però poi mi dai un bacio?",
+   "caption": "Uffa... però poi mi dai un bacio?",
+   "emo": "pout",
+   "emo2": "love",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "clap"
+  },
+  {
+   "start": 26.6,
+   "end": 29.6,
+   "env": "terrazza",
+   "framing": "two",
+   "cast": [
+    "itRagazzaOcchiali",
+    "itCapitano"
+   ],
+   "text": "Capitano, davvero ha navigato fino a Capri?",
+   "caption": "Capitano, davvero ha navigato fino a Capri?",
+   "emo": "excited",
+   "emo2": "proud",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "up",
+   "react": "nod"
+  },
+  {
+   "start": 29.6,
+   "end": 32.2,
+   "env": "terrazza",
+   "framing": "ots",
+   "cast": [
+    "itCapitano",
+    "itRagazzaOcchiali"
+   ],
+   "text": "Con la tempesta, senza mappa, senza cena!",
+   "caption": "Con la tempesta, senza mappa, senza cena!",
+   "emo": "shout",
+   "emo2": "gasp",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "fist",
+   "react": "gasp"
+  },
+  {
+   "start": 32.2,
+   "end": 35.4,
+   "env": "terrazza",
+   "framing": "close",
+   "cast": [
+    "itRagazzaOcchiali",
+    "itCapitano"
+   ],
+   "text": "E poi? Non si è mai spaventato?",
+   "caption": "E poi? Non si è mai spaventato?",
+   "emo": "worried",
+   "emo2": "smug",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "think",
+   "react": "tilt"
+  },
+  {
+   "start": 35.4,
+   "end": 39.4,
+   "env": "terrazza",
+   "framing": "wide",
+   "cast": [
+    "itSposo",
+    "itRagazza"
+   ],
+   "text": "Le lucine si accendono e tutto il tetto sorride.",
+   "caption": "Le lucine si accendono e tutto il tetto sorride.",
+   "emo": "love",
+   "emo2": "relieved",
+   "speaker": 0,
+   "tod": "night"
+  }
+ ]
+}

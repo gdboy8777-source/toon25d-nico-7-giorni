@@ -1,0 +1,7 @@
+node_modules
+out
+dist
+analysis
+private
+public/audio
+.DS_Store

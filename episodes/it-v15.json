@@ -1,0 +1,199 @@
+{
+ "title": "v15 animator pass: palcoscenico (spotlight + dust), back-of-head OTS foreground, 5 faces, 8 opera cast",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0,
+   "end": 2.8,
+   "env": "palco",
+   "framing": "wide",
+   "cast": [
+    "itImpresario",
+    "itSoprano"
+   ],
+   "text": "Signori, questa sera la prima all'opera!",
+   "caption": "Signori, questa sera la prima all'opera!",
+   "emo": "excited",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 2.8,
+   "end": 5.6,
+   "env": "palco",
+   "framing": "close",
+   "cast": [
+    "itSoprano",
+    "itImpresario"
+   ],
+   "text": "Il sipario... tocca a me, mi tremano le gambe!",
+   "caption": "Il sipario... tocca a me, mi tremano le gambe!",
+   "emo": "stagefright",
+   "emo2": "determined",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 5.6,
+   "end": 8.4,
+   "env": "palco",
+   "framing": "ots",
+   "cast": [
+    "itImpresario",
+    "itSoprano"
+   ],
+   "text": "Respira, cara. Il pubblico ti adora.",
+   "caption": "Respira, cara. Il pubblico ti adora.",
+   "emo": "determined",
+   "emo2": "stagefright",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 8.4,
+   "end": 11.2,
+   "env": "palco",
+   "framing": "close",
+   "cast": [
+    "itTenore",
+    "itSoprano"
+   ],
+   "text": "Cantiamo l'aria più bella del mondo!",
+   "caption": "Cantiamo l'aria più bella del mondo!",
+   "emo": "proud",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 11.2,
+   "end": 14.0,
+   "env": "palco",
+   "framing": "two",
+   "cast": [
+    "itCritico",
+    "itMaestro"
+   ],
+   "text": "Ma per favore, che gente volgare.",
+   "caption": "Ma per favore, che gente volgare.",
+   "emo": "haughty",
+   "emo2": "offended",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 14.0,
+   "end": 16.8,
+   "env": "palco",
+   "framing": "close",
+   "cast": [
+    "itMaestro",
+    "itCritico"
+   ],
+   "text": "Volgare? Questo è il Teatro dell'Opera!",
+   "caption": "Volgare? Questo è il Teatro dell'Opera!",
+   "emo": "offended",
+   "emo2": "haughty",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 16.8,
+   "end": 19.6,
+   "env": "palco",
+   "framing": "close",
+   "cast": [
+    "itSoprano",
+    "itTenore"
+   ],
+   "text": "La la laaaaa, la notte è mia!",
+   "caption": "La la laaaaa, la notte è mia!",
+   "emo": "operatic",
+   "emo2": "proud",
+   "speaker": 0,
+   "tod": "night"
+  },
+  {
+   "start": 19.6,
+   "end": 22.4,
+   "env": "palco",
+   "framing": "ots",
+   "cast": [
+    "itBallerina",
+    "itSuggeritrice"
+   ],
+   "text": "Che bella voce... mi commuovo!",
+   "caption": "Che bella voce... mi commuovo!",
+   "emo": "moved",
+   "emo2": "moved",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 22.4,
+   "end": 25.2,
+   "env": "palco",
+   "framing": "close",
+   "cast": [
+    "itSuggeritrice",
+    "itBallerina"
+   ],
+   "text": "Sto per svenire dall'emozione!",
+   "caption": "Sto per svenire dall'emozione!",
+   "emo": "swoon",
+   "emo2": "moved",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 25.2,
+   "end": 28.0,
+   "env": "palco",
+   "framing": "two",
+   "cast": [
+    "itMacchinista",
+    "itImpresario"
+   ],
+   "text": "Ce l'abbiamo fatta, il sipario si apre!",
+   "caption": "Ce l'abbiamo fatta, il sipario si apre!",
+   "emo": "triumphant",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 28.0,
+   "end": 30.8,
+   "env": "palco",
+   "framing": "close",
+   "cast": [
+    "itTenore",
+    "itSoprano"
+   ],
+   "text": "Bravissimi! Evviva, evviva!",
+   "caption": "Bravissimi! Evviva, evviva!",
+   "emo": "ecstatic",
+   "emo2": "ecstatic",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 30.8,
+   "end": 33.6,
+   "env": "palco",
+   "framing": "wide",
+   "cast": [
+    "itSoprano",
+    "itTenore"
+   ],
+   "text": "Applausi per tutti. Che serata.",
+   "caption": "Applausi per tutti. Che serata.",
+   "emo": "proud",
+   "emo2": "proud",
+   "speaker": 0,
+   "tod": "day"
+  }
+ ]
+}

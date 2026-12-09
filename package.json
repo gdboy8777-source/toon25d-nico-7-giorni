@@ -1,0 +1,62 @@
+{
+  "name": "toon25d-remotion-style",
+  "version": "15.0.0",
+  "private": false,
+  "scripts": {
+    "dev": "remotion studio",
+    "still": "remotion still",
+    "render": "remotion render Showcase out/showcase.mp4 --gl=angle --concurrency=2",
+    "stills": "node scripts/stills.mjs",
+    "tsc": "tsc --noEmit",
+    "lint:sb": "node scripts/storyboard-lint.mjs",
+    "stills:ep": "node scripts/stills.mjs 20 90 150 --comp=Episode-bn-demo",
+    "check": "npm run tsc && node scripts/storyboard-lint.mjs episodes/it-demo.json && node scripts/storyboard-lint.mjs episodes/bn-demo.json && node scripts/storyboard-lint.mjs episodes/demo.json && node scripts/storyboard-lint.mjs episodes/it-v6.json && node scripts/storyboard-lint.mjs episodes/it-v7.json && node scripts/storyboard-lint.mjs episodes/it-v8.json && node scripts/storyboard-lint.mjs episodes/it-v9.json && node scripts/storyboard-lint.mjs episodes/it-v10.json && node scripts/storyboard-lint.mjs episodes/it-v11.json && node scripts/storyboard-lint.mjs episodes/it-v12.json && node scripts/storyboard-lint.mjs episodes/it-v13.json && node scripts/storyboard-lint.mjs episodes/it-v14.json && node scripts/storyboard-lint.mjs episodes/it-v15.json",
+    "qa": "node scripts/palette.mjs out/stills/*.png",
+    "render:ep": "remotion render Episode-bn-demo out/episode-bn-demo.mp4 --gl=angle --concurrency=2",
+    "stills:it": "node scripts/stills.mjs 30 120 220 330 --comp=Episode-it-demo",
+    "qa:it": "node scripts/palette.mjs out/stills/Episode-it-demo*.png --channel=italiano",
+    "render:it": "remotion render Episode-it-demo out/episode-it-demo.mp4 --gl=angle --concurrency=2",
+    "stills:v6": "node scripts/stills.mjs 45 120 200 270 350 430 --comp=Episode-it-v6",
+    "qa:v6": "node scripts/palette.mjs out/stills/Episode-it-v6*.png --channel=italiano",
+    "stills:v7": "node scripts/stills.mjs 20 90 150 200 270 350 430 520 600 700 790 860 940 1030 --comp=Episode-it-v7",
+    "qa:v7": "node scripts/palette.mjs out/stills/Episode-it-v7*.png --channel=italiano",
+    "stills:v8": "node scripts/stills.mjs 30 110 190 260 340 420 500 570 650 720 790 860 930 1010 1080 1150 1230 --comp=Episode-it-v8",
+    "qa:v8": "node scripts/palette.mjs out/stills/Episode-it-v8*.png --channel=italiano",
+    "stills:v10": "node scripts/stills.mjs 130 180 260 340 610 640 1150 1290 1370 1450 1530 1610 1690 --comp=Episode-it-v10",
+    "qa:v10": "node scripts/palette.mjs out/stills/Episode-it-v10*.png --channel=italiano",
+    "stills:v11": "node scripts/stills.mjs 60 170 255 330 410 500 590 660 750 840 930 1010 1120 --comp=Episode-it-v11",
+    "qa:v11": "node scripts/palette.mjs out/stills/Episode-it-v11*.png --channel=italiano",
+    "facelab": "node scripts/stills.mjs 0 1 --comp=FaceLab --scale=1",
+    "stills:v12": "node scripts/stills.mjs 54 147 225 300 384 465 552 630 720 790 870 950 1040 1130 1250 --comp=Episode-it-v12",
+    "qa:v12": "node scripts/palette.mjs out/stills/Episode-it-v12*.png --channel=italiano",
+    "stills:v13": "node scripts/stills.mjs 40 100 170 230 290 350 420 480 540 610 680 740 810 880 --comp=Episode-it-v13 --scale=0.6",
+    "qa:v13": "node scripts/palette.mjs out/stills/Episode-it-v13*.png --channel=italiano",
+    "stills:v14": "node scripts/stills.mjs 12 60 100 160 200 260 330 400 470 560 640 720 800 880 960 --comp=Episode-it-v14 --scale=0.6",
+    "stills:v15": "node scripts/stills.mjs 20 90 130 190 250 300 360 430 490 560 640 700 790 860 920 --comp=Episode-it-v15 --scale=0.6",
+    "qa:v15": "node scripts/palette.mjs out/stills/Episode-it-v15*.png --channel=italiano",
+    "qa:v14": "node scripts/palette.mjs out/stills/Episode-it-v14*.png --channel=italiano"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/noise": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "@remotion/transitions": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,258 @@
+{
+ "title": "v8 showcase: 38 faces, comic FX, hand props, auto-focus, crisp ink, canale/gelateria/pizzeria, 18 new characters",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "env": "pizzeria",
+   "framing": "close",
+   "cast": [
+    "itBimba",
+    "itPizzaMan"
+   ],
+   "speaker": 0,
+   "text": "Wow, la pizza più grande del mondo!",
+   "caption": "Wow, la pizza più grande del mondo!",
+   "emo": "awe"
+  },
+  {
+   "start": 2.6,
+   "end": 5.2,
+   "env": "pizzeria",
+   "framing": "two",
+   "cast": [
+    "itPizzaMan",
+    "itBimba"
+   ],
+   "speaker": 0,
+   "text": "Ce l'ho fatta! Due metri di pizza!",
+   "caption": "Ce l'ho fatta! Due metri di pizza!",
+   "emo2": "excited"
+  },
+  {
+   "start": 5.2,
+   "end": 7.8,
+   "env": "stazione",
+   "framing": "close",
+   "cast": [
+    "itViaggiatore",
+    "itVigile"
+   ],
+   "speaker": 0,
+   "text": "Ho perso la valigia, che disperazione...",
+   "caption": "Ho perso la valigia, che disperazione...",
+   "emo": "cry"
+  },
+  {
+   "start": 7.8,
+   "end": 10.4,
+   "env": "stazione",
+   "framing": "ots",
+   "cast": [
+    "itVigile",
+    "itViaggiatore"
+   ],
+   "speaker": 0,
+   "text": "Basta! Non si corre sul binario!",
+   "caption": "Basta! Non si corre sul binario!",
+   "emo": "shout",
+   "emo2": "gloom"
+  },
+  {
+   "start": 10.4,
+   "end": 13.0,
+   "env": "stazione",
+   "framing": "two",
+   "cast": [
+    "itViaggiatore",
+    "itVigile"
+   ],
+   "speaker": 0,
+   "text": "Oddio, il treno sta partendo!",
+   "caption": "Oddio, il treno sta partendo!",
+   "emo": "nervous",
+   "emo2": "deadpan"
+  },
+  {
+   "start": 13.0,
+   "end": 15.6,
+   "env": "canale",
+   "framing": "wide",
+   "cast": [
+    "itGondoliere",
+    "itModella"
+   ],
+   "speaker": 0,
+   "text": "Venezia, la città dell'acqua.",
+   "caption": "Venezia, la città dell'acqua.",
+   "emo": "happy",
+   "emo2": "love"
+  },
+  {
+   "start": 15.6,
+   "end": 18.2,
+   "env": "canale",
+   "framing": "close",
+   "cast": [
+    "itModella",
+    "itGondoliere"
+   ],
+   "speaker": 0,
+   "text": "Ti amo, Venezia!",
+   "caption": "Ti amo, Venezia!",
+   "emo": "love",
+   "emo2": "proud"
+  },
+  {
+   "start": 18.2,
+   "end": 20.8,
+   "env": "gelateria",
+   "framing": "close",
+   "cast": [
+    "itGelataio",
+    "itBimba"
+   ],
+   "speaker": 0,
+   "text": "Gelato, gelato per tutti!",
+   "caption": "Gelato, gelato per tutti!",
+   "emo": "hungry",
+   "emo2": "excited"
+  },
+  {
+   "start": 20.8,
+   "end": 23.4,
+   "env": "gelateria",
+   "framing": "ots",
+   "cast": [
+    "itBimba",
+    "itGelataio"
+   ],
+   "speaker": 0,
+   "text": "Cioccolato, pistacchio e fragola!",
+   "caption": "Cioccolato, pistacchio e fragola!",
+   "emo": "excited",
+   "emo2": "proud"
+  },
+  {
+   "start": 23.4,
+   "end": 26.0,
+   "env": "mercato",
+   "framing": "two",
+   "cast": [
+    "itSignoraFiore",
+    "itFotoTurista"
+   ],
+   "speaker": 0,
+   "text": "Non capisco, quanto costa?",
+   "caption": "Non capisco, quanto costa?",
+   "emo": "confused",
+   "emo2": "smug"
+  },
+  {
+   "start": 26.0,
+   "end": 28.6,
+   "env": "mercato",
+   "framing": "close",
+   "cast": [
+    "itFotoTurista",
+    "itSignoraFiore"
+   ],
+   "speaker": 0,
+   "text": "Ho un piano per il pomodoro...",
+   "caption": "Ho un piano per il pomodoro...",
+   "emo": "scheming",
+   "emo2": "jealous"
+  },
+  {
+   "start": 28.6,
+   "end": 31.2,
+   "env": "trattoria",
+   "framing": "close",
+   "cast": [
+    "itCameriere",
+    "itClienteCaffe"
+   ],
+   "speaker": 0,
+   "text": "Che stanco, ancora un tavolo...",
+   "caption": "Che stanco, ancora un tavolo...",
+   "emo": "tired",
+   "emo2": "jealous"
+  },
+  {
+   "start": 31.2,
+   "end": 33.8,
+   "env": "piazza",
+   "framing": "orbs",
+   "cast": [
+    "itNonnoBastone",
+    "itSuora"
+   ],
+   "speaker": 0,
+   "text": "Sopra ogni testa brilla una luce dorata.",
+   "caption": "Sopra ogni testa brilla una luce dorata.",
+   "orb": 120
+  },
+  {
+   "start": 33.8,
+   "end": 36.4,
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "itCarabiniere",
+    "itPoeta"
+   ],
+   "speaker": 0,
+   "text": "Che capogiro, che spavento!",
+   "caption": "Che capogiro, che spavento!",
+   "emo": "dizzy",
+   "emo2": "terrified"
+  },
+  {
+   "start": 36.4,
+   "end": 39.0,
+   "env": "caffe",
+   "framing": "two",
+   "cast": [
+    "itTuristaMappa",
+    "itOmbrello"
+   ],
+   "speaker": 0,
+   "text": "Meno male, ecco il caffè.",
+   "caption": "Meno male, ecco il caffè.",
+   "emo": "relieved",
+   "emo2": "happy"
+  },
+  {
+   "start": 39.0,
+   "end": 41.6,
+   "env": "vicolo",
+   "framing": "ots",
+   "cast": [
+    "itFornaio",
+    "itSignoraFiore"
+   ],
+   "speaker": 0,
+   "text": "Sono commosso, che pane buono.",
+   "caption": "Sono commosso, che pane buono.",
+   "emo": "joycry",
+   "emo2": "love"
+  },
+  {
+   "start": 41.6,
+   "end": 44.2,
+   "env": "piazza",
+   "framing": "wide",
+   "cast": [
+    "itBimba",
+    "itNonnoBastone"
+   ],
+   "speaker": 0,
+   "text": "Peccato, il palloncino vola via!",
+   "caption": "Peccato, il palloncino vola via!",
+   "emo": "gloom",
+   "emo2": "gasp"
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+  "title": "Demo italiano: la luce dorata (sceneggiatura originale, grammatica di riferimento)",
+  "channel": "italiano",
+  "captions": true,
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.2,
+      "env": "caffe",
+      "framing": "orbs",
+      "cast": [
+        "itRagazzo"
+      ],
+      "text": "Al bar di piazza, sopra ogni testa, brilla una luce dorata.",
+      "caption": "Al bar di piazza, sopra ogni testa, brilla una luce dorata.",
+      "orb": 0
+    },
+    {
+      "start": 3.2,
+      "end": 5.6,
+      "env": "caffe",
+      "framing": "close",
+      "cast": [
+        "itBarista"
+      ],
+      "text": "Sotto ogni luce, un timer che corre.",
+      "caption": "Sotto ogni luce, un timer che corre.",
+      "orb": 187,
+      "emo": "smug"
+    },
+    {
+      "start": 5.6,
+      "end": 8.2,
+      "env": "caffe",
+      "framing": "ots",
+      "cast": [
+        "itRagazzo",
+        "itNonna"
+      ],
+      "text": "Quello di nonna Rosa conta due mesi e undici giorni.",
+      "caption": "Quello di nonna Rosa conta due mesi e undici giorni.",
+      "orb": "cont",
+      "stamp": {
+        "y": 0,
+        "m": 2,
+        "d": 11
+      },
+      "emo": "shy",
+      "emo2": "neutral"
+    },
+    {
+      "start": 8.2,
+      "end": 10.6,
+      "env": "caffe",
+      "framing": "close",
+      "cast": [
+        "itNonna"
+      ],
+      "text": "Da quando non la chiami. Ma lei ti aspetta.",
+      "caption": "Da quando non la chiami. Ma lei ti aspetta.",
+      "emo": "happy",
+      "gesture": "heart",
+      "gaze": "camera"
+    },
+    {
+      "start": 10.6,
+      "end": 13.0,
+      "env": "caffe",
+      "framing": "two",
+      "cast": [
+        "itRagazzo",
+        "itBarista"
+      ],
+      "text": "Boh, forse è solo una coincidenza, no?",
+      "caption": "Boh, forse è solo una coincidenza, no?",
+      "emo": "worried",
+      "emo2": "smug",
+      "react2": "shake"
+    },
+    {
+      "start": 13.0,
+      "end": 15.4,
+      "env": "piazza",
+      "framing": "close",
+      "cast": [
+        "itRagazzo"
+      ],
+      "text": "Poi esci in piazza, e le luci sono ovunque!",
+      "caption": "Poi esci in piazza, e le luci sono ovunque!",
+      "gaze": "camera"
+    },
+    {
+      "start": 15.4,
+      "end": 18.0,
+      "env": "piazza",
+      "framing": "wide",
+      "cast": [
+        "itRagazzo",
+        "itMamma"
+      ],
+      "text": "In piazza, ogni famiglia ha il suo piccolo timer.",
+      "caption": "In piazza, ogni famiglia ha il suo piccolo timer.",
+      "emo": "surprised",
+      "orb": 5
+    },
+    {
+      "start": 18.0,
+      "end": 20.6,
+      "env": "caffe",
+      "framing": "insert",
+      "cast": [
+        "itRagazzo"
+      ],
+      "text": "Così prendi il quaderno e scrivi la lista.",
+      "caption": "Così prendi il quaderno e scrivi la lista.",
+      "insert": {
+        "kind": "notebook",
+        "lines": [
+          "MAMMA  2 giorni",
+          "NONNA  2 mesi",
+          "ZIO TONI  1 anno",
+          "PAPÀ  ieri"
+        ]
+      }
+    },
+    {
+      "start": 20.6,
+      "end": 23.0,
+      "env": "vicolo",
+      "framing": "ots",
+      "cast": [
+        "itRagazzo",
+        "itNonno"
+      ],
+      "text": "Il nonno, seduto al tavolo, lo sa già. E sorride.",
+      "caption": "Il nonno, seduto al tavolo, lo sa già. E sorride.",
+      "emo": "sly",
+      "emo2": "happy",
+      "react": "nod"
+    },
+    {
+      "start": 23.0,
+      "end": 25.4,
+      "env": "caffe",
+      "framing": "close",
+      "cast": [
+        "itMamma",
+        "itRagazzo"
+      ],
+      "text": "Mamma non dice niente. Non lo dice mai.",
+      "caption": "Mamma non dice niente. Non lo dice mai.",
+      "emo": "sad",
+      "emo2": "shy",
+      "react2": "tilt",
+      "tag": "Bar Centrale · Bologna"
+    },
+    {
+      "start": 25.4,
+      "end": 27.9,
+      "env": "caffe",
+      "framing": "two",
+      "cast": [
+        "itRagazzo",
+        "itNonna"
+      ],
+      "text": "Allora prendi il telefono, e premi il suo nome.",
+      "caption": "Allora prendi il telefono, e premi il suo nome.",
+      "emo": "happy",
+      "emo2": "shy",
+      "gesture": "point"
+    },
+    {
+      "start": 27.9,
+      "end": 30.6,
+      "env": "vicolo",
+      "framing": "close",
+      "cast": [
+        "itNonna"
+      ],
+      "text": "Pronto, nonna? Hai già fatto il caffè?",
+      "caption": "Pronto, nonna? Hai già fatto il caffè?",
+      "emo": "happy",
+      "gaze": "camera",
+      "transition": "whip"
+    }
+  ]
+}

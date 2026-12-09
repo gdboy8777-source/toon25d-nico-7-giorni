@@ -1,0 +1,300 @@
+{
+ "title": "v10 animator pass: real hands, alive faces, time of day, tear ribbons",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 8.4,
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "itRagazza",
+    "itRagazzo"
+   ],
+   "text": "Buongiorno a tutti! Oggi vi porto in giro per la piazza più bella d'Italia, dove ogni angolo racconta una storia, e ogni caffè nasconde un segreto.",
+   "caption": "Buongiorno a tutti! Oggi vi porto in giro per la piazza più bella d'Italia, dove ogni angolo racconta una storia, e ogni caffè nasconde un segreto.",
+   "emo": "happy",
+   "emo2": "dreamy",
+   "speaker": 0,
+   "tod": "day",
+   "gesture": "wave"
+  },
+  {
+   "start": 8.4,
+   "end": 10.8,
+   "env": "caffe",
+   "framing": "close",
+   "cast": [
+    "itRagazzo",
+    "itBarista"
+   ],
+   "text": "Ahah, scherzo! Ti ho fatto paura?",
+   "caption": "Ahah, scherzo! Ti ho fatto paura?",
+   "emo": "cheeky",
+   "tod": "day",
+   "gesture": "point"
+  },
+  {
+   "start": 10.8,
+   "end": 13.4,
+   "env": "caffe",
+   "framing": "ots",
+   "cast": [
+    "itBarista",
+    "itRagazzo"
+   ],
+   "text": "Un bacio a te, amore mio!",
+   "caption": "Un bacio a te, amore mio!",
+   "emo": "kiss",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 13.4,
+   "end": 15.6,
+   "env": "trattoria",
+   "framing": "close",
+   "cast": [
+    "itNonna",
+    "itNonno"
+   ],
+   "text": "Ehm... cioè... non so cosa dire.",
+   "caption": "Ehm... cioè... non so cosa dire.",
+   "emo": "awkward",
+   "tod": "golden"
+  },
+  {
+   "start": 15.6,
+   "end": 17.6,
+   "env": "trattoria",
+   "framing": "close",
+   "cast": [
+    "itNonno",
+    "itNonna"
+   ],
+   "text": "Senza parole. Sbalordito.",
+   "caption": "Senza parole. Sbalordito.",
+   "emo": "stunned",
+   "tod": "golden"
+  },
+  {
+   "start": 17.6,
+   "end": 24.4,
+   "env": "pizzeria",
+   "framing": "two",
+   "cast": [
+    "itPizzaMan",
+    "itBimba"
+   ],
+   "text": "Ho aspettato un'ora per questa pizza, e adesso mi dicono che è finita! Ora basta, questa è una vera tragedia italiana, voglio parlare con il direttore!",
+   "caption": "Ho aspettato un'ora per questa pizza, e adesso mi dicono che è finita! Ora basta, questa è una vera tragedia italiana, voglio parlare con il direttore!",
+   "emo": "rage",
+   "emo2": "sob",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "fist"
+  },
+  {
+   "start": 24.4,
+   "end": 26.8,
+   "env": "gelateria",
+   "framing": "close",
+   "cast": [
+    "itGelataia",
+    "itBimbo"
+   ],
+   "text": "Per favore, ti prego, un gelato in più?",
+   "caption": "Per favore, ti prego, un gelato in più?",
+   "emo": "puppy",
+   "tod": "day",
+   "gesture": "purse"
+  },
+  {
+   "start": 26.8,
+   "end": 29.2,
+   "env": "mercato",
+   "framing": "close",
+   "cast": [
+    "itFornaio",
+    "itSignora"
+   ],
+   "text": "Ho un piano... muahah, vendetta!",
+   "caption": "Ho un piano... muahah, vendetta!",
+   "emo": "evil",
+   "tod": "golden",
+   "gesture": "fist"
+  },
+  {
+   "start": 29.2,
+   "end": 31.6,
+   "env": "mercato",
+   "framing": "ots",
+   "cast": [
+    "itSignora",
+    "itFornaio"
+   ],
+   "text": "Mah, sospetto che ci sia qualcosa di strano.",
+   "caption": "Mah, sospetto che ci sia qualcosa di strano.",
+   "emo": "suspicious",
+   "tod": "golden",
+   "gesture": "think",
+   "react": "tilt"
+  },
+  {
+   "start": 31.6,
+   "end": 33.8,
+   "env": "canale",
+   "framing": "close",
+   "cast": [
+    "itGondoliere",
+    "itTurista"
+   ],
+   "text": "Hihi, ehehe, che sciocco!",
+   "caption": "Hihi, ehehe, che sciocco!",
+   "emo": "giggle",
+   "tod": "golden",
+   "gesture": "clap"
+  },
+  {
+   "start": 33.8,
+   "end": 36.2,
+   "env": "gelateria",
+   "framing": "close",
+   "cast": [
+    "itGelataio",
+    "itClienteCaffe"
+   ],
+   "text": "Mmm, che buono, squisito!",
+   "caption": "Mmm, che buono, squisito!",
+   "emo": "yum",
+   "tod": "day",
+   "gesture": "heart"
+  },
+  {
+   "start": 36.2,
+   "end": 38.8,
+   "env": "piazza",
+   "framing": "wide",
+   "cast": [
+    "itPittore",
+    "itPoeta"
+   ],
+   "text": "Io? Non c'entro niente, fischietto e basta.",
+   "caption": "Io? Non c'entro niente, fischietto e basta.",
+   "emo": "whistle",
+   "tod": "night"
+  },
+  {
+   "start": 38.8,
+   "end": 41.2,
+   "env": "stazione",
+   "framing": "close",
+   "cast": [
+    "itViaggiatore",
+    "itVigile"
+   ],
+   "text": "Ho perso la valigia, che disperazione...",
+   "caption": "Ho perso la valigia, che disperazione...",
+   "emo": "sob",
+   "tod": "day",
+   "gesture": "shrug"
+  },
+  {
+   "start": 41.2,
+   "end": 44.0,
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "itPescatore",
+    "itBarbiere"
+   ],
+   "text": "Ahah, questa sì che è bella! Guarda che pesce!",
+   "caption": "Ahah, questa sì che è bella! Guarda che pesce!",
+   "emo": "laugh",
+   "emo2": "smug",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 44.0,
+   "end": 46.8,
+   "env": "caffe",
+   "framing": "close",
+   "cast": [
+    "itDJ",
+    "itCuoca"
+   ],
+   "text": "Stasera facciamo festa! Porto io la musica!",
+   "caption": "Stasera facciamo festa! Porto io la musica!",
+   "emo": "excited",
+   "emo2": "love",
+   "speaker": 0,
+   "tod": "golden"
+  },
+  {
+   "start": 46.8,
+   "end": 49.6,
+   "env": "mercato",
+   "framing": "ots",
+   "cast": [
+    "itArchitetto",
+    "itFiorista"
+   ],
+   "text": "Scusi, ma questa mappa... è al contrario?",
+   "caption": "Scusi, ma questa mappa... è al contrario?",
+   "emo": "confused",
+   "emo2": "shy",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 49.6,
+   "end": 52.4,
+   "env": "stazione",
+   "framing": "close",
+   "cast": [
+    "itSkater",
+    "itVecchina"
+   ],
+   "text": "Ehi, attenzione! Ora ti prendo io!",
+   "caption": "Ehi, attenzione! Ora ti prendo io!",
+   "emo": "gasp",
+   "emo2": "determined",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 52.4,
+   "end": 55.2,
+   "env": "canale",
+   "framing": "two",
+   "cast": [
+    "itTassista",
+    "itScooterGirl"
+   ],
+   "text": "Ma dove corri? Ah, finalmente sei arrivata!",
+   "caption": "Ma dove corri? Ah, finalmente sei arrivata!",
+   "emo": "shout",
+   "emo2": "relieved",
+   "speaker": 0,
+   "tod": "golden"
+  },
+  {
+   "start": 55.2,
+   "end": 58.0,
+   "env": "piazza",
+   "framing": "ots",
+   "cast": [
+    "itNerdBimbo",
+    "itNonnoPiccione"
+   ],
+   "text": "Nonno, guarda, un gelato grandissimo!",
+   "caption": "Nonno, guarda, un gelato grandissimo!",
+   "emo": "happy",
+   "emo2": "sleepy",
+   "speaker": 0,
+   "tod": "golden"
+  }
+ ]
+}

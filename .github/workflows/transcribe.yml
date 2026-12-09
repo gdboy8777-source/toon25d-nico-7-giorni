@@ -1,0 +1,24 @@
+name: Transcribe narration
+on:
+  workflow_dispatch:
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decrypt private source bundle (narration + briefs)
+        env: {SOURCE_PASSPHRASE: "${{ secrets.SOURCE_PASSPHRASE }}"}
+        run: |
+          mkdir -p private && openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:SOURCE_PASSPHRASE -in private-source.tar.enc | tar -xz -C private
+          ls -la private
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install faster-whisper
+      - name: Italian word-level transcription (faster-whisper medium, lang=it)
+        run: |
+          mkdir -p analysis
+          ffmpeg -loglevel error -y -i private/Narration.wav -ar 16000 -ac 1 analysis/n16.wav
+          ffprobe -v error -show_entries format=duration -of csv=p=0 private/Narration.wav | tee analysis/duration.txt
+          python3 scripts/whisper_words.py analysis/n16.wav analysis/words.json
+      - uses: actions/upload-artifact@v4
+        with: {name: transcript, path: analysis/words.json}

@@ -1,0 +1,209 @@
+{
+ "title": "v7 showcase: 18 expressions, 3/4 body turns, trattoria/mercato/stazione, talking groups, walkers, 10 new characters",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0,
+   "end": 3.0,
+   "env": "vicolo",
+   "framing": "wide",
+   "cast": [
+    "itRagazza",
+    "itNonna"
+   ],
+   "emo": "awe",
+   "text": "Nel vicolo, tra i panni stesi, qualcuno ti guarda.",
+   "caption": "Nel vicolo, tra i panni stesi, qualcuno ti guarda."
+  },
+  {
+   "start": 3.0,
+   "end": 5.6,
+   "env": "mercato",
+   "framing": "two",
+   "cast": [
+    "itPittore",
+    "itSignora"
+   ],
+   "emo": "smug",
+   "speaker": 0,
+   "gesture": "purse",
+   "text": "Pomodori freschi, signora! Due euro al chilo!",
+   "emo2": "disgust",
+   "caption": "Pomodori freschi, signora! Due euro al chilo!"
+  },
+  {
+   "start": 5.6,
+   "end": 8.0,
+   "env": "mercato",
+   "framing": "close",
+   "cast": [
+    "itSignora",
+    "itPittore"
+   ],
+   "emo": "disgust",
+   "speaker": 0,
+   "text": "Due euro?! Ma che schifo di prezzo!",
+   "emo2": "worried",
+   "caption": "Due euro?! Ma che schifo di prezzo!"
+  },
+  {
+   "start": 8.0,
+   "end": 10.6,
+   "env": "trattoria",
+   "framing": "ots",
+   "cast": [
+    "itPizzaiolo",
+    "itBimbo"
+   ],
+   "emo": "happy",
+   "speaker": 0,
+   "gesture": "heart",
+   "text": "Mamma mia, che profumo!",
+   "emo2": "awe",
+   "caption": "Mamma mia, che profumo!"
+  },
+  {
+   "start": 10.6,
+   "end": 13.0,
+   "env": "trattoria",
+   "framing": "close",
+   "cast": [
+    "itBimbo",
+    "itPizzaiolo"
+   ],
+   "emo": "awe",
+   "speaker": 0,
+   "text": "Wow, la pizza più grande del mondo!",
+   "caption": "Wow, la pizza più grande del mondo!"
+  },
+  {
+   "start": 13.0,
+   "end": 15.6,
+   "env": "trattoria",
+   "framing": "two",
+   "cast": [
+    "itPizzaiolo",
+    "itNonna"
+   ],
+   "emo": "shy",
+   "emo2": "wink",
+   "text": "Signora, mi ha fatto arrossire!",
+   "gaze": "away",
+   "caption": "Signora, mi ha fatto arrossire!"
+  },
+  {
+   "start": 15.6,
+   "end": 18.2,
+   "env": "stazione",
+   "framing": "wide",
+   "cast": [
+    "itTurista",
+    "itVigile"
+   ],
+   "emo": "worried",
+   "text": "Il treno parte tra due minuti!",
+   "caption": "Il treno parte tra due minuti!"
+  },
+  {
+   "start": 18.2,
+   "end": 20.8,
+   "env": "stazione",
+   "framing": "close",
+   "cast": [
+    "itTurista",
+    "itVigile"
+   ],
+   "emo": "cry",
+   "speaker": 0,
+   "text": "Ho perso la valigia, che disperazione...",
+   "caption": "Ho perso la valigia, che disperazione..."
+  },
+  {
+   "start": 20.8,
+   "end": 23.4,
+   "env": "stazione",
+   "framing": "ots",
+   "cast": [
+    "itVigile",
+    "itTurista"
+   ],
+   "emo": "shout",
+   "speaker": 0,
+   "gesture": "fist",
+   "text": "Basta! Non si corre sul binario!",
+   "emo2": "worried",
+   "caption": "Basta! Non si corre sul binario!"
+  },
+  {
+   "start": 23.4,
+   "end": 26.0,
+   "env": "piazza",
+   "framing": "orbs",
+   "cast": [
+    "itRagazzo"
+   ],
+   "orb": 0,
+   "text": "Sopra ogni testa brilla una luce dorata.",
+   "caption": "Sopra ogni testa brilla una luce dorata."
+  },
+  {
+   "start": 26.0,
+   "end": 28.6,
+   "env": "piazza",
+   "framing": "two",
+   "cast": [
+    "itMotociclista",
+    "itStudentessa"
+   ],
+   "emo": "wink",
+   "emo2": "shy",
+   "speaker": 0,
+   "gesture": "beckon",
+   "text": "Ti do un passaggio? Dai, vieni!",
+   "caption": "Ti do un passaggio? Dai, vieni!"
+  },
+  {
+   "start": 28.6,
+   "end": 31.2,
+   "env": "caffe",
+   "framing": "ots",
+   "cast": [
+    "itBarista",
+    "itPrete"
+   ],
+   "emo": "happy",
+   "speaker": 0,
+   "gesture": "purse",
+   "text": "Un caffè, padre? Offre la casa.",
+   "emo2": "smug",
+   "caption": "Un caffè, padre? Offre la casa."
+  },
+  {
+   "start": 31.2,
+   "end": 34.0,
+   "env": "caffe",
+   "framing": "close",
+   "cast": [
+    "itPrete",
+    "itBarista"
+   ],
+   "emo": "laugh",
+   "speaker": 0,
+   "text": "Ah ah! Forse è solo un miracolo!",
+   "caption": "Ah ah! Forse è solo un miracolo!"
+  },
+  {
+   "start": 34.0,
+   "end": 37.2,
+   "env": "vicolo",
+   "framing": "orbs",
+   "cast": [
+    "itGelataia"
+   ],
+   "orb": 120,
+   "text": "E la luce non si spegne mai.",
+   "caption": "E la luce non si spegne mai."
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "title": "v12 animator pass: lungomare all'ora blu, 8 new faces, 9 new cast",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 3.6,
+   "env": "lungomare",
+   "framing": "wide",
+   "cast": [
+    "itPittrice",
+    "itFarista"
+   ],
+   "text": "Che meraviglia, il mare all'ora blu!",
+   "caption": "Che meraviglia, il mare all'ora blu!",
+   "emo": "starstruck",
+   "emo2": "blissful",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 3.6,
+   "end": 6.2,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itPittrice",
+    "itFarista"
+   ],
+   "text": "Che pace. Solo onde e lampioni.",
+   "caption": "Che pace. Solo onde e lampioni.",
+   "emo": "blissful",
+   "emo2": "dreamy",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "heart"
+  },
+  {
+   "start": 6.2,
+   "end": 8.8,
+   "env": "lungomare",
+   "framing": "ots",
+   "cast": [
+    "itFarista",
+    "itPittrice"
+   ],
+   "text": "Il faro è mio da quarant'anni, signorina.",
+   "caption": "Il faro è mio da quarant'anni, signorina.",
+   "emo": "proud",
+   "emo2": "heroic",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "hip",
+   "react": "nod"
+  },
+  {
+   "start": 8.8,
+   "end": 11.4,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itPittrice",
+    "itFarista"
+   ],
+   "text": "Quarant'anni?! Allora conosce ogni onda!",
+   "caption": "Quarant'anni?! Allora conosce ogni onda!",
+   "emo": "starstruck",
+   "emo2": "awe",
+   "speaker": 0,
+   "tod": "dusk",
+   "gesture": "up",
+   "react": "tilt"
+  },
+  {
+   "start": 11.4,
+   "end": 14.2,
+   "env": "lungomare",
+   "framing": "two",
+   "cast": [
+    "itPescatoreVecchio",
+    "itNuotatrice"
+   ],
+   "text": "Brr, che freddo! Io entro solo con il sole.",
+   "caption": "Brr, che freddo! Io entro solo con il sole.",
+   "emo": "freezing",
+   "emo2": "sad",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "cross"
+  },
+  {
+   "start": 14.2,
+   "end": 16.8,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itNuotatrice",
+    "itPescatoreVecchio"
+   ],
+   "text": "Ma figurati, il mare è una coccola.",
+   "caption": "Ma figurati, il mare è una coccola.",
+   "emo": "eyeroll",
+   "emo2": "smug",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "shrug",
+   "react": "shake"
+  },
+  {
+   "start": 16.8,
+   "end": 19.6,
+   "env": "lungomare",
+   "framing": "ots",
+   "cast": [
+    "itPescatoreVecchio",
+    "itNuotatrice"
+   ],
+   "text": "Ehm... cioè... la mia barca fa acqua.",
+   "caption": "Ehm... cioè... la mia barca fa acqua.",
+   "emo": "cringe",
+   "emo2": "awkward",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "hip",
+   "react": "gasp"
+  },
+  {
+   "start": 19.6,
+   "end": 22.2,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itNuotatrice",
+    "itPescatoreVecchio"
+   ],
+   "text": "Aiuto! Corri, prendi i secchi!",
+   "caption": "Aiuto! Corri, prendi i secchi!",
+   "emo": "panic",
+   "emo2": "shout",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "up"
+  },
+  {
+   "start": 22.2,
+   "end": 25.0,
+   "env": "lungomare",
+   "framing": "wide",
+   "cast": [
+    "itAdolescente",
+    "itVigileUrbano"
+   ],
+   "text": "Presto, tutti sul molo!",
+   "caption": "Presto, tutti sul molo!",
+   "emo": "determined",
+   "emo2": "excited",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "point"
+  },
+  {
+   "start": 25.0,
+   "end": 27.6,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itVigileUrbano",
+    "itAdolescente"
+   ],
+   "text": "Ho un'idea geniale, ragazzi!",
+   "caption": "Ho un'idea geniale, ragazzi!",
+   "emo": "mischief",
+   "emo2": "scheming",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "point",
+   "react": "nod"
+  },
+  {
+   "start": 27.6,
+   "end": 30.4,
+   "env": "lungomare",
+   "framing": "ots",
+   "cast": [
+    "itAdolescente",
+    "itVigileUrbano"
+   ],
+   "text": "Sempre le stesse idee, vero?",
+   "caption": "Sempre le stesse idee, vero?",
+   "emo": "suspicious",
+   "emo2": "eyeroll",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "cross",
+   "react": "tilt"
+  },
+  {
+   "start": 30.4,
+   "end": 33.2,
+   "env": "lungomare",
+   "framing": "two",
+   "cast": [
+    "itViolinista",
+    "itFotografa"
+   ],
+   "text": "Una canzone per il faro, maestro!",
+   "caption": "Una canzone per il faro, maestro!",
+   "emo": "sing",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "night",
+   "react": "nod"
+  },
+  {
+   "start": 33.2,
+   "end": 36.0,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itFotografa",
+    "itViolinista"
+   ],
+   "text": "Che luce! Un attimo... click!",
+   "caption": "Che luce! Un attimo... click!",
+   "emo": "starstruck",
+   "emo2": "excited",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "propUp"
+  },
+  {
+   "start": 36.0,
+   "end": 39.0,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itSindaco",
+    "itPittrice"
+   ],
+   "text": "Abbiamo vinto! Il lungomare è salvo!",
+   "caption": "Abbiamo vinto! Il lungomare è salvo!",
+   "emo": "heroic",
+   "emo2": "joycry",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "fist",
+   "react": "nod"
+  },
+  {
+   "start": 39.0,
+   "end": 42.0,
+   "env": "lungomare",
+   "framing": "wide",
+   "cast": [
+    "itSindaco",
+    "itFarista"
+   ],
+   "text": "Viva il mare, viva il faro, viva tutti!",
+   "caption": "Viva il mare, viva il faro, viva tutti!",
+   "emo": "happy",
+   "emo2": "blissful",
+   "speaker": 0,
+   "tod": "night",
+   "gesture": "wave"
+  }
+ ]
+}

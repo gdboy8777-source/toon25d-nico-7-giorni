@@ -1,0 +1,199 @@
+{
+ "title": "v14 animator pass: cucina della nonna, 8 faces, 9 cast, walk-in blocking, beard/mustache/eye-roll fixes",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0,
+   "end": 2.9,
+   "env": "cucina",
+   "framing": "wide",
+   "cast": [
+    "itBambina",
+    "itNonnaCuoca"
+   ],
+   "text": "Nonna, che profumo! Cosa cucini oggi?",
+   "caption": "Nonna, che profumo! Cosa cucini oggi?",
+   "emo": "excited",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 2.9,
+   "end": 5.7,
+   "env": "cucina",
+   "framing": "close",
+   "cast": [
+    "itNonnaCuoca",
+    "itBambina"
+   ],
+   "text": "Il ragù, tesoro, come una volta.",
+   "caption": "Il ragù, tesoro, come una volta.",
+   "emo": "nostalgic",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 5.7,
+   "end": 8.4,
+   "env": "cucina",
+   "framing": "ots",
+   "cast": [
+    "itBambina",
+    "itNonnaCuoca"
+   ],
+   "text": "Davvero? Ma è pronto adesso?",
+   "caption": "Davvero? Ma è pronto adesso?",
+   "emo": "skeptical",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 8.4,
+   "end": 11.2,
+   "env": "cucina",
+   "framing": "two",
+   "cast": [
+    "itChefStellato",
+    "itNonnaCuoca"
+   ],
+   "text": "Signora, questo ragù è perfetto!",
+   "caption": "Signora, questo ragù è perfetto!",
+   "emo": "chefkiss",
+   "emo2": "proud",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 11.2,
+   "end": 14.0,
+   "env": "cucina",
+   "framing": "close",
+   "cast": [
+    "itNonnaCuoca",
+    "itChefStellato"
+   ],
+   "text": "Ma come! Ti giuro, è la ricetta di mia madre!",
+   "caption": "Ma come! Ti giuro, è la ricetta di mia madre!",
+   "emo": "passionate",
+   "emo2": "smug",
+   "speaker": 0,
+   "tod": "day"
+  },
+  {
+   "start": 14.0,
+   "end": 16.8,
+   "env": "piazza",
+   "framing": "two",
+   "cast": [
+    "itSuoraMadre",
+    "itDonPeppe"
+   ],
+   "text": "Scusa, Don Peppe, ho dimenticato le chiavi.",
+   "caption": "Scusa, Don Peppe, ho dimenticato le chiavi.",
+   "emo": "sheepish",
+   "emo2": "grumpy",
+   "speaker": 0,
+   "tod": "golden"
+  },
+  {
+   "start": 16.8,
+   "end": 19.6,
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "itDonPeppe",
+    "itSuoraMadre"
+   ],
+   "text": "Mannaggia, di nuovo?",
+   "caption": "Mannaggia, di nuovo?",
+   "emo": "grumpy",
+   "emo2": "sheepish",
+   "speaker": 0,
+   "tod": "golden"
+  },
+  {
+   "start": 19.6,
+   "end": 22.4,
+   "env": "lungomare",
+   "framing": "two",
+   "cast": [
+    "itBikerBarbuto",
+    "itTuristaHawaii"
+   ],
+   "text": "Non è possibile! Hai perso la Vespa?",
+   "caption": "Non è possibile! Hai perso la Vespa?",
+   "emo": "scandalized",
+   "emo2": "sheepish",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 22.4,
+   "end": 25.2,
+   "env": "lungomare",
+   "framing": "ots",
+   "cast": [
+    "itTuristaHawaii",
+    "itVedova"
+   ],
+   "text": "Mi manca la mia isola, signora.",
+   "caption": "Mi manca la mia isola, signora.",
+   "emo": "wistful",
+   "emo2": "pensive",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 25.2,
+   "end": 28.0,
+   "env": "enoteca",
+   "framing": "close",
+   "cast": [
+    "itSarta",
+    "itChefStellato"
+   ],
+   "text": "Ce l'abbiamo fatta! L'abito è finito!",
+   "caption": "Ce l'abbiamo fatta! L'abito è finito!",
+   "emo": "triumphant",
+   "emo2": "ecstatic",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 28.0,
+   "end": 30.8,
+   "env": "enoteca",
+   "framing": "two",
+   "cast": [
+    "itSarta",
+    "itChefStellato"
+   ],
+   "text": "Che gioia, brindiamo insieme!",
+   "caption": "Che gioia, brindiamo insieme!",
+   "emo": "ecstatic",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 30.8,
+   "end": 33.8,
+   "env": "cucina",
+   "framing": "wide",
+   "cast": [
+    "itNonnaCuoca",
+    "itBambina"
+   ],
+   "text": "Mangiamo, la famiglia è tutto.",
+   "caption": "Mangiamo, la famiglia è tutto.",
+   "emo": "blissful",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "day"
+  }
+ ]
+}

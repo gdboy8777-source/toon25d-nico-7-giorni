@@ -1,0 +1,73 @@
+{
+ "title": "Cast sheet (Italian looks, test)",
+ "channel": "italiano",
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 2.0,
+   "env": "caffe",
+   "framing": "close",
+   "cast": [
+    "itNonno"
+   ],
+   "text": "itNonno",
+   "emo": "neutral"
+  },
+  {
+   "start": 2.0,
+   "end": 4.0,
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "itTifoso"
+   ],
+   "text": "itTifoso",
+   "emo": "happy"
+  },
+  {
+   "start": 4.0,
+   "end": 6.0,
+   "env": "caffe",
+   "framing": "close",
+   "cast": [
+    "itNerd"
+   ],
+   "text": "itNerd",
+   "emo": "neutral",
+   "gesture": "shrug"
+  },
+  {
+   "start": 6.0,
+   "end": 8.0,
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "itMamma"
+   ],
+   "text": "itMamma",
+   "emo": "happy"
+  },
+  {
+   "start": 8.0,
+   "end": 10.0,
+   "env": "caffe",
+   "framing": "close",
+   "cast": [
+    "itRagazza"
+   ],
+   "text": "itRagazza",
+   "emo": "neutral"
+  },
+  {
+   "start": 10.0,
+   "end": 12.0,
+   "env": "piazza",
+   "framing": "close",
+   "cast": [
+    "itBarista"
+   ],
+   "text": "itBarista",
+   "emo": "happy"
+  }
+ ]
+}

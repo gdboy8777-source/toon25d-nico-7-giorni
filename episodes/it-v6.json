@@ -1,0 +1,87 @@
+{
+  "title": "v6 showcase: vicolo, OTS fixed, conversational groups, camera variants",
+  "channel": "italiano",
+  "captions": true,
+  "beats": [
+    {
+      "start": 0,
+      "end": 3.0,
+      "env": "vicolo",
+      "framing": "wide",
+      "cast": [
+        "itRagazza",
+        "itNonna"
+      ],
+      "text": "Nel vicolo, tra i panni stesi, qualcuno ti guarda.",
+      "caption": "Nel vicolo, tra i panni stesi, qualcuno ti guarda.",
+      "emo": "smug"
+    },
+    {
+      "start": 3.0,
+      "end": 5.4,
+      "env": "vicolo",
+      "framing": "ots",
+      "cast": [
+        "itRagazzo",
+        "itNonno"
+      ],
+      "text": "Boh, forse è solo una coincidenza, no?",
+      "caption": "Boh, forse è solo una coincidenza, no?",
+      "emo": "shy"
+    },
+    {
+      "start": 5.4,
+      "end": 7.8,
+      "env": "vicolo",
+      "framing": "orbs",
+      "cast": [
+        "itMamma"
+      ],
+      "text": "Sopra ogni testa brilla una luce dorata.",
+      "caption": "Sopra ogni testa brilla una luce dorata.",
+      "orb": 0
+    },
+    {
+      "start": 7.8,
+      "end": 10.4,
+      "env": "caffe",
+      "framing": "ots",
+      "cast": [
+        "itBarista",
+        "itNonna"
+      ],
+      "text": "Ma che vuoi? Il caffè è già pronto!",
+      "caption": "Ma che vuoi? Il caffè è già pronto!",
+      "emo": "happy",
+      "gesture": "purse"
+    },
+    {
+      "start": 10.4,
+      "end": 13.0,
+      "env": "caffe",
+      "framing": "two",
+      "cast": [
+        "itRagazza",
+        "itTifoso"
+      ],
+      "text": "Giuro, sul mio cuore: ti sta aspettando.",
+      "caption": "Giuro, sul mio cuore: ti sta aspettando.",
+      "emo": "worried",
+      "emo2": "surprised",
+      "react2": "gasp"
+    },
+    {
+      "start": 13.0,
+      "end": 15.4,
+      "env": "vicolo",
+      "framing": "close",
+      "cast": [
+        "itNonna",
+        "itNonno"
+      ],
+      "text": "E lei, in silenzio, sorride.",
+      "caption": "E lei, in silenzio, sorride.",
+      "emo": "happy"
+    }
+  ]
+}

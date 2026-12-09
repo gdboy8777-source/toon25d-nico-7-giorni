@@ -1,0 +1,183 @@
+{
+ "title": "v13 animator pass: enoteca, 6 new faces, talking visemes, rim light, seated bench, foot-plant walk",
+ "channel": "italiano",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0,
+   "end": 3.0,
+   "env": "lungomare",
+   "framing": "wide",
+   "cast": [
+    "itFarista",
+    "itPittrice"
+   ],
+   "text": "Che serata, signorina! Sediamoci sulla panchina.",
+   "caption": "Che serata, signorina! Sediamoci sulla panchina.",
+   "emo": "happy",
+   "emo2": "shy",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 3.0,
+   "end": 6.0,
+   "env": "lungomare",
+   "framing": "two",
+   "cast": [
+    "itPittrice",
+    "itFarista"
+   ],
+   "text": "Mah… forse un caffè non basta, chissà.",
+   "caption": "Mah… forse un caffè non basta, chissà.",
+   "emo": "pensive",
+   "emo2": "confused",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 6.0,
+   "end": 9.0,
+   "env": "enoteca",
+   "framing": "wide",
+   "cast": [
+    "itSindaco",
+    "itFotografa"
+   ],
+   "text": "Brindiamo, amici! Salute a tutti!",
+   "caption": "Brindiamo, amici! Salute a tutti!",
+   "emo": "tipsy",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 9.0,
+   "end": 12.0,
+   "env": "enoteca",
+   "framing": "close",
+   "cast": [
+    "itFotografa",
+    "itSindaco"
+   ],
+   "text": "Stasera sei bellissimo, signor sindaco.",
+   "caption": "Stasera sei bellissimo, signor sindaco.",
+   "emo": "flirty",
+   "emo2": "embarrassed",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 12.0,
+   "end": 15.3,
+   "env": "enoteca",
+   "framing": "ots",
+   "cast": [
+    "itSindaco",
+    "itFotografa"
+   ],
+   "text": "Ma come! Ti giuro, io dico sempre la verità!",
+   "caption": "Ma come! Ti giuro, io dico sempre la verità!",
+   "emo": "passionate",
+   "emo2": "eyeroll",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 15.3,
+   "end": 18.3,
+   "env": "enoteca",
+   "framing": "two",
+   "cast": [
+    "itFotografa",
+    "itSindaco"
+   ],
+   "text": "Come ti permetti? Che maleducato!",
+   "caption": "Come ti permetti? Che maleducato!",
+   "emo": "offended",
+   "emo2": "worried",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 18.3,
+   "end": 21.6,
+   "env": "enoteca",
+   "framing": "close",
+   "cast": [
+    "itPescatoreVecchio",
+    "itViolinista"
+   ],
+   "text": "Una volta, ai miei tempi, il mare cantava.",
+   "caption": "Una volta, ai miei tempi, il mare cantava.",
+   "emo": "nostalgic",
+   "emo2": "dreamy",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 21.6,
+   "end": 24.6,
+   "env": "enoteca",
+   "framing": "orbs",
+   "cast": [
+    "itViolinista",
+    "itPescatoreVecchio"
+   ],
+   "text": "Ricordi? Che bei tempi, che nostalgia.",
+   "caption": "Ricordi? Che bei tempi, che nostalgia.",
+   "emo": "nostalgic",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 24.6,
+   "end": 27.6,
+   "env": "lungomare",
+   "framing": "close",
+   "cast": [
+    "itFarista",
+    "itPittrice"
+   ],
+   "text": "Il faro è mio da quarant'anni, signorina.",
+   "caption": "Il faro è mio da quarant'anni, signorina.",
+   "emo": "proud",
+   "emo2": "heroic",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 27.6,
+   "end": 30.6,
+   "env": "lungomare",
+   "framing": "ots",
+   "cast": [
+    "itPittrice",
+    "itFarista"
+   ],
+   "text": "Che meraviglia, il mare all'ora blu!",
+   "caption": "Che meraviglia, il mare all'ora blu!",
+   "emo": "awe",
+   "emo2": "happy",
+   "speaker": 0,
+   "tod": "dusk"
+  },
+  {
+   "start": 30.6,
+   "end": 33.9,
+   "env": "enoteca",
+   "framing": "two",
+   "cast": [
+    "itSindaco",
+    "itViolinista"
+   ],
+   "text": "Un ultimo brindisi: viva il vino e viva l'amicizia!",
+   "caption": "Un ultimo brindisi: viva il vino e viva l'amicizia!",
+   "emo": "excited",
+   "emo2": "tipsy",
+   "speaker": 0,
+   "tod": "dusk"
+  }
+ ]
+}
