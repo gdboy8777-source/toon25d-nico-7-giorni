@@ -124,7 +124,7 @@ export function epShot(c: EpCtx): any {
     const nd = Math.max(0.6, Math.min(1.2, dur / 4));
     const refl: P2 = [0, -3.85];
     // camera = Nico's own eye line facing the mirror: the reflection is never hidden by a foreground head (physically correct POV)
-    const a: CamKey = {pos: [0.06 * side, 1.55, b.close ? -1.7 : -0.8], look: [0, 1.53, -3.85], fov: b.close ? 20 : 23};
+    const a: CamKey = {pos: [0.06 * side, 1.55, b.close ? -0.7 : 0.4], look: [0, 1.53, -3.85], fov: b.close ? 21 : 24};
     const shared = {seed, y: undefined as number | undefined};
     void shared; void nd;
     return {

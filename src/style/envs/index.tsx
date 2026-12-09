@@ -573,7 +573,7 @@ export const ENVS = {
   /* episode sets: Nico 7 giorni (liceo, casa, party) */
   liceo_aula: {
     C: LiceoAula, bg: '#5a5f80', fog: ['#666b8c', 14, 44],
-    grade: {tint: [1.05, 0.98, 0.92] as [number, number, number], vignette: 0.68, exposure: 0.45, contrast: 1.1, saturation: 1.5},
+    grade: {tint: [1.05, 0.98, 0.92] as [number, number, number], vignette: 0.68, exposure: 0.36, contrast: 1.1, saturation: 1.5},
     light: {rim: 0.5, shade: '#14143a', shadeAmt: 0.26, lightDir: -1},
     tint: '#f0eeff',
   },
@@ -585,13 +585,13 @@ export const ENVS = {
   },
   camera_nico: {
     C: CameraNico, bg: '#26294a', fog: ['#2c3055', 6, 20],
-    grade: {tint: [0.99, 0.97, 1.04] as [number, number, number], vignette: 0.72, exposure: 1.3, contrast: 1.06, saturation: 0.55, bloom: 0.55},
+    grade: {tint: [0.99, 0.97, 1.04] as [number, number, number], vignette: 0.72, exposure: 1.6, contrast: 1.06, saturation: 0.5, bloom: 0.55},
     light: {rim: 0.5, shade: '#0c1038', shadeAmt: 0.36, lightDir: 1},
     tint: '#d4dbff',
   },
   bagno_nico: {
     C: BagnoNico, bg: '#3a4258', fog: ['#444c64', 6, 22],
-    grade: {tint: [0.98, 0.99, 1.03] as [number, number, number], vignette: 0.7, exposure: 0.6, contrast: 1.1, saturation: 1.4},
+    grade: {tint: [0.98, 0.99, 1.03] as [number, number, number], vignette: 0.7, exposure: 0.55, contrast: 1.1, saturation: 1.9},
     light: {rim: 0.4, shade: '#10162e', shadeAmt: 0.3, lightDir: 1},
     tint: '#e6efff',
   },

@@ -285,9 +285,9 @@ E(223, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, cl: 1, e: 'sad', ...NIGHT}
 E(224, 'B', 'close', 'n1', {sc: 'bath', rev: 1, e: 'sad', g: 'camera', ...NIGHT});
 E(225, 'B', 'close', 'n1', {sc: 'bath', rev: 1, h: 1, e: 'worried', g: 'down', ...NIGHT, screen: {kind: 'timer', big: true, lines: ['TRASFORMAZIONE IN SCADENZA', '0:10', 'hot'], to: 1}});
 E(226, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, e: 'surprised', ...NIGHT});
-E(227, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, cl: 1, e: 'terrified', title: {words: ['3']}, ...NIGHT});
-E(228, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, cl: 1, e: 'terrified', title: {words: ['2']}, ...NIGHT});
-E(229, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, cl: 1, e: 'sad', title: {words: ['1']}, ...NIGHT});
+E(227, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, cl: 1, e: 'terrified', ...NIGHT});
+E(228, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, cl: 1, e: 'terrified', ...NIGHT});
+E(229, 'B', 'close', 'n1,n1', {sc: 'bath', mirror: 1, cl: 1, e: 'sad', ...NIGHT});
 E(230, 'B', 'close', 'n0,n0', {sc: 'bath', mirror: 1, cl: 1, e: 'sad', ...NIGHT});
 E(231, 'B', 'close', 'n0', {sc: 'bath', rev: 1, h: 1, e: 'deadpan', g: 'down', ...NIGHT, screen: {kind: 'black', lines: ['TRASFORMAZIONE TERMINATA']}});
 E(232, 'P', 'close', 'n0', {sc: 'partyEdge', w: 1, e: 'sad', ...NIGHT, tr: 'whip', at: [-0.8, -2.2]});
