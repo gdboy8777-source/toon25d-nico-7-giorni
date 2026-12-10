@@ -1510,12 +1510,14 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       } else if (f === 'shock') {
         ctx.strokeStyle = INK; ctx.lineWidth = 8; const e = 0.6 + 0.4 * Math.abs(Math.sin(frame * 0.5));
         for (let i = 0; i < 7; i++) { const an = Math.PI * (1.12 + (i / 6) * 0.76); const r0 = HR + 22, r1 = HR + 22 + 34 * e * pulse; ctx.beginPath(); ctx.moveTo(HX + Math.cos(an) * r0, HY + Math.sin(an) * r0); ctx.lineTo(HX + Math.cos(an) * r1, HY + Math.sin(an) * r1); ctx.stroke(); }
-      } else if (f === 'gloom') {
+      } else if (f === 'gloom' && STYLE.mode !== 'minimal') {
+        // v20 P1-5 FIX: these 6 violet strokes drew ACROSS the forehead and read as "purple tick marks / scars" on the skin
+        // (audit f249 — misattributed to hair strands; they are the gloom FX). Minimal face language has none.
         ctx.strokeStyle = 'rgba(70,56,120,0.85)'; ctx.lineWidth = 7;
         [[-96, 30], [-58, 52], [-18, 38], [24, 58], [64, 36], [100, 48]].forEach(([dx, len], i) => { const l = len * pulse * (0.9 + 0.1 * Math.sin(frame * 0.2 + i)); ctx.beginPath(); ctx.moveTo(HX + ox * 0.5 + dx, HY - HR + 36); ctx.lineTo(HX + ox * 0.5 + dx, HY - HR + 36 + l); ctx.stroke(); });
       } else if (f === 'stars') {
         for (let i = 0; i < 3; i++) { const an = frame * 0.14 + i * 2.094; starPath(ctx, HX + Math.cos(an) * 96, HY - HR - 14 + Math.sin(an) * 20, 13, 5); ctx.fillStyle = '#ffd84a'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke(); }
-      } else if (f === 'bags') {
+      } else if (f === 'bags' && STYLE.mode !== 'minimal') { // v20: under-eye bags are out of the minimal language (audit P1-5)
         ctx.strokeStyle = 'rgba(90,70,140,0.7)'; ctx.lineWidth = 5; [-1, 1].forEach((sd2) => { ctx.beginPath(); ctx.arc(HX + ox + sd2 * 54, HY + oy + 24, 24, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke(); });
       } else if (f === 'exhale') {
         for (let i = 0; i < 3; i++) { const ph = ((frame * 0.5 + i * 14) % 42) / 42; ctx.globalAlpha = a * (1 - ph) * 0.9; ctx.fillStyle = '#f4f1fc'; ctx.strokeStyle = 'rgba(40,30,70,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(HX + ox + 56 + ph * 80, HY + oy + 84 - ph * 18, 10 + ph * 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
