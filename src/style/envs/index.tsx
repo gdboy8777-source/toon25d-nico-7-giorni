@@ -585,7 +585,7 @@ export const ENVS = {
   },
   camera_nico: {
     C: CameraNico, bg: '#26294a', fog: ['#2c3055', 6, 20],
-    grade: {tint: [0.99, 0.97, 1.04] as [number, number, number], vignette: 0.72, exposure: 1.6, contrast: 1.06, saturation: 0.5, bloom: 0.55},
+    grade: {tint: [0.99, 0.97, 1.04] as [number, number, number], vignette: 0.72, exposure: 1.7, contrast: 1.06, saturation: 0.6, bloom: 0.5},
     light: {rim: 0.5, shade: '#0c1038', shadeAmt: 0.36, lightDir: 1},
     tint: '#d4dbff',
   },
@@ -597,7 +597,7 @@ export const ENVS = {
   },
   casa_matteo_party: {
     C: CasaMatteo, bg: '#2c2145', fog: ['#34284f', 9, 34],
-    grade: {tint: [1.02, 0.97, 1.02] as [number, number, number], vignette: 0.72, exposure: 0.7, contrast: 1.12, saturation: 0.78, bloom: 0.7},
+    grade: {tint: [1.02, 0.97, 1.02] as [number, number, number], vignette: 0.72, exposure: 0.74, contrast: 1.1, saturation: 0.8, bloom: 0.5},
     light: {rim: 0.6, shade: '#1a1238', shadeAmt: 0.32, lightDir: 1},
     tint: '#ffe4c8',
   },

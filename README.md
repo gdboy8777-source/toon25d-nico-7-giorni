@@ -6,6 +6,10 @@ The original is **2-D hand-inked sprites standing inside real 3-D sets, filmed w
 
 ![preview](docs/preview/contact.jpg)
 
+> **v17 (animator audit of the Nico film).** Blown-out ceilings (party + bathroom), ghost rim outline, tilt-shift wides, statue-row extras, phone UI covering the hero / cut by the letterbox, bare bedroom wall. **[docs/AUDIT_V17.md](docs/AUDIT_V17.md)**
+>
+> ![v17 before](docs/preview/v17_before_0065.jpg) ![v17 after](docs/preview/v17_after_0065.jpg)
+
 > **v16 (render-quality audit).** The "ugly blur / grain / noise" had **11** causes: per-frame white noise, random-rotation DOF noise, a wall texture of pure-RGB rectangles stretched over 10 m (rainbow streaks), a lattice texture (dashed wall lines), JPEG intermediates, an orange rim painted over the ink line, an additive glow fog, a dead vignette uniform … Film size **3.8 GB → expected a few hundred MB**. **[docs/AUDIT_V16.md](docs/AUDIT_V16.md)**
 >
 > ![v16 before](docs/preview/v16_before_300.jpg) ![v16 after](docs/preview/v16_after_300.jpg)

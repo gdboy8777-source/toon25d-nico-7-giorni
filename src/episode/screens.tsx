@@ -188,11 +188,11 @@ export const PhoneScreen: React.FC<{screen: Screen; side: 1 | -1; bar: number}> 
   const f = useCurrentFrame();
   const {durationInFrames: n} = useVideoConfig();
   const big = !!screen.big;
-  const H = big ? 900 : 820, W = Math.round(H * 0.462);
+  const H = big ? 860 : 760, W = Math.round(H * 0.462); // v17: 820 -> 760 so the phone never reaches the letterbox / the hero's head
   const enter = interpolate(f, [0, 9], [1, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const drift = Math.sin(f / 33) * 1.2, dy = Math.sin(f / 21) * 5;
   const sx = -side; // phone opposite the subject
-  const left = sx > 0 ? undefined : 150, right = sx > 0 ? 150 : undefined;
+  const left = sx > 0 ? undefined : 90, right = sx > 0 ? 90 : undefined;
   return (
     <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', fontFamily: F}}>
       <div style={{position: 'absolute', left, right, top: `calc(${(bar * 100).toFixed(1)}% + ${big ? 60 : 110}px)`, width: W, height: H,
@@ -217,12 +217,12 @@ export const PhoneScreen: React.FC<{screen: Screen; side: 1 | -1; bar: number}> 
 /** Portrait "recorded phone video" window (shot 003 / 053): only the speaker inside is lip-synced. */
 export const PhoneVideoFrame: React.FC<{bar: number; label?: string}> = ({bar, label = '@sofia.r'}) => {
   const f = useCurrentFrame();
-  const H = 1040, W = Math.round(H * 0.5625);
+  const H = 920, W = Math.round(H * 0.5625); // v17: 1040 px was taller than the letterboxed frame (1080 - 2 x 6.5 %) => '@sofia.r' + bottom UI were cut by the bars
   const rec = Math.floor(f / 15) % 2 === 0;
   return (
     <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', fontFamily: F}}>
       <div style={{position: 'absolute', left: '50%', top: '50%', width: W, height: H, marginLeft: -W / 2, marginTop: -H / 2, borderRadius: 30,
-        boxShadow: '0 0 0 2400px rgba(8,6,16,0.84), 0 0 0 6px #1d1b2c', overflow: 'hidden', transform: `rotate(${Math.sin(f / 30) * 0.35}deg)`}}>
+        boxShadow: '0 0 0 2400px rgba(8,6,16,0.62), 0 0 0 6px #1d1b2c', overflow: 'hidden', transform: `rotate(${Math.sin(f / 30) * 0.35}deg)`}}>
         <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 40%, rgba(255,190,120,0.10), rgba(10,6,20,0.08) 100%)'}} />
         <div style={{position: 'absolute', top: 22, left: 24, display: 'flex', alignItems: 'center', gap: 10, color: '#fff', fontSize: 22, fontWeight: 800}}>
           <div style={{width: 16, height: 16, borderRadius: 8, background: '#ff3b3b', opacity: rec ? 1 : 0.15}} />REC 0:{String(7 + Math.floor(f / 30)).padStart(2, '0')}

@@ -75,7 +75,7 @@ function groupsAt(seed: number, centers: Array<[number, number]>, pool: string[]
       if (!mine.length && dur > 1.5) { const tq = 0.6 + r() * (dur - 1.2); tilt.push([tq, 0.07 * sgn], [Math.min(dur, tq + 0.9), 0]); }
       out.push({
         look: pool[Math.floor(r() * pool.length)],
-        at: [cx + off, cz + (r() - 0.5) * 0.7], scale: 0.94 + r() * 0.14, res: 0.34, seed: seed + g * 5 + k,
+        at: [cx + off + (r() - 0.5) * 0.16, cz + (n === 3 ? (k === 1 ? -0.42 : 0.12) : (k === 0 ? 0.2 : -0.2)) + (r() - 0.5) * 0.3], scale: 0.92 + r() * 0.18, // v17: members form a small triangle/stagger in depth instead of a ruler-straight row of identical statues res: 0.34, seed: seed + g * 5 + k,
         face: K(faceKeys), facing: sgn * (0.5 + r() * 0.3), lookX: K(gl), arms: K(armKeys), tilt: K(tilt),
         talk: mine.map(([a0, a1]) => [a0, a1] as [number, number]),
         ...opts,

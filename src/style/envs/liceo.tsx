@@ -261,6 +261,8 @@ export const CameraNico: React.FC = () => {
     ctx.fillStyle = '#1c2140'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#e07a4a'; ctx.beginPath(); ctx.arc(64, 70, 34, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#3a4a8a'; ctx.fillRect(0, 100, w, 80); ctx.fillStyle = '#f2efe6'; ctx.fillRect(20, 150, 88, 4); ctx.fillRect(34, 160, 60, 3);
   }, {srgb: true});
+  const poster2 = canvasTex('cam-poster2', 96, 96, (ctx, w, h) => { ctx.fillStyle = '#26345e'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#f2c14e'; ctx.beginPath(); ctx.moveTo(10, 80); ctx.lineTo(40, 28); ctx.lineTo(60, 60); ctx.lineTo(72, 44); ctx.lineTo(90, 80); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f2efe6'; ctx.beginPath(); ctx.arc(70, 20, 9, 0, Math.PI * 2); ctx.fill(); }, {srgb: true});
+  const poster3 = canvasTex('cam-poster3', 112, 160, (ctx, w, h) => { ctx.fillStyle = '#3a2a4e'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#e8506a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(56, 62, 30, 0, Math.PI * 2); ctx.stroke(); ctx.fillStyle = '#59c3b3'; ctx.fillRect(18, 112, 76, 8); ctx.fillRect(30, 128, 52, 6); }, {srgb: true});
   const flick = 1 + Math.sin(t * 7) * 0.02;
   return (
     <group>
@@ -295,10 +297,15 @@ export const CameraNico: React.FC = () => {
       <group position={[0.7, 0, -3.1]}>
         <Bx p={[0, 0.2, 0]} s={[1.5, 0.3, 2.1]} c="#6a5a46" />
         <Bx p={[0, 0.42, 0.02]} s={[1.44, 0.16, 2.04]} c="#e4e0f0" />
-        <Bx p={[0, 0.52, 0.3]} s={[1.46, 0.1, 1.4]} c="#4b4f86" />
+        <Bx p={[0, 0.52, 0.3]} s={[1.46, 0.1, 1.4]} c="#6b70b4" />
         <Bx p={[-0.3, 0.55, -0.82]} s={[0.55, 0.14, 0.34]} c="#f0ece4" /><Bx p={[0.3, 0.55, -0.82]} s={[0.55, 0.14, 0.34]} c="#d9d4e6" />
         <Bx p={[0, 0.75, -1.07]} s={[1.52, 0.9, 0.06]} c="#6a5a46" />
       </group>
+      {/* v17: the wall behind the bed filled every bedroom close-up and was a bare purple rectangle. Posters, a shelf with props and warm fairy lights give the close-ups a lived-in, readable background. */}
+      <Pl p={[-0.35, 1.6, -4.17]} s={[0.62, 0.86]} map={poster} /><Pl p={[0.55, 1.75, -4.17]} s={[0.5, 0.5]} map={poster2} /><Pl p={[1.45, 1.55, -4.17]} s={[0.56, 0.78]} map={poster3} />
+      <Bx p={[-1.35, 1.55, -4.08]} s={[0.9, 0.04, 0.2]} c="#7a6040" />
+      {[[-1.65, '#c4443f', 0.2], [-1.5, '#e8b04a', 0.26], [-1.38, '#4a8fd9', 0.18], [-1.18, '#59b36a', 0.24]].map(([x, c, h], i) => <Bx key={i} p={[x as number, 1.57 + (h as number) / 2, -4.08]} s={[0.1, h as number, 0.14]} c={c as string} />)}
+      {[...Array(11)].map((_, i) => <Bulb key={i} p={[-1.95 + i * 0.39, 2.42 - Math.sin((i / 10) * Math.PI) * 0.22, -4.14]} s={0.026} glow={0.5} />)}
       <Bx p={[1.8, 0.28, -3.2]} s={[0.4, 0.56, 0.4]} c="#8a6a46" /><Bulb p={[1.8, 0.7, -3.2]} s={0.035} glow={0.5} />
       {/* right wall: bookshelf, poster, wardrobe, ajar door with warm hall spill */}
       <Bx p={[2.0, 1.1, -2.0]} s={[0.3, 2.0, 1.1]} c="#8a6a46" />
@@ -347,7 +354,7 @@ export const BagnoNico: React.FC = () => {
   const room = (zc: number, key: string, fl: THREE.Texture, wl: THREE.Texture, wr: THREE.Texture) => (
     <group key={key}>
       <Pl p={[0, 0, zc]} s={[3.4, 7.0]} rot={FLOOR} map={fl} />
-      <Pl p={[0, 2.6, zc]} s={[3.4, 7.0]} rot={CEIL} c="#d9dde6" />
+      <Pl p={[0, 2.6, zc]} s={[3.4, 7.0]} rot={CEIL} c="#8a91a4" /> {/* v17: was #d9dde6 -> white-out hot-spot across the top of every mirror shot */}
       <Pl p={[-1.7, 1.3, zc]} s={[7.0, 2.6]} rot={[0, Math.PI / 2, 0]} map={wl} />
       <Pl p={[1.7, 1.3, zc]} s={[7.0, 2.6]} rot={[0, -Math.PI / 2, 0]} map={wr} />
     </group>
@@ -356,8 +363,8 @@ export const BagnoNico: React.FC = () => {
     <group>
       <hemisphereLight args={['#cfdcf0', '#40485e', 0.8]} />
       {/* key: overhead practical (cool-neutral); fill: tile bounce; door spill warm; mirrored light in the reflected room */}
-      <pointLight position={[0, 2.35, -0.6]} color="#e8f0ff" intensity={13} distance={8} decay={2} />
-      <pointLight position={[0, 2.35, -5.4]} color="#e8f0ff" intensity={13} distance={8} decay={2} />
+      <pointLight position={[0, 1.95, -0.6]} color="#e8f0ff" intensity={11} distance={8} decay={2} />
+      <pointLight position={[0, 1.95, -5.4]} color="#e8f0ff" intensity={9} distance={8} decay={2} />
       <pointLight position={[1.2, 1.3, 2.9]} color="#ffc58f" intensity={3.5} distance={5} decay={2} />
       {room(0.4, 'real', floor, wallA, wallB)}
       {room(-6.6, 'virt', floor2, wallC, wallD)}
@@ -378,7 +385,7 @@ export const BagnoNico: React.FC = () => {
       <Bx p={[1.6, 1.15, -1.6]} s={[0.04, 0.55, 0.55]} c="#e9e6df" />
       {/* door + warm spill on the +z side */}
       <group position={[0, 0, 3.55]}><Bx p={[0.35, 1.05, 0]} s={[0.9, 2.1, 0.05]} c="#cfc6b4" /><Pl p={[-0.5, 1.05, -0.04]} s={[0.35, 2.1]} c="#ffcf96" unlit mul={0.9} /></group>
-      <Bulb p={[0, 2.5, -0.6]} s={0.07} glow={0.9} />
+      <Bulb p={[0, 2.5, -0.6]} s={0.07} glow={0.45} />
       <Steam pos={[0.0, 0.95, -2.8]} count={3} height={0.3} size={0.12} seed={9} opacity={0.12} />
     </group>
   );
@@ -409,7 +416,8 @@ export const CasaMatteo: React.FC = () => {
       <pointLight position={[sweepX, 2.6, -2.0]} color="#9a6cff" intensity={6} distance={7} decay={2} />
       <pointLight position={[3.9, 0.9, -5.4]} color="#5fe0ff" intensity={3.5} distance={4} decay={2} />
       <Pl p={[0, 0, -0.4]} s={[10.8, 12.0]} rot={FLOOR} map={floor} />
-      <Pl p={[0, 2.9, -0.4]} s={[10.8, 12.0]} rot={CEIL} c="#cbc2d6" />
+      {/* v17: ceiling was #cbc2d6 with 4 point lights 0.6 m below it => blown-out pink/white hot-spot streaks (+bloom) across the top of every party wide. Darker ceiling: lamps still glow, plaster no longer burns. */}
+      <Pl p={[0, 2.9, -0.4]} s={[10.8, 12.0]} rot={CEIL} c="#7b6e88" />
       <Pl p={[0, 1.45, -6.4]} s={[10.8, 2.9]} map={wall} />
       <Pl p={[-5.4, 1.45, -0.4]} s={[12, 2.9]} rot={[0, Math.PI / 2, 0]} map={wall} />
       <Pl p={[5.4, 1.45, -0.4]} s={[12, 2.9]} rot={[0, -Math.PI / 2, 0]} map={wall} />

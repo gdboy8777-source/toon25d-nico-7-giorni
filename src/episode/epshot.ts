@@ -145,7 +145,7 @@ export function epShot(c: EpCtx): any {
     const P1: P2 = b.at2 ?? rel(S1, 1.3 * side, 0.1);
     return {
       ...c.base, ...c.whip,
-      cam: {a, b: c.pushed(a, c.push * 0.8), handheld: 0.35, dof: 12, focus: [{t: 0, p: [S1[0], 1.4, S1[1]]}]},
+      cam: {a, b: c.pushed(a, c.push * 0.8), handheld: 0.35, dof: 5, focus: [{t: 0, p: [S1[0], 1.4, S1[1]]}]}, // v17: dof 12 -> 5 (a wide with aperture 12 looked like a tilt-shift miniature: every extra mush)
       actors: [
         enter
           ? c.subjActor(rel(S1, -3.0 * side, -0.5), subjX({legs: true, y: undefined, walk: {to: S1, t0: 0, t1: Math.min(2.6, dur * 0.7)}, facing: 0.6 * side}))
@@ -163,7 +163,7 @@ export function epShot(c: EpCtx): any {
     const a: CamKey = {pos: camAt(S0, -0.3 * side, 3.9, eye(y1) + 0.03), look: lookAt(S0, -0.35 * side, -1.9, eye(y1)), fov: 28, roll: 0.01 * side};
     return {
       ...c.base, ...c.whip,
-      cam: {a, b: c.pushed(a, c.push), handheld: 0.45, dof: 42, focus: [{t: 0, p: [rel(S0, 0.4 * side, 0)[0], eye(y1), rel(S0, 0.4 * side, 0)[1]] as [number, number, number]}]},
+      cam: {a, b: c.pushed(a, c.push), handheld: 0.45, dof: 34, focus: [{t: 0, p: [rel(S0, 0.4 * side, 0)[0], eye(y1), rel(S0, 0.4 * side, 0)[1]] as [number, number, number]}]},
       actors: [
         c.mateActor(P1, {y: y2 === undefined ? undefined : y2, legs: false, lookX: 0.9 * side, scale: 1.05, back: true}),
         c.subjActor(rel(S0, 0.4 * side, 0), subjX({facing: -0.3 * side, ...c.lookBias(c.A0, -0.45 * side)})),
@@ -179,7 +179,7 @@ export function epShot(c: EpCtx): any {
     const a: CamKey = {pos: camAt(M, -0.05 * side, b.phone ? 3.9 : 4.2, 1.3 + (y1 ?? 0) * 0.5), look: lookAt(M, 0, -2.5, 1.3 + (y1 ?? 0) * 0.5), fov: b.phone ? 40 : 30};
     return {
       ...c.base, ...c.whip,
-      cam: {a, b: c.pushed(a, c.push), handheld: 0.4, dof: 28, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}, {t: Math.max(1, dur * 0.6), p: [P1[0], eye(y2), P1[1]]}]},
+      cam: {a, b: c.pushed(a, c.push), handheld: 0.4, dof: 20, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}, {t: Math.max(1, dur * 0.6), p: [P1[0], eye(y2), P1[1]]}]},
       actors: [
         c.subjActor(S0, subjX({facing: 0.45 * side, ...c.lookBias(c.A0, 0.4 * side)})),
         c.mateActor(P1, mateX({facing: -0.45 * side, ...c.lookBias(c.A1, -0.4 * side)})),
@@ -189,13 +189,14 @@ export function epShot(c: EpCtx): any {
   }
 
   /* ----- close (default, incl. 'insert' with a screen overlay, and single-cast 'ots'/'two') ----- */
-  const cu = b.phone ? 0 : 0.7 * side, lu = b.phone ? 0 : 0.12 * side; // recorded phone video: the speaker is centred in the portrait window
+  const cu = b.phone ? 0 : (b.screen ? 0.95 : 0.7) * side, // v17: with a phone overlay the hero is pushed further off-centre (head was clipped by the phone)
+     lu = b.phone ? 0 : (b.screen ? 0.2 : 0.12) * side; // recorded phone video: the speaker is centred in the portrait window
   const a: CamKey = {pos: camAt(S0, cu, b.env === 'camera_nico' ? 2.7 : b.phone ? 2.5 : 3.1, eye(y1) + 0.02), look: lookAt(S0, lu, -2, eye(y1)), fov: b.screen ? 30 : 27, roll: b.phone ? 0 : 0.02 * side};
   const enterC = !!b.walk && dur >= 1.6;
   const mate: ActorSpec[] = two ? [c.mateActor(b.at2 ?? rel(S0, -1.5 * side, -1.5), mateX({legs: true, y: undefined, facing: 0.4 * side, ...c.lookBias(c.A1, 0.3 * side)}))] : [];
   return {
     ...c.base, ...c.whip,
-    cam: {a, b: c.pushed(a, c.push), handheld: 0.5, dof: 44, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
+    cam: {a, b: c.pushed(a, c.push), handheld: 0.5, dof: 34, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
     actors: [
       enterC
         ? c.subjActor(rel(S0, -2.4 * side, 0.3), subjX({legs: true, y: undefined, walk: {to: S0, t0: 0, t1: Math.min(2.2, dur * 0.8)}, facing: 0.5 * side}))

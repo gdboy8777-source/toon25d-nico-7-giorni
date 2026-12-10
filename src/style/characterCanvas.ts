@@ -1489,14 +1489,17 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     rx.setTransform(1, 0, 0, 1, 0, 0); rx.globalCompositeOperation = 'source-over'; rx.globalAlpha = 1; rx.clearRect(0, 0, w, h);
     // v16: the v13 strip sat ON the outermost 8 px of the silhouette = painted over the ink line, which read as an orange ghost outline
     // OUTSIDE the black line. The strip is now moved INWARD past the ink stroke (INK_PX), 4 px wide, so the black contour stays intact.
-    const ld = Math.sign(fx.lightDir), INK_PX = 9, RW = 4.5;
+    // v17: INK_PX 9 -> 17, RW 4.5 -> 7. At 1:1 the 4.5 px strip still straddled the INNER edge of the ~14 px ink stroke: a broken tan sliver that
+    // appears/disappears along the contour (hair, ear, jaw) and reads as a doubled outline. Now it sits fully inside the fill.
+    const ld = Math.sign(fx.lightDir), INK_PX = 13, RW = 9; // v17b: 17/7 sat fully inside the fill and read as hard tan STRIPES on legs/sleeves/hair -> soft blurred inner glow (below)
     rx.drawImage(canvas, -ld * INK_PX * res, 0.6 * INK_PX * res);
     rx.globalCompositeOperation = 'destination-out';
     rx.drawImage(canvas, -ld * (INK_PX + RW) * res, (0.6 * INK_PX + 2) * res);
     rx.globalCompositeOperation = 'source-in';
     rx.fillStyle = fx.tint && fx.tint !== '#ffffff' ? fx.tint : '#ffab57'; rx.fillRect(0, 0, w, h);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-atop'; ctx.globalAlpha = Math.min(0.66, fx.rim * 1.05);
-    ctx.drawImage(rc, 0, 0); ctx.restore();
+    ctx.filter = `blur(${(3.2 * res).toFixed(1)}px)`; ctx.globalAlpha = Math.min(0.42, fx.rim * 0.7); // soft inner rim-light, never a hard line
+    ctx.drawImage(rc, 0, 0); ctx.filter = 'none'; ctx.restore();
   }
   // v9: the pale 'paper sticker' halo (v8 F3) is REMOVED. The user's art direction: characters carry ONLY the dark ink outline —
   // no white / pale border. Integration with the 3-D world comes from scene tint, contact shadow, world ink pass and DOF instead.
