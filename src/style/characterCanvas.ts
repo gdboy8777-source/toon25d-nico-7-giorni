@@ -90,7 +90,7 @@ export interface Look {
 export const LOOKS: Record<string, Look> = {
   /* ===== Nico 7 giorni — original cast (before/after share skin, head and eye design; only hair, posture-clothes refinement change) ===== */
   nicoBefore: {hair: 'shaggy', jaw: 0, puffy: true, brow: 0.85, hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
-  nicoAfter: {hair: 'crop', jaw: 1, brow: 1.4, hairColor: '#241a1e', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
+  nicoAfter: {hair: 'curl', jaw: 1, brow: 1.25, hairColor: '#241a1e', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
   sofia: {hair: 'long', hairColor: '#3a1f1a', top: 'jacket', topColor: '#7a3d72', inner: '#efe6d2', pants: '#2c2f4a', female: true, blush: true},
   leo: {hair: 'spiky', hairColor: '#2a1c14', top: 'hoodie', topColor: '#3f7a6a', pants: '#2b2d3d', backpack: true},
   lorenzo: {hair: 'swoop', hairColor: '#17131a', top: 'jacket', topColor: '#1d2438', inner: '#e8e4f0', pants: '#1f2236'},
@@ -716,7 +716,9 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
     ctx.fillStyle = DARK; ctx.fill();
     ctx.save(); ctx.clip();
     if (tongueW > 0) { ctx.fillStyle = '#e0607a'; ctx.beginPath(); ctx.ellipse(0, tongueY, tongueW, 9 + o * 0.35, 0, 0, Math.PI * 2); ctx.fill(); }
-    if (teeth > 0) { ctx.fillStyle = '#f8f5ff'; ctx.fillRect(-60, my - 40, 120, 40 + teeth); }
+    // v20d: the old teeth block (40+ px tall) filled most small mouths WHITE — what was left was just the lip stroke around it,
+    // reading as a "black ring / double lips". Teeth are now a thin strip at the TOP of the mouth only.
+    if (teeth > 0) { ctx.fillStyle = '#f8f5ff'; ctx.fillRect(-60, my - 40, 120, 30 + Math.min(12, o * 0.8)); }
     ctx.restore();
     ctx.strokeStyle = '#1a1030'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.stroke(); // v18: lip line 4 px (was the 7 px face-ink = a fat black ring round every open mouth)
   };

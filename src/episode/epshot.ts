@@ -57,8 +57,9 @@ const ENV: Record<string, Env> = {
 /** v19 P0-2: free standing areas (x0,x1,z0,z1) where extras may stand without sitting inside desks / furniture */
 const FREE: Record<string, Array<[number, number, number, number]>> = {
   liceo_aula: [[-1.25, -0.15, -5.9, 4.4], [2.45, 2.95, -5.9, 4.4], [-4.4, 4.4, -5.9, -4.15], [-4.4, 4.4, 2.0, 4.4], [4.1, 4.6, -5, 4], [-4.6, -3.9, -5, 4]],
-  liceo_corridor: [[-2.1, 2.1, -10.5, 3.2]],
-  casa_matteo_party: [[-4.6, 4.6, -5.2, 4.8]],
+  // v20d: tighter aisles — extras were standing inside the wall furniture / the speaker corner ("characters clip into random objects")
+  liceo_corridor: [[-1.55, 1.55, -10.2, 3.0]],
+  casa_matteo_party: [[-4.3, 3.2, -5.0, 4.4]],
 };
 /** heads wanted per framing (visible ones are guaranteed by sampling inside the camera cone) */
 const CROWD_N: Record<string, Record<string, number>> = {
@@ -121,7 +122,7 @@ export function epShot(c: EpCtx): any {
     const picked = seats.map((s) => ({s, k: rr()})).sort((a, b2) => a.k - b2.k).slice(0, n);
     const pool = c.pool.filter((p) => !b.cast.includes(p));
     return picked.map(({s}, i) => ({
-      look: pool[Math.floor(rr() * pool.length)], at: s, y: E.ySit, res: 0.32, seed: seed + 40 + i, scale: 0.96 + rr() * 0.08,
+      look: pool[Math.floor(rr() * pool.length)], at: s, y: E.ySit, res: 0.75, seed: seed + 40 + i, scale: 0.96 + rr() * 0.08,
       face: K([[0, BG_SEAT_FACES[Math.floor(rr() * BG_SEAT_FACES.length)]], [1.5 + rr() * 2, BG_SEAT_FACES[Math.floor(rr() * BG_SEAT_FACES.length)]]]),
       lookX: K([[0, (rr() - 0.5) * 0.5], [1 + rr() * 2, (rr() - 0.5) * 0.9], [3 + rr() * 2, (rr() - 0.5) * 0.4]]),
       facing: (rr() - 0.5) * 0.5,
@@ -134,7 +135,7 @@ export function epShot(c: EpCtx): any {
     if (E.seats && nSeat > 0) out.push(...bgSeated(nSeat));
     if (E.groups && nGroups > 0) {
       const cs = E.groups.filter((g) => Math.hypot(g[0] - S0[0], g[1] - S0[1]) > 1.9).slice(0, nGroups);
-      if (cs.length) out.push(...c.groups(seed + 3, cs, {y: undefined, legs: true, res: 0.34}));
+      if (cs.length) out.push(...c.groups(seed + 3, cs, {y: undefined, legs: true, res: 0.6}));
     }
     return out;
   };
@@ -169,12 +170,13 @@ export function epShot(c: EpCtx): any {
         // closer than the principal, whatever the camera move.
         if (depth < dS * 0.9 + 1.1 || Math.abs(lat) > tanH * depth) continue;
         if (!relax && (depth < band[0] || depth > band[1])) continue;
-        if (keepOut.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.0) || placed.some((p) => Math.hypot(p[0] - x, p[1] - z) < 0.5)) continue;
+        if (keepOut.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.45) || placed.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.15)) continue;
         placed.push([x, z]);
         const walker = b.env === 'liceo_corridor' && i % 3 === 0;
         const dir = i % 2 ? 1 : -1;
         out.push({
-          look: pool[Math.floor(rf() * pool.length)], at: [x, z], res: 0.3, seed: seed + 200 + i, scale: 0.94 + rf() * 0.14, legs: true,
+          // v20d: res 0.3 made every NPC a "140p" blur next to the HD hero — band-based res (near 0.85 / mid 0.6 / far 0.4)
+          look: pool[Math.floor(rf() * pool.length)], at: [x, z], res: [0.85, 0.6, 0.4][i % 3], seed: seed + 200 + i, scale: 0.94 + rf() * 0.14, legs: true,
           face: BG_SEAT_FACES[Math.floor(rf() * BG_SEAT_FACES.length)], facing: (rf() - 0.5) * 0.9,
           lookX: K([[0, (rf() - 0.5) * 0.9], [1 + rf() * 2, (rf() - 0.5) * 0.9]]),
           ...(walker ? {walk: {to: [Math.max(q[0], Math.min(q[1], x)), Math.max(q[2], Math.min(q[3], z + dir * (1.1 + rf() * 0.5) * dur))] as P2, t0: 0, t1: dur}} : {}),

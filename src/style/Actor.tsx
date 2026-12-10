@@ -188,13 +188,8 @@ export const Actor: React.FC<ActorSpec> = (a) => {
   return (
     <group position={[pose.x + shiftX + em.dx * sc, y0 + em.dy * sc, pose.z]} rotation={[0, yaw + facing * 0.42, 0]}>
      <group rotation={[0, 0, shiftRot + em.rz + walkLean]} scale={[em.sx, em.sy * walkSy, 1]}>
-      {/* v20 P1-8: pale outer halo (competitor ink language). A second copy of the sprite texture BEHIND the sprite with no alphaTest —
-          the canvas's soft outer glow ring (drawn in characterCanvas) is mostly below the sprite's alphaTest 0.4, so it needs its own
-          pass to be visible; the sprite covers the middle, leaving only the pale ring around the silhouette. */}
-      <mesh position={[0, sc, -0.012]} scale={[(a.flip ? -1 : 1) * CW * PX * sc, CH * PX * sc, 1]}>
-        <planeGeometry args={[1, 1]} />
-        <meshBasicMaterial map={rig.tex} transparent depthWrite={false} color="#dfe6ff" side={THREE.DoubleSide} opacity={0.55 * (a.opacity ?? 1)} toneMapped={false} />
-      </mesh>
+      {/* v20d: the pale halo mesh (a full tinted sprite copy behind every actor) left a WHITE matte fringe around every silhouette —
+          the "cheap greenscreen edge" look. Removed: the sprite's own soft rim is enough. */}
       <mesh position={[0, sc, 0]} scale={[(a.flip ? -1 : 1) * CW * PX * sc, CH * PX * sc, 1]}>
         <planeGeometry args={[1, 1]} />
         {/* alphaToCoverage: with MSAA the sprite edge is anti-aliased (plain alphaTest gave a staircase halo) */}
@@ -204,14 +199,15 @@ export const Actor: React.FC<ActorSpec> = (a) => {
       {(a.y ?? 0) >= 0 ? (
         <>
           {/* v10: directional cast shadow (stretched away from the set's key light) + a tight dark contact core under the feet.
-              v9 had one round blob, so every character floated a little */}
-          <mesh position={[-st.light.lightDir * 0.34 * sc, 0.011 + sitDrop, 0.04 * sc]} rotation={[-Math.PI / 2, 0, st.light.lightDir * 0.32]} scale={[(1.0 + Math.abs(st.light.lightDir) * 0.75) * sc, 0.46 * sc, 1]}>
+              v9 had one round blob, so every character floated a little. v20d: bigger + darker — characters still read as floating
+              in wide shots (the audit: "everyone hovers") */}
+          <mesh position={[-st.light.lightDir * 0.36 * sc, 0.011 + sitDrop, 0.04 * sc]} rotation={[-Math.PI / 2, 0, st.light.lightDir * 0.32]} scale={[(1.15 + Math.abs(st.light.lightDir) * 0.8) * sc, 0.58 * sc, 1]}>
             <planeGeometry args={[1, 1]} />
-            <meshBasicMaterial map={radialTex('shadow', [[0, 'rgba(8,6,24,0.62)'], [0.6, 'rgba(8,6,24,0.26)'], [1, 'rgba(8,6,24,0)']])} transparent depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial map={radialTex('shadow', [[0, 'rgba(8,6,24,0.72)'], [0.6, 'rgba(8,6,24,0.32)'], [1, 'rgba(8,6,24,0)']])} transparent depthWrite={false} toneMapped={false} />
           </mesh>
-          <mesh position={[0, 0.013 + sitDrop, 0.02 * sc]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.46 * sc, 0.2 * sc, 1]}>
+          <mesh position={[0, 0.013 + sitDrop, 0.02 * sc]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.6 * sc, 0.27 * sc, 1]}>
             <planeGeometry args={[1, 1]} />
-            <meshBasicMaterial map={radialTex('shadowcore', [[0, 'rgba(6,4,18,0.85)'], [0.7, 'rgba(6,4,18,0.45)'], [1, 'rgba(6,4,18,0)']])} transparent depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial map={radialTex('shadowcore', [[0, 'rgba(6,4,18,0.92)'], [0.7, 'rgba(6,4,18,0.5)'], [1, 'rgba(6,4,18,0)']])} transparent depthWrite={false} toneMapped={false} />
           </mesh>
         </>
       ) : null}
