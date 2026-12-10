@@ -1156,7 +1156,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       case 'curl':
         // v20 FIX: this style drew ONLY the curl wire -> every 'curl' character (curlKid, itNerd, itBimbo …) was a BALD head with a
         // floating antenna. Now a real mop of hair (fringe + sides) with the signature ahoge ATTACHED at the crown, thick and looped.
-        finishHair(() => { ctx.quadraticCurveTo(HX + 110, HY - 72, HX + 36, HY - 100); ctx.quadraticCurveTo(HX - 70, HY - 118, ex, ey + 6); });
+        finishHair(() => { const N = 6; for (let k = 0; k < N; k++) { const t0 = k / N, t1 = (k + 1) / N; const x0 = sx + (ex - sx) * t0, x1 = sx + (ex - sx) * t1; const y0 = sy - 82 * Math.sin(Math.PI * t0), y1 = sy - 82 * Math.sin(Math.PI * t1); ctx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 22 + (k % 2 ? 7 : 0), x1, y1); } }, false);
         ctx.save();
         ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(HX - 6, 114); ctx.quadraticCurveTo(HX - 12, 72, HX + 8, 58); ctx.stroke();
