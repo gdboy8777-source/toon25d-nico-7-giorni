@@ -310,9 +310,10 @@ export function epShot(c: EpCtx): any {
   const latM = mateAtRaw[0] - S0[0], maxLat = Math.tan(0.19) * (Math.abs(mateAtRaw[1] - S0[1]) + 3.1);
   const mateAt: P2 = [S0[0] + Math.sign(latM) * Math.min(Math.abs(latM), maxLat), mateAtRaw[1]];
   const mate: ActorSpec[] = two ? [c.mateActor(mateAt, mateX({legs: true, y: undefined, facing: 0.4 * side, ...c.lookBias(c.A1, 0.3 * side)}))] : [];
-  // single-cast 'ots' variant: a pool extra stands in the foreground with his/her back to the lens (v20: pulled in from -0.95/1.9 —
-  // that put the head ~22° off axis on the 27° lens = cut by the frame edge; -0.7/1.75 keeps the whole head inside as a blurred OTS third)
-  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -0.7 * side, 1.75), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.04, seed: seed + 77}] : [];
+  // single-cast 'ots' variant: a pool extra stands in the foreground with his/her back to the lens. v20b: at -0.7/1.75 the head filled
+  // ~95 % of the frame height as a featureless dark ball (f13118 = the audit's "weird dark blur right side"). The ots2 recipe's
+  // proportions (partially cut at the frame edge, ~60-70 % height, blurred) read as a real over-the-shoulder — mirror those.
+  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -0.82 * side, 1.35), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.0, seed: seed + 77}] : [];
   return {
     ...c.base, ...c.whip,
     cam: {a, b: c.pushed(a, c.push), handheld: 0.35, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
