@@ -51,7 +51,11 @@ jobs:
       - name: Render shard ${{ matrix.i }} (frames ${{ matrix.s }}-${{ matrix.e }})
         run: npx remotion render $COMP out/p-${{ matrix.i }}.mkv --frames=${{ matrix.s }}-${{ matrix.e }} --scale=0.5 --codec=h264-mkv --audio-codec=pcm-16 --crf=20 --x264-preset=veryfast --gl=swangle --concurrency=2 --timeout=240000
       - uses: actions/upload-artifact@v4
-        with: {name: p1m-${{ matrix.i }}, path: "out/p-${{ matrix.i }}.mkv", retention-days: 3, compression-level: 0}
+        with:
+          name: p1m-${{ matrix.i }}
+          path: out/p-${{ matrix.i }}.mkv
+          retention-days: 3
+          compression-level: 0
   join:
     needs: render
     runs-on: ubuntu-latest
@@ -68,9 +72,15 @@ jobs:
           ffprobe -v error -show_entries format=duration:stream=width,height,codec_name -of default=nw=1 out/preview_1min_540p.mp4 | tee out/qa.txt
           ffmpeg -loglevel error -y -i out/preview_1min_540p.mp4 -vf "fps=1/5,scale=420:-1,tile=4x3" -frames:v 1 out/contact.jpg
       - uses: actions/upload-artifact@v4
-        with: {name: preview-1min, path: out/preview_1min_540p.mp4, retention-days: 30, compression-level: 0}
+        with:
+          name: preview-1min
+          path: out/preview_1min_540p.mp4
+          retention-days: 30
+          compression-level: 0
       - uses: actions/upload-artifact@v4
-        with: {name: preview-1min-contact, path: out/contact.jpg}
+        with:
+          name: preview-1min-contact
+          path: out/contact.jpg
       - name: Publish preview to the branch (agent sandbox cannot download Actions artifacts)
         run: |
           git config user.name "github-actions[bot]"
