@@ -148,15 +148,12 @@ const chartTex = (lines: string[], progress: number, key: string) => {
 const Phone: React.FC<{lines: string[]; pose: HandPose}> = ({lines, pose}) => {
   const {t} = useStage();
   const tex = phoneTex(lines);
-  const bob = Math.sin(t * 1.3) * 0.004, tap = pose === 'point' ? Math.max(0, Math.sin(t * 5)) * 0.01 : 0;
+  const bob = Math.sin(t * 1.3) * 0.004;
+  void pose;
   return (
     <group position={[0, 0.03 + bob, 0.01]} rotation={[0, 0.07, 0]}>
       <mesh><boxGeometry args={[0.078, 0.01, 0.16]} /><meshLambertMaterial color="#15162a" /></mesh>
       <mesh position={[0, 0.0055, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.07, 0.15]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
-      {/* v20b: the hands sat straight out to the sides and the sleeves read as airplane wings. Rotate the forearms so they enter
-          from the bottom corners of the top-down frame — the classic "someone holds the phone for you" insert. */}
-      <Hand pose="hold" side={1} pos={[-0.1, -0.004, 0.055]} rot={Math.PI / 2 - 0.62} scale={0.8} />
-      <Hand pose={pose === 'point' ? 'point' : 'hold'} side={-1} pos={[0.1 - tap, -0.004 + tap, 0.065]} rot={-Math.PI / 2 + 0.67} scale={0.8} />
     </group>
   );
 };
@@ -166,18 +163,20 @@ const Notebook: React.FC<{lines: string[]; writing: boolean; pose: HandPose}> = 
   const prog = writing ? Math.min(1, t / 4.2) : 1;
   const tex = pageTex(lines, prog, lines.join('|') + writing);
   const px = -0.07 + prog * 0.1, py = 0.12 - (Math.ceil(lines.join('').length * prog / 18) / 7) * 0.1;
+  void pose;
   return (
     <group>
       <mesh position={[0, 0.006, 0]}><boxGeometry args={[0.3, 0.012, 0.38]} /><meshLambertMaterial color="#2c2f58" /></mesh>
       <mesh position={[0, 0.0135, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.28, 0.37]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
       {writing ? (
+        /* v20c: NO 3-D hand — it read as a giant mitten on a stick. A long pencil enters from the bottom of the frame, tip on the
+           writing point: the hand is simply out of frame (the clean object-insert language). */
         <group position={[px, 0.03, Math.max(-0.12, py)]} rotation={[0, -0.5, 0]}>
-          <mesh position={[0, 0.02, 0.0]} rotation={[0.9, 0, 0]}><cylinderGeometry args={[0.004, 0.004, 0.15, 8]} /><meshLambertMaterial color="#e9b94c" /></mesh>
-          <Hand pose="hold" side={-1} pos={[0.02, 0.05, -0.05]} rot={0.9} tilt={-0.2} scale={0.75} />
+          <mesh position={[0, 0.1, 0.17]} rotation={[0.95, 0, 0]}><cylinderGeometry args={[0.0055, 0.0055, 0.34, 10]} /><meshLambertMaterial color="#e9b94c" /></mesh>
+          <mesh position={[0, 0.016, 0.012]} rotation={[0.95, 0, 0]}><coneGeometry args={[0.0075, 0.03, 10]} /><meshLambertMaterial color="#f0dcb8" /></mesh>
+          <mesh position={[0, 0.004, -0.001]} rotation={[0.95, 0, 0]}><coneGeometry args={[0.0028, 0.012, 8]} /><meshLambertMaterial color="#2a2233" /></mesh>
         </group>
-      ) : (
-        <Hand pose={pose} side={-1} pos={[0.11, 0.04 + Math.sin(t * 1.2) * 0.003, -0.02]} rot={2.5} scale={0.75} />
-      )}
+      ) : null}
     </group>
   );
 };
@@ -187,8 +186,8 @@ const Watch: React.FC = () => {
   const tex = watchTex(t);
   return (
     <group rotation={[0, -0.35, 0]} position={[0, 0.0, 0]}>
-      <Hand pose="relax" side={1} pos={[0.085, 0.03, 0.0]} rot={Math.PI / 2} scale={0.95} />
-      <mesh position={[-0.06, 0.03, 0]} scale={[0.17, 0.05, 0.075]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#8286b2" /></mesh>
+      {/* v20c: no 3-D hand — the watch alone is the object insert */}
+      <mesh position={[-0.02, 0.03, 0]} scale={[0.17, 0.05, 0.075]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#8286b2" /></mesh>
       <mesh position={[-0.04, 0.052, 0]} scale={[0.02, 0.006, 0.06]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#222446" /></mesh>
       <mesh position={[0.0, 0.056, 0]}><cylinderGeometry args={[0.03, 0.03, 0.01, 32]} /><meshLambertMaterial color="#d6d8ee" /></mesh>
       <mesh position={[0.0, 0.0615, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.026, 32]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
@@ -196,13 +195,12 @@ const Watch: React.FC = () => {
   );
 };
 
-const Case: React.FC<{pose: HandPose}> = ({pose}) => (
+const Case: React.FC<{pose: HandPose}> = () => (
   <group rotation={[0, 0.25, 0]}>
     <mesh position={[0, 0.045, 0]} scale={[0.5, 0.09, 0.2]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#2a2744" /></mesh>
     <mesh position={[0, 0.092, 0]} scale={[0.46, 0.004, 0.17]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#3a3760" /></mesh>
     {[-0.16, 0.16].map((x) => <mesh key={x} position={[x, 0.094, 0.1]} scale={[0.045, 0.012, 0.012]}><boxGeometry args={[1, 1, 1]} /><meshBasicMaterial color={new THREE.Color('#ffd98a').multiplyScalar(1.6)} toneMapped={false} /></mesh>)}
     <mesh position={[0, 0.1, -0.08]} scale={[0.12, 0.012, 0.03]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#14142a" /></mesh>
-    <Hand pose={pose === 'relax' ? 'fist' : pose} side={1} pos={[0.0, 0.12, -0.075]} rot={0} scale={0.85} />
   </group>
 );
 

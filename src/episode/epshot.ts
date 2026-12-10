@@ -209,7 +209,7 @@ export function epShot(c: EpCtx): any {
     void shared; void nd;
     return {
       ...c.base, ...c.whip,
-      cam: {a, b: c.pushed(a, c.push * 0.6), handheld: 0.25, dof: 40, focus: [{t: 0, p: [refl[0], 1.55, refl[1]]}]},
+      cam: {a, b: c.pushed(a, c.push * 0.6), handheld: 0.25, dof: 18, focus: [{t: 0, p: [refl[0], 1.55, refl[1]]}]},
       actors: [
         c.subjActor(refl, {y: undefined, legs: false, flip: true, facing: -0.12 * side, ...hold, light: {shadeAmt: 0.22}}),
       ],
@@ -246,7 +246,7 @@ export function epShot(c: EpCtx): any {
     const a: CamKey = {pos: camAt(S0, -0.3 * side, 3.9, eye(y1) + 0.03), look: lookAt(S0, -0.35 * side, -1.9, eye(y1)), fov: 28, roll: 0.01 * side};
     return {
       ...c.base, ...c.whip,
-      cam: {a, b: c.pushed(a, c.push), handheld: 0.45, dof: 34, focus: [{t: 0, p: [rel(S0, 0.4 * side, 0)[0], eye(y1), rel(S0, 0.4 * side, 0)[1]] as [number, number, number]}]},
+      cam: {a, b: c.pushed(a, c.push), handheld: 0.45, dof: 14, focus: [{t: 0, p: [rel(S0, 0.4 * side, 0)[0], eye(y1), rel(S0, 0.4 * side, 0)[1]] as [number, number, number]}]},
       actors: [
         c.mateActor(P1, {y: y2 === undefined ? undefined : y2, legs: false, lookX: 0.9 * side, scale: 1.05, back: true}),
         c.subjActor(rel(S0, 0.4 * side, 0), subjX({facing: -0.3 * side, ...c.lookBias(c.A0, -0.45 * side)})),
@@ -263,7 +263,7 @@ export function epShot(c: EpCtx): any {
     const a: CamKey = {pos: camAt(M, -0.05 * side, b.phone ? 3.9 : 4.2, 1.3 + (y1 ?? 0) * 0.5), look: lookAt(M, 0, -2.5, 1.3 + (y1 ?? 0) * 0.5), fov: b.phone ? 40 : 30};
     return {
       ...c.base, ...c.whip,
-      cam: {a, b: c.pushed(a, c.push), handheld: 0.4, dof: 20, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}, {t: Math.max(1, dur * 0.6), p: [P1[0], eye(y2), P1[1]]}]},
+      cam: {a, b: c.pushed(a, c.push), handheld: 0.4, dof: 10, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}, {t: Math.max(1, dur * 0.6), p: [P1[0], eye(y2), P1[1]]}]},
       actors: [
         c.subjActor(S0, subjX({facing: 0.45 * side, ...c.lookBias(c.A0, 0.4 * side)})),
         c.mateActor(P1, mateX({facing: -0.45 * side, ...c.lookBias(c.A1, -0.4 * side)})),
@@ -280,14 +280,14 @@ export function epShot(c: EpCtx): any {
      Overlays (phone / screen) and walk-ins keep the standard lens: their composition is fixed by the UI. */
   const cv = b.walk || ((b.phone || b.screen) && ['ots', 'profile', 'xcu'].includes(b.cv ?? 'std')) ? 'std' : b.cv ?? 'std'; // UI overlays own the horizontal composition
   const dist0 = b.env === 'camera_nico' ? 2.7 : b.phone ? 2.5 : 3.1, e0 = eye(y1);
-  let camU = cu, camV = dist0, camH = e0 + 0.02, lookH = e0, fovC = b.screen ? 30 : 27, rollC = b.phone ? 0 : 0.02 * side, lookU = lu, dofC = 34;
+  let camU = cu, camV = dist0, camH = e0 + 0.02, lookH = e0, fovC = b.screen ? 30 : 27, rollC = b.phone ? 0 : 0.02 * side, lookU = lu, dofC = 15;
   let subjFacing = (two ? 0.4 : 0.28) * side, fg = false;
   switch (cv) {
     case 'low': camH = e0 - 0.6; lookH = e0 + 0.12; camV = dist0 - 0.3; break;                       // looking up at the hero
     case 'high': camH = e0 + 0.7; lookH = e0 - 0.12; camV = dist0 - 0.1; rollC = 0.0; break;          // looking down
     case 'ots': camU = -0.55 * side; lookU = 0.35 * side; camV = dist0 + 0.5; fg = true; break;        // back of a foreground head, hero off-centre
     case 'profile': camU = 0.9 * side; lookU = -0.1 * side; camV = dist0 - 0.2; subjFacing = -0.95 * side; break; // hero turned away from the lens (max body/head yaw)
-    case 'xcu': camV = 1.55; fovC = 22; camH = e0 + 0.04; lookH = e0 + 0.03; dofC = 46; break;           // extreme close-up (eyes / brow)
+    case 'xcu': camV = 1.55; fovC = 22; camH = e0 + 0.04; lookH = e0 + 0.03; dofC = 20; break;           // extreme close-up (eyes / brow)
     case 'dutch': rollC = 0.11 * side; break;
     case 'pullout': camV = dist0 - 0.5; break;                                                          // starts tight (the pull itself = motion 'pull')
     default: break;                                                                                     // 'std' and 'locked' share the classic lens

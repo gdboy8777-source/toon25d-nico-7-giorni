@@ -37,7 +37,7 @@ function insertShot(b: Beat, dur: number, bar: number, overlay: React.ReactNode)
   const bK = hold ? undefined : {...a, pos: [a.pos[0], a.pos[1] - (top ? 0.1 : 0.0), a.pos[2] - (top ? 0.0 : 0.25)] as [number, number, number]};
   return {
     env: 'insert_desk' as ShotSpec['env'], dur, bar, tod: b.tod === 'day' ? undefined : b.tod,
-    cam: {a, b: bK, ease: 'inOut', lead: 0.3, handheld: hold ? 0.05 : 0.15, dof: top ? 10 : 6, focus: [{t: 0, p: top ? [0, 0.03, 0] : [0, 0.5, -0.4]}], seed: b.seed},
+    cam: {a, b: bK, ease: 'inOut', lead: 0.3, handheld: hold ? 0.05 : 0.15, dof: top ? 5 : 3, focus: [{t: 0, p: top ? [0, 0.03, 0] : [0, 0.5, -0.4]}], seed: b.seed},
     extras: <InsertObject kind={ins.kind} lines={ins.lines} pose={ins.pose} />, overlay,
   } as ShotSpec;
 }
