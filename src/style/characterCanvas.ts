@@ -1265,9 +1265,9 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const lid = ex.lid * blink;
     const flush = ex.flush ?? 0;
     if (STYLE.mode === 'minimal' ? flush > 0.5 : (look.blush || flush > 0.02)) {
-      ctx.fillStyle = `rgba(255,110,145,${(look.blush ? 0.42 : 0.12) + flush * 0.34})`;
+      ctx.fillStyle = `rgba(255,110,145,${STYLE.mode === 'minimal' ? 0.16 + flush * 0.16 : (look.blush ? 0.42 : 0.12) + flush * 0.34})`;
       [[-92, 44], [92, 44]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 24 + flush * 6, 14 + flush * 3, 0, 0, Math.PI * 2); ctx.fill(); });
-      if (flush > 0.5) { // comic hatch lines on the cheeks
+      if (flush > 0.5 && STYLE.mode !== 'minimal') { // comic hatch lines on the cheeks (v20: out in minimal — they read as scratches)
         ctx.strokeStyle = 'rgba(214,60,100,0.55)'; ctx.lineWidth = 4;
         [-92, 92].forEach((x) => { for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(x + k * 12 - 5, 52); ctx.lineTo(x + k * 12 + 5, 34); ctx.stroke(); } });
       }

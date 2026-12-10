@@ -294,20 +294,25 @@ export function epShot(c: EpCtx): any {
     if (cv === 'profile') { camU = 0.5 * side; lookU = -0.12 * side; camV = dist0 + 0.55; fovC = 31; subjFacing = -0.85 * side; }
     else if (cv === 'xcu') { fovC = 24; camV = 1.75; }
     else if (cv === 'low' || cv === 'high') { fovC = 29; camV = dist0 + 0.25; }
+    else { fovC = 29; camV = dist0 + 0.25; } // v20b std/locked two: head-room for both heads under the handheld sway
   }
   const a: CamKey = {pos: camAt(S0, camU, camV, camH), look: lookAt(S0, lookU, -2, lookH), fov: fovC, roll: rollC};
   const enterC = !!b.walk && dur >= 1.6;
   // v20 P2-10 FIX: mate was at rel(S0, -1.5*side, -1.5) — on a 27° lens its head sat 27° off axis and was CUT by the frame edge for the
   // whole shot (f5570-5593). Now at -0.95*side / -0.85 it fills the opposite third; on the tight xcu lens it stays fully OUT of frame
   // (a clean absence beats a sliver of head at the edge); the profile variant widens to 31° so both heads fit.
-  const mateAt: P2 = b.at2 ?? (cv === 'xcu' ? rel(S0, -2.2 * side, -0.6) : rel(S0, -0.95 * side, -0.85));
+  // v20b: explicit at2 anchors can sit 1.3-1.4 m off axis (= 18-19° > the 13.5° half-lens) and the partner was STILL cut at the
+  // frame edge (f2262). Clamp the partner's lateral offset to ~11° of the lens so both heads always stay inside the frame.
+  const mateAtRaw: P2 = b.at2 ?? (cv === 'xcu' ? rel(S0, -2.2 * side, -0.6) : rel(S0, -0.95 * side, -0.85));
+  const latM = mateAtRaw[0] - S0[0], maxLat = Math.tan(0.19) * (Math.abs(mateAtRaw[1] - S0[1]) + 3.1);
+  const mateAt: P2 = [S0[0] + Math.sign(latM) * Math.min(Math.abs(latM), maxLat), mateAtRaw[1]];
   const mate: ActorSpec[] = two ? [c.mateActor(mateAt, mateX({legs: true, y: undefined, facing: 0.4 * side, ...c.lookBias(c.A1, 0.3 * side)}))] : [];
   // single-cast 'ots' variant: a pool extra stands in the foreground with his/her back to the lens (v20: pulled in from -0.95/1.9 —
   // that put the head ~22° off axis on the 27° lens = cut by the frame edge; -0.7/1.75 keeps the whole head inside as a blurred OTS third)
   const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -0.7 * side, 1.75), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.04, seed: seed + 77}] : [];
   return {
     ...c.base, ...c.whip,
-    cam: {a, b: c.pushed(a, c.push), handheld: 0.5, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
+    cam: {a, b: c.pushed(a, c.push), handheld: 0.35, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
     actors: [
       enterC
         ? c.subjActor(rel(S0, -2.4 * side, 0.3), subjX({legs: true, y: undefined, walk: {to: S0, t0: 0, t1: Math.min(2.2, dur * 0.8)}, facing: 0.5 * side}))

@@ -379,13 +379,14 @@ const BagnoNicoBase: React.FC = () => {
       <pointLight position={[1.2, 1.3, 2.9]} color="#ffc58f" intensity={3.5} distance={5} decay={2} />
       {room(0.4, 'real', floor, wallA, wallB)}
       {room(-6.6, 'virt', floor2, wallC, wallD)}
-      {/* mirror wall: wall pieces around a 1.3 x 1.0 aperture at y 1.2-2.2 */}
-      <Pl p={[0, 0.6, -3.1]} s={[3.4, 1.2]} map={wall} />
+      {/* mirror wall: wall pieces around a 1.3 x 1.25 aperture at y 0.95-2.2 — v20: the old aperture bottom (y 1.2) crossed the chibi reflection's
+          chin (sprite head spans 1.07-1.78 m) = the "floating severed head" the audit called out; the taller mirror shows head + chest */}
+      <Pl p={[0, 0.475, -3.1]} s={[3.4, 0.95]} map={wall} />
       <Pl p={[0, 2.4, -3.1]} s={[3.4, 0.4]} map={wall} />
-      <Pl p={[-1.15, 1.7, -3.1]} s={[1.1, 1.0]} map={wall} /><Pl p={[1.15, 1.7, -3.1]} s={[1.1, 1.0]} map={wall} />
-      <Bx p={[0, 2.22, -3.07]} s={[1.38, 0.05, 0.05]} c="#cfd3dc" /><Bx p={[0, 1.18, -3.07]} s={[1.38, 0.05, 0.05]} c="#cfd3dc" />
-      <Bx p={[-0.67, 1.7, -3.07]} s={[0.05, 1.05, 0.05]} c="#cfd3dc" /><Bx p={[0.67, 1.7, -3.07]} s={[0.05, 1.05, 0.05]} c="#cfd3dc" />
-      <mesh position={[0, 1.7, -3.06]}><planeGeometry args={[1.3, 1.0]} /><meshBasicMaterial map={glass} transparent depthWrite={false} toneMapped={false} /></mesh>
+      <Pl p={[-1.15, 1.575, -3.1]} s={[1.1, 1.25]} map={wall} /><Pl p={[1.15, 1.575, -3.1]} s={[1.1, 1.25]} map={wall} />
+      <Bx p={[0, 2.22, -3.07]} s={[1.38, 0.05, 0.05]} c="#cfd3dc" /><Bx p={[0, 0.93, -3.07]} s={[1.38, 0.05, 0.05]} c="#cfd3dc" />
+      <Bx p={[-0.67, 1.575, -3.07]} s={[0.05, 1.3, 0.05]} c="#cfd3dc" /><Bx p={[0.67, 1.575, -3.07]} s={[0.05, 1.3, 0.05]} c="#cfd3dc" />
+      <mesh position={[0, 1.575, -3.06]}><planeGeometry args={[1.3, 1.25]} /><meshBasicMaterial map={glass} transparent depthWrite={false} toneMapped={false} /></mesh>
       {/* sink (pedestal), tap, toothbrush glass, cabinet, towel rail */}
       <group position={[0, 0, -2.85]}>
         <Cy p={[0, 0.4, 0]} r={[0.12, 0.16]} h={0.8} c="#eef0f4" seg={14} /><Bx p={[0, 0.86, 0.02]} s={[0.62, 0.1, 0.42]} c="#f2f4f8" />
