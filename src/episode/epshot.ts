@@ -164,7 +164,10 @@ export function epShot(c: EpCtx): any {
         let u = rf() * tot, ri = 0; while (ri < rects.length - 1 && u > area[ri]) { u -= area[ri]; ri++; }
         const q = rects[ri], x = q[0] + rf() * (q[1] - q[0]), z = q[2] + rf() * (q[3] - q[2]);
         const dx = x - cam.pos[0], dz = z - cam.pos[2], depth = dx * F[0] + dz * F[1], lat = dx * R[0] + dz * R[1];
-        if (depth < dS * 0.9 || Math.abs(lat) > tanH * depth) continue;
+        // v20b: the old floor (dS*0.9 ≈ 1.9 m on a close shot) let an extra stand 1.9 m from the lens; the dolly-in (push up to ~1.1 m)
+        // then brought it to 1.7 m = the "lens-breaking giant head" (f5361). Floor at subject depth + the dolly so extras are never
+        // closer than the principal, whatever the camera move.
+        if (depth < dS * 0.9 + 1.1 || Math.abs(lat) > tanH * depth) continue;
         if (!relax && (depth < band[0] || depth > band[1])) continue;
         if (keepOut.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.0) || placed.some((p) => Math.hypot(p[0] - x, p[1] - z) < 0.5)) continue;
         placed.push([x, z]);
