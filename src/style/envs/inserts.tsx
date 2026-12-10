@@ -153,8 +153,10 @@ const Phone: React.FC<{lines: string[]; pose: HandPose}> = ({lines, pose}) => {
     <group position={[0, 0.03 + bob, 0.01]} rotation={[0, 0.07, 0]}>
       <mesh><boxGeometry args={[0.078, 0.01, 0.16]} /><meshLambertMaterial color="#15162a" /></mesh>
       <mesh position={[0, 0.0055, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.07, 0.15]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
-      <Hand pose="hold" side={1} pos={[-0.1, -0.004, 0.04]} rot={Math.PI / 2 - 0.15} scale={0.8} />
-      <Hand pose={pose === 'point' ? 'point' : 'hold'} side={-1} pos={[0.1 - tap, -0.004 + tap, 0.05]} rot={-Math.PI / 2 + 0.2} scale={0.8} />
+      {/* v20b: the hands sat straight out to the sides and the sleeves read as airplane wings. Rotate the forearms so they enter
+          from the bottom corners of the top-down frame — the classic "someone holds the phone for you" insert. */}
+      <Hand pose="hold" side={1} pos={[-0.1, -0.004, 0.055]} rot={Math.PI / 2 - 0.62} scale={0.8} />
+      <Hand pose={pose === 'point' ? 'point' : 'hold'} side={-1} pos={[0.1 - tap, -0.004 + tap, 0.065]} rot={-Math.PI / 2 + 0.67} scale={0.8} />
     </group>
   );
 };
