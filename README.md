@@ -6,6 +6,10 @@ The original is **2-D hand-inked sprites standing inside real 3-D sets, filmed w
 
 ![preview](docs/preview/contact.jpg)
 
+> **v19 (competitor audit).** Frame-by-frame comparison with the reference film: colour script is inverted (warm 23.5 % vs 3.9 % warm pixels), empty sets, one camera move for 75 % of shots, statue acting, over-designed faces. **[docs/AUDIT_V19_COMPETITOR.md](docs/AUDIT_V19_COMPETITOR.md)** · agent prompt **[docs/AGENT_PROMPT_V19.md](docs/AGENT_PROMPT_V19.md)** · gate `python3 scripts/audit-measure.py`
+>
+> ![v19 gap](docs/audit_v19/cmp_01_classroom_wide.jpg)
+
 > **v18 (animator audit #2).** Eye contact was impossible (base gaze pointed away from the partner), the phone overlay used a different `side` than the camera and sat on the hero's face, talking mouths had a fat ring, the line boil + 10 fps extras + camera micro-jitter read as jitter, Nico's before/after was only a haircut, and every set was a bare box. **[docs/AUDIT_V18.md](docs/AUDIT_V18.md)**
 >
 > ![v18 before](docs/preview/v18_before_sheet.jpg) ![v18 after](docs/preview/v18_after_sheet.jpg)
