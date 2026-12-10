@@ -151,6 +151,7 @@ export const Actor: React.FC<ActorSpec> = (a) => {
       sit: !!a.sit && !pose.walking,
       tilt: keyAt(a.tilt ?? 0, st.t).value,
       seed,
+      headLag,
     };
     const fx: LightFx = {...st.light, ...(a.light ?? {})};
     drawCharacter(rig.c, look, state, st.frame, fx, res);
@@ -172,6 +173,13 @@ export const Actor: React.FC<ActorSpec> = (a) => {
 
   // v8 whole-body emotion motion (hop + squash/stretch on surprise, shiver when scared, sob, laugh jiggle, angry tremble, slump when tired)
   const em = pose.walking ? {dy: 0, rz: 0, sx: 1, sy: 1, dx: 0} : emoMotion(faceK.value, faceK.since, st.t, seed);
+  // v20 P1-7 overlap: the head LAGS the body sway by ~3 frames (drag), instead of being welded to the torso rotation
+  const rotAt = (tt: number) => {
+    const shT = pose.walking ? 0 : Math.sin(tt * (2.1 + (seed % 5) * 0.3) + swayPh) * 0.02;
+    const emT = pose.walking ? 0 : emoMotion(faceK.value, faceK.since - (st.t - tt), tt, seed).rz;
+    return shT + emT;
+  };
+  const headLag = (rotAt(st.t - 3 / st.fps) - rotAt(st.t)) * 0.55;
   // walking: stride bob + lean into the walk, squash on each footfall
   const stride = pose.walking ? Math.abs(Math.sin(pose.phase)) : 0;
   const walkSy = pose.walking ? 1 + (0.5 - stride) * 0.035 : 1;

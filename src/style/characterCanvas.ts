@@ -238,6 +238,8 @@ export interface CharState {
   /** v15: back of the head (OTS foreground): hair cap over the skull, no face / beard — the film's foreground head is never seen from the front */
   back?: boolean;
   blink?: number;   // 0 = lids shut .. 1 = open; when set it REPLACES the built-in metronome blink
+  /** v20 P1-7 overlap: head counter-rotation (radians) so the head LAGS the body sway by ~3 frames instead of being welded to it */
+  headLag?: number;
 }
 
 /**
@@ -695,8 +697,16 @@ let rimCv: HTMLCanvasElement | null = null;
  * an angry or sad one too, and wail/shout/grimace were overwritten while talking. Since most of a dialogue film is people talking, that single
  * oval was the cheapest-looking thing on screen. The open mouth now keeps the emotion's shape family, with teeth + tongue, scaled by the jaw envelope.
  */
-function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: number, frame: number) {
+/** v20 P1-5: real speech visemes. Four mouth shapes (wide e/a · round o/u · closed m/b · lower-lip f/v) cycle at syllable rate;
+ *  the CYCLE ORDER is seeded per speaker, so two people talking never flap the same sequence (audit: "identical o mouths"). */
+const VISEME_ORDER = [[0, 1, 2, 3], [1, 3, 0, 2], [2, 0, 3, 1], [3, 2, 1, 0], [0, 2, 1, 3], [1, 0, 3, 2]];
+function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: number, frame: number, seed = 0) {
   const DARK = '#2b1a26';
+  // per-speaker viseme cycle: index changes roughly every 4-5 frames (syllable rate), jittered by the seed
+  const perm = VISEME_ORDER[Math.abs(seed) % VISEME_ORDER.length];
+  const vi = perm[Math.floor(frame * 0.24 + Math.abs(seed) * 1.7) % 4];
+  // emotion corners: smile kinds pull the mouth up at the edges, frown kinds down — the viseme rides on top
+  const lift = kind === 'smile' || kind === 'grin' || kind === 'cat' || kind === 'tongue' ? -6 : kind === 'smirk' || kind === 'lopsided' ? -2 : kind === 'frown' || kind === 'wail' || kind === 'wavy' ? 10 : 1;
   const sh = (ly: number, ry: number, lx: number, rx: number, topMid: number, D: number) => {
     const cy = (ly + ry) / 2;
     ctx.beginPath(); ctx.moveTo(lx, ly);
@@ -713,18 +723,28 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
     ctx.strokeStyle = '#1a1030'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.stroke(); // v18: lip line 4 px (was the 7 px face-ink = a fat black ring round every open mouth)
   };
   const wob = Math.sin(frame * 0.7) * 1.2;
+  // shared viseme drawer: 0 wide e/a · 1 round o/u · 2 closed m/b · 3 lower-lip f/v (m0 = mouth centre with the emotion's corner lift)
+  const viseme = (vi2: number, m0: number, w0: number) => {
+    if (vi2 === 2) {
+      sh(m0, m0, -w0 * 0.8, w0 * 0.8, m0 - 1, 1.2 + o * 0.12);
+      finish(0, 0, 0);
+    } else if (vi2 === 3) {
+      sh(m0 - 1, m0 + 1, -w0 * 0.7, w0 * 0.7, m0, 2.5 + o * 0.3);
+      finish(6, m0 + 4 + o * 0.2, w0 * 0.3);
+    } else if (vi2 === 1) {
+      sh(m0, m0, -w0 * 0.42, w0 * 0.42, m0, 3.5 + o * 0.95);
+      finish(o > 11 ? 3 : 0, m0 + 8 + o * 0.5, w0 * 0.34);
+    } else {
+      sh(m0, m0, -w0, w0, m0 + 1, 2.8 + o * 0.8);
+      finish(o > 9 ? 4 : 0, m0 + 9 + o * 0.35, w0 * 0.5);
+    }
+  };
   if (kind === 'smile' || kind === 'grin' || kind === 'cat' || kind === 'tongue' || kind === 'kiss') {
-    const w = 25 + o * 0.45;
-    sh(my - 6, my - 6, -w, w, my + 2, 4 + o * 0.85);
-    finish(kind === 'cat' ? 0 : 5, my + 12 + o * 0.4, w * 0.5);
+    viseme(vi, my - 6 + lift * 0, 22 + o * 0.4);
   } else if (kind === 'smirk' || kind === 'lopsided') {
-    const w = 24 + o * 0.35;
-    sh(my + 2, my - 11, -w * 0.8, w, my - 1, 4 + o * 0.7);
-    finish(4, my + 10 + o * 0.3, w * 0.4);
+    ctx.save(); ctx.translate(3, 0); viseme(vi, my - 2, 21 + o * 0.32); ctx.restore();
   } else if (kind === 'frown' || kind === 'wail' || kind === 'wavy') {
-    const w = 22 + o * 0.3;
-    sh(my + 11, my + 11, -w, w, my - 1, 3 + o * 0.7);
-    finish(0, my + 14 + o * 0.5, w * 0.45);
+    viseme(vi, my + 9, 19 + o * 0.28);
   } else if (kind === 'grimace' || kind === 'clench') {
     const w = 27 + o * 0.15, h = 4 + o * 1.0;
     ctx.beginPath(); ctx.moveTo(-w, my - 2); ctx.lineTo(w, my - 2); ctx.lineTo(w - 5, my + 3 + h); ctx.lineTo(-w + 5, my + 3 + h); ctx.closePath();
@@ -739,12 +759,8 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
   } else if (kind === 'o' || kind === 'drool' || kind === 'yawn') {
     ctx.beginPath(); ctx.ellipse(0, my + 4, 12 + o * 0.12, 5 + o * 0.95, 0, 0, Math.PI * 2);
     finish(0, my + 10 + o * 0.7, 8);
-  } else { // flat / neutral: speech is a wide-narrow flap with a hint of tongue
-    // v18 viseme cycle: wide 'e/a' <-> narrow 'o/u', flat upper lip + rounded lower lip (a D shape, not the old oval 'ring')
-    const vis = 0.5 + 0.5 * Math.sin(frame * 0.31 + 1.3);
-    const w = 12 + vis * 10 - o * 0.1;
-    sh(my + 1, my + 1, -w, w, my + 1 - (1 - vis) * 1.5, 2.5 + o * 0.78);
-    finish(o > 8 ? 4 : 0, my + 9 + o * 0.3, w * 0.6);
+  } else { // flat / neutral: the seeded 4-viseme speech cycle (v20 P1-5: no more one-shape talking)
+    viseme(vi, my + 1, 16 + o * 0.35);
   }
 }
 
@@ -947,7 +963,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     ctx.translate(HX, 410);
     ctx.scale(1 + pop * 0.03, 1 - pop * 0.045);
     const speakSway = s.talk ? Math.sin(frame * 0.085 + s.seed) * 0.014 + Math.sin(frame * 0.23 + s.seed * 3) * 0.006 : 0; // v18: talking heads move (was a frozen skull with a flapping mouth)
-    ctx.rotate(sway - armMove * 0.03 + speakSway);
+    ctx.rotate(sway - armMove * 0.03 + speakSway + (s.headLag ?? 0)); // v20 P1-7: the head LAGS the body sway (overlap), it is not welded to it
     ctx.translate(-HX + (s.talk ? Math.sin(frame * 0.06 + s.seed) * 3 : 0), -410 + bob + nod);
     // neck
     { // v11 neck: tapered column that flares into the trapezius, chin cast shadow, collar ring (v10 = flat rectangle box on top of the collar)
@@ -1109,11 +1125,13 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     /** v11: hair is no longer one flat cap — strands that follow the skull + an anime shine band, clipped to the hair silhouette (the reference has bang lines and a hair highlight) */
     const hairDetail = (strands = true) => {
       ctx.save(); ctx.clip();
-      if (strands) {
+      // v20 P1-5: the strand ticks used to read as purple scratches across the forehead (the audit's f249); minimal mode keeps none,
+      // full mode keeps them SHORT so they can never reach the fringe edge / skin.
+      if (strands && STYLE.mode !== 'minimal') {
         ctx.strokeStyle = 'rgba(18,8,36,0.34)'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
         for (let i = -4; i <= 4; i++) {
           ctx.beginPath(); ctx.moveTo(HX + i * 9, HY - HR - 4);
-          ctx.quadraticCurveTo(HX + i * 32, HY - HR + 34, HX + i * 49, HY - 78 + Math.abs(i) * 7); ctx.stroke();
+          ctx.quadraticCurveTo(HX + i * 26, HY - HR + 20, HX + i * 38, HY - 118 + Math.abs(i) * 5); ctx.stroke();
         }
       }
       ctx.strokeStyle = 'rgba(255,255,255,0.26)'; ctx.lineWidth = 15; ctx.lineCap = 'round';
@@ -1136,10 +1154,14 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const ey = HY + (HR + 2) * Math.sin(Math.PI + 0.1);
     switch (look.hair) {
       case 'curl':
+        // v20 FIX: this style drew ONLY the curl wire -> every 'curl' character (curlKid, itNerd, itBimbo …) was a BALD head with a
+        // floating antenna. Now a real mop of hair (fringe + sides) with the signature ahoge ATTACHED at the crown, thick and looped.
+        finishHair(() => { ctx.quadraticCurveTo(HX + 110, HY - 72, HX + 36, HY - 100); ctx.quadraticCurveTo(HX - 70, HY - 118, ex, ey + 6); });
         ctx.save();
-        ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(HX, 104); ctx.quadraticCurveTo(HX - 6, 62, HX + 14, 52); ctx.stroke();
-        ctx.beginPath(); ctx.arc(HX + 26, 40, 15, Math.PI * 0.95, Math.PI * 2.55); ctx.stroke();
+        ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(HX - 6, 114); ctx.quadraticCurveTo(HX - 12, 72, HX + 8, 58); ctx.stroke();
+        ctx.lineWidth = 11;
+        ctx.beginPath(); ctx.arc(HX + 24, 46, 16, Math.PI * 0.9, Math.PI * 2.6); ctx.stroke();
         ctx.restore();
         break;
       case 'bun':
@@ -1288,7 +1310,9 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
           ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex0 + Math.cos(an) * 8, cy + Math.sin(an) * 8, 7.5, 0, Math.PI * 2); ctx.fill();
           ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 24, cy - 10); ctx.quadraticCurveTo(x, cy - 16, x + 24, cy - 10); ctx.stroke(); }
         else if (ex.eyes === 'slit') { ctx.beginPath(); ctx.ellipse(ex0, cy + 3, 9, 7, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(x - side * 26, cy - 16 - 6); ctx.lineTo(x + side * 26, cy - 4); ctx.stroke(); }
-        else { ctx.beginPath(); ctx.ellipse(ex0, cy, 10.5, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#ff9a2e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ex0, cy, 17, 21, 0, 0, Math.PI * 2); ctx.stroke(); ctx.strokeStyle = INK; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(ex0 + 3, cy - 5, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 24, cy - 14); ctx.quadraticCurveTo(x, cy - 20, x + 24, cy - 10 + (side > 0 ? 0 : 0)); ctx.stroke(); }
+        else { ctx.beginPath(); ctx.ellipse(ex0, cy, 10.5, 14, 0, 0, Math.PI * 2); ctx.fill();
+          if (STYLE.mode !== 'minimal') { ctx.strokeStyle = '#ff9a2e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ex0, cy, 17, 21, 0, 0, Math.PI * 2); ctx.stroke(); } // v20 P1-5: the orange iris ring is gone in minimal mode (solid bead = the reference language)
+          ctx.strokeStyle = INK; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(ex0 + 3, cy - 5, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 24, cy - 14); ctx.quadraticCurveTo(x, cy - 20, x + 24, cy - 10 + (side > 0 ? 0 : 0)); ctx.stroke(); }
       } else {
         const eh = Math.max(4, 13 * Math.min(lid, 1.2));
         const lidOpen = clamp((lid - 0.45) / 0.55); // v10: the lid line floats ABOVE an open bead (v9 pinned it to the bead = permanently half-asleep)
@@ -1310,9 +1334,15 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         ctx.stroke();
       }
       if (look.female) {
-        ctx.lineWidth = 4;
-        const ox2 = side * 24;
-        for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(x + ox2, y - 4 + k * 3); ctx.lineTo(x + ox2 + side * 12, y - 12 + k * 4 - 2); ctx.stroke(); }
+        // v20 P1-5: minimal = ONE 2 px lash tick at the outer corner (the reference language); full style keeps the 3-lash fan
+        if (STYLE.mode === 'minimal') {
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(x + side * 24, y - 4); ctx.lineTo(x + side * 24 + side * 10, y - 10); ctx.stroke();
+        } else {
+          ctx.lineWidth = 4;
+          const ox2 = side * 24;
+          for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(x + ox2, y - 4 + k * 3); ctx.lineTo(x + ox2 + side * 12, y - 12 + k * 4 - 2); ctx.stroke(); }
+        }
       }
     });
     // brows
@@ -1338,7 +1368,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const talkOpen = s.talk ? (s.mouth !== undefined ? 3 + clamp(s.mouth) * 17 : 5 + Math.abs(Math.sin(frame * 0.85)) * 15) : 0;
     ctx.beginPath();
     if (talkOpen > 0 && ex.mouth !== 'laugh') {
-      talkMouth(ctx, ex.mouth, talkOpen, my, frame);
+      talkMouth(ctx, ex.mouth, talkOpen, my, frame, s.seed); // v20: seeded viseme cycle — two speakers never share a sequence
     } else if (ex.mouth === 'flat') { ctx.moveTo(-16, my); ctx.lineTo(16, my + 1); ctx.stroke(); }
     else if (ex.mouth === 'smile') { ctx.moveTo(-30, my - 6); ctx.quadraticCurveTo(0, my + 26, 30, my - 6); ctx.stroke(); }
     else if (ex.mouth === 'smirk') { ctx.moveTo(-20, my + 2); ctx.quadraticCurveTo(8, my + 16, 34, my - 12); ctx.stroke(); }
@@ -1556,6 +1586,25 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     ctx.filter = `blur(${(3.2 * res).toFixed(1)}px)`; ctx.globalAlpha = Math.min(0.42, fx.rim * 0.7); // soft inner rim-light, never a hard line
     ctx.drawImage(rc, 0, 0); ctx.filter = 'none'; ctx.restore();
   }
-  // v9: the pale 'paper sticker' halo (v8 F3) is REMOVED. The user's art direction: characters carry ONLY the dark ink outline —
-  // no white / pale border. Integration with the 3-D world comes from scene tint, contact shadow, world ink pass and DOF instead.
+  // v20 P1-8: soft PALE OUTER HALO — the competitor's ink language (thick dark line + ~6 px pale glow around the silhouette). The v9
+  // 'paper sticker' ring was a hard white border painted ON the edge; this is a blurred glow that lives strictly OUTSIDE the ink line,
+  // composited under the sprite so the fill and the contour stay untouched.
+  {
+    const w = canvas.width, h = canvas.height;
+    const rc = (rimCv ??= document.createElement('canvas'));
+    if (rc.width !== w || rc.height !== h) { rc.width = w; rc.height = h; }
+    const rx = rc.getContext('2d')!;
+    rx.setTransform(1, 0, 0, 1, 0, 0); rx.globalCompositeOperation = 'source-over'; rx.globalAlpha = 1;
+    rx.clearRect(0, 0, w, h);
+    rx.filter = `blur(${(2.8 * res).toFixed(1)}px)`;
+    rx.drawImage(canvas, 0, 0);
+    rx.filter = 'none';
+    rx.globalCompositeOperation = 'destination-out'; // carve the crisp silhouette out of the blur -> only the outer ring remains
+    rx.drawImage(canvas, 0, 0);
+    rx.globalCompositeOperation = 'source-in';
+    rx.fillStyle = 'rgba(228,234,255,1)';
+    rx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'destination-over'; ctx.globalAlpha = 0.55;
+    ctx.drawImage(rc, 0, 0); ctx.restore();
+  }
 }

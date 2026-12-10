@@ -63,9 +63,10 @@ export const Hand: React.FC<HandProps> = ({pose, side = 1, pos = [0, 0.02, 0], r
       <mesh position={P.thumb} rotation={[0, P.thumbRot, 0]} scale={[0.02, 0.02, 0.058]}><sphereGeometry args={[0.5, 12, 10]} />{mat}</mesh>
       <mesh position={[0, -0.002, 0.012]} scale={[0.07, 0.008, 0.05]}><sphereGeometry args={[0.5, 10, 8]} /><meshBasicMaterial color={SKIN_D} transparent opacity={0.0} /></mesh>
       {sleeve ? (
+        /* v20 P2: the old box sleeve read as a flat grey BAR next to the hand. A rounded sleeve (flattened cylinder) + soft cuff. */
         <group position={[0, 0.004, -0.17]}>
-          <mesh scale={[0.058, 0.034, 0.22]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#6a6e96" /></mesh>
-          <mesh position={[0, 0, 0.115]} scale={[0.062, 0.038, 0.02]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#8a8eb6" /></mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.7]}><cylinderGeometry args={[0.052, 0.06, 0.24, 14]} /><meshLambertMaterial color="#6a6e96" /></mesh>
+          <mesh position={[0, 0, 0.112]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 1, 0.7]}><cylinderGeometry args={[0.064, 0.056, 0.04, 14]} /><meshLambertMaterial color="#8a8eb6" /></mesh>
         </group>
       ) : null}
     </group>

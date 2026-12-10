@@ -24,32 +24,32 @@ interface Env {
 }
 const ENV: Record<string, Env> = {
   liceo_aula: {
-    sit: [-3.3, -3.5], stand: [-1.7, -2.0], ySit: -0.4, bounds: {x: [-4.5, 4.5], z: [-5.6, 4.8]},
+    sit: [-3.3, -3.5], stand: [-1.7, -2.0], ySit: -0.18, bounds: {x: [-4.5, 4.5], z: [-5.6, 4.8]},
     wide: {pos: [1.4, 2.0, 4.6], look: [-0.9, 1.1, -3.6], fov: 44},
     seats: [[-2.0, -3.5], [0.6, -3.5], [1.9, -3.5], [3.5, -3.5], [-3.3, -1.5], [-2.0, -1.5], [0.6, -1.5], [1.9, -1.5], [3.5, -1.5], [-3.3, 0.5], [0.6, 0.5], [1.9, 0.5]],
     groups: [[3.4, -2.6]],
   },
   liceo_corridor: {
-    sit: [-0.7, -1.0], stand: [-0.7, -1.0], ySit: -0.4, bounds: {x: [-2.2, 2.2], z: [-11, 3.9]},
+    sit: [-0.7, -1.0], stand: [-0.7, -1.0], ySit: -0.18, bounds: {x: [-2.2, 2.2], z: [-11, 3.9]},
     wide: {pos: [0.8, 1.9, 3.7], look: [-0.2, 1.4, -8], fov: 40},
     groups: [[-1.6, -4.6], [1.5, -6.6], [-0.9, -9.4], [1.7, -3.0]],
   },
   camera_nico: {
-    sit: [0.7, -3.2], stand: [0.2, -1.0], ySit: -0.5, bounds: {x: [-1.7, 1.7], z: [-3.6, 3.6]},
+    sit: [0.7, -3.2], stand: [0.2, -1.0], ySit: -0.26, bounds: {x: [-1.7, 1.7], z: [-3.6, 3.6]},
     wide: {pos: [0.9, 1.9, 3.5], look: [-0.1, 0.9, -3.0], fov: 54},
   },
   bagno_nico: {
-    sit: [0, -2.35], stand: [0, 0.9], ySit: -0.4, bounds: {x: [-1.3, 1.3], z: [-2.9, 3.3]},
+    sit: [0, -2.35], stand: [0, 0.9], ySit: -0.18, bounds: {x: [-1.3, 1.3], z: [-2.9, 3.3]},
     wide: {pos: [0.9, 1.75, 3.0], look: [0, 1.3, -3.1], fov: 46},
   },
   casa_matteo_party: {
-    sit: [-2.8, -4.72], stand: [-0.8, -2.2], ySit: -0.42, bounds: {x: [-4.8, 4.8], z: [-5.4, 5.0]},
+    sit: [-2.8, -4.72], stand: [-0.8, -2.2], ySit: -0.2, bounds: {x: [-4.8, 4.8], z: [-5.4, 5.0]},
     wide: {pos: [-0.8, 1.9, 4.9], look: [0.2, 1.3, -4.0], fov: 44},
     seats: [[-3.9, -4.72], [-1.7, -4.72]],
     groups: [[3.0, -3.3], [-4.2, -2.8], [1.4, -0.4], [4.2, -0.6]],
   },
   stadio: {
-    sit: [0, -1], stand: [0, -1], ySit: -0.4, bounds: {x: [-6, 6], z: [-6, 8]},
+    sit: [0, -1], stand: [0, -1], ySit: -0.18, bounds: {x: [-6, 6], z: [-6, 8]},
     wide: {pos: [0, 4.2, 9], look: [0, 3.2, -14], fov: 50},
   },
 };
@@ -99,7 +99,9 @@ export function epShot(c: EpCtx): any {
   const rel = (S: P2, u: number, v: number): P2 => [S[0] + r[0] * u - d[0] * v, S[1] + r[1] * u - d[1] * v];
   const y1 = sit1 ? E.ySit : undefined;
   const y2 = sit2 ? E.ySit : undefined;
-  const eye = (y?: number) => 1.52 + (y ?? 0) * 0.95;
+  // v20 P2-10 FIX: the old eye() (1.52 + y*0.95) looked 19 cm ABOVE a seated actor's eyes (sprite eyes land at 1.48 + y - 0.133),
+  // which framed the head high and let the 0.74 m desk hide the chin/neck ("head on desk"). The camera now sits exactly at the eye line.
+  const eye = (y?: number) => (y === undefined ? 1.52 : 1.347 + y);
   const camAt = (S: P2, u: number, v: number, h: number): [number, number, number] => {
     const p = rel(S, u, v);
     return [clamp(p[0], E.bounds.x[0], E.bounds.x[1]), h, clamp(p[1], E.bounds.z[0], E.bounds.z[1])];
@@ -234,7 +236,9 @@ export function epShot(c: EpCtx): any {
 
   /* ----- over the shoulder ----- */
   if (b.framing === 'ots' && two) {
-    const P1: P2 = rel(S0, -1.1 * side, 2.25);
+    // v20 P2-10 FIX: the old fg head at u=-1.1*side sat ~26° off axis at 1.65 m -> its centre was OUTSIDE the frame (cut by the edge
+    // for the whole shot). Pulled in to -0.62*side so the blurred back-of-head reads as a proper OTS third, fully inside the frame.
+    const P1: P2 = rel(S0, -0.62 * side, 2.1);
     const a: CamKey = {pos: camAt(S0, -0.3 * side, 3.9, eye(y1) + 0.03), look: lookAt(S0, -0.35 * side, -1.9, eye(y1)), fov: 28, roll: 0.01 * side};
     return {
       ...c.base, ...c.whip,
@@ -284,11 +288,22 @@ export function epShot(c: EpCtx): any {
     case 'pullout': camV = dist0 - 0.5; break;                                                          // starts tight (the pull itself = motion 'pull')
     default: break;                                                                                     // 'std' and 'locked' share the classic lens
   }
+  // v20 P2-10: on a two-shot the tight single-subject lenses must widen a little or the partner is pushed off the frame edge
+  if (two) {
+    if (cv === 'profile') { camU = 0.5 * side; lookU = -0.12 * side; camV = dist0 + 0.55; fovC = 31; subjFacing = -0.85 * side; }
+    else if (cv === 'xcu') { fovC = 24; camV = 1.75; }
+    else if (cv === 'low' || cv === 'high') { fovC = 29; camV = dist0 + 0.25; }
+  }
   const a: CamKey = {pos: camAt(S0, camU, camV, camH), look: lookAt(S0, lookU, -2, lookH), fov: fovC, roll: rollC};
   const enterC = !!b.walk && dur >= 1.6;
-  const mate: ActorSpec[] = two ? [c.mateActor(b.at2 ?? rel(S0, -1.5 * side, -1.5), mateX({legs: true, y: undefined, facing: 0.4 * side, ...c.lookBias(c.A1, 0.3 * side)}))] : [];
-  // single-cast 'ots' variant: a pool extra stands in the foreground with his/her back to the lens (head kept inside the frame: u = -0.9 m, not at the edge)
-  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -0.95 * side, 1.9), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.04, seed: seed + 77}] : [];
+  // v20 P2-10 FIX: mate was at rel(S0, -1.5*side, -1.5) — on a 27° lens its head sat 27° off axis and was CUT by the frame edge for the
+  // whole shot (f5570-5593). Now at -0.95*side / -0.85 it fills the opposite third; on the tight xcu lens it stays fully OUT of frame
+  // (a clean absence beats a sliver of head at the edge); the profile variant widens to 31° so both heads fit.
+  const mateAt: P2 = b.at2 ?? (cv === 'xcu' ? rel(S0, -2.2 * side, -0.6) : rel(S0, -0.95 * side, -0.85));
+  const mate: ActorSpec[] = two ? [c.mateActor(mateAt, mateX({legs: true, y: undefined, facing: 0.4 * side, ...c.lookBias(c.A1, 0.3 * side)}))] : [];
+  // single-cast 'ots' variant: a pool extra stands in the foreground with his/her back to the lens (v20: pulled in from -0.95/1.9 —
+  // that put the head ~22° off axis on the 27° lens = cut by the frame edge; -0.7/1.75 keeps the whole head inside as a blurred OTS third)
+  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -0.7 * side, 1.75), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.04, seed: seed + 77}] : [];
   return {
     ...c.base, ...c.whip,
     cam: {a, b: c.pushed(a, c.push), handheld: 0.5, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
@@ -299,7 +314,7 @@ export function epShot(c: EpCtx): any {
       ...mate,
       ...fgHead,
       ...bg(crowd, grp),
-      ...fillCrowd(a, NF, [S0, ...(two ? [rel(S0, -1.5 * side, -1.5)] : [])]),
+      ...fillCrowd(a, NF, [S0, ...(two ? [mateAt] : [])]),
     ],
   };
 }

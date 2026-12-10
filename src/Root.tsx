@@ -19,12 +19,13 @@ import itV13 from '../episodes/it-v13.json';
 import itV14 from '../episodes/it-v14.json';
 import itV15 from '../episodes/it-v15.json';
 import nico7 from '../episodes/nico-7-giorni.json';
+import nicoPreview from '../episodes/nico-preview.json';
 
 /**
  * Add a video = drop `episodes/<name>.json` (see scripts/storyboard-from-transcript.mjs) and register it here.
  * Props are editable live in Remotion Studio (the storyboard is the composition's `sb` prop).
  */
-const EPISODES: Record<string, Storyboard> = {demo: demo as unknown as Storyboard, 'bn-demo': bnDemo as unknown as Storyboard, 'it-demo': itDemo as unknown as Storyboard, 'it-cast': itCast as unknown as Storyboard, 'it-v6': itV6 as unknown as Storyboard, 'it-v7': itV7 as unknown as Storyboard, 'it-v8': itV8 as unknown as Storyboard, 'it-v9': itV9 as unknown as Storyboard, 'it-v10': itV10 as unknown as Storyboard, 'it-v11': itV11 as unknown as Storyboard, 'it-v12': itV12 as unknown as Storyboard, 'it-v13': itV13 as unknown as Storyboard, 'it-v14': itV14 as unknown as Storyboard, 'it-v15': itV15 as unknown as Storyboard, 'nico-7-giorni': nico7 as unknown as Storyboard};
+const EPISODES: Record<string, Storyboard> = {demo: demo as unknown as Storyboard, 'bn-demo': bnDemo as unknown as Storyboard, 'it-demo': itDemo as unknown as Storyboard, 'it-cast': itCast as unknown as Storyboard, 'it-v6': itV6 as unknown as Storyboard, 'it-v7': itV7 as unknown as Storyboard, 'it-v8': itV8 as unknown as Storyboard, 'it-v9': itV9 as unknown as Storyboard, 'it-v10': itV10 as unknown as Storyboard, 'it-v11': itV11 as unknown as Storyboard, 'it-v12': itV12 as unknown as Storyboard, 'it-v13': itV13 as unknown as Storyboard, 'it-v14': itV14 as unknown as Storyboard, 'it-v15': itV15 as unknown as Storyboard, 'nico-7-giorni': nico7 as unknown as Storyboard, 'nico-preview': nicoPreview as unknown as Storyboard};
 // surface authoring mistakes in the terminal/Studio the moment the project loads (not 40 minutes into a render)
 for (const [id, sb] of Object.entries(EPISODES)) for (const i of validateStoryboard(sb)) console[i.sev === 'error' ? 'error' : 'warn'](`[episode ${id}] beat ${i.beat ?? '-'}: ${i.msg}`);
 

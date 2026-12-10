@@ -123,7 +123,7 @@ const LiceoAulaBase: React.FC = () => {
           <Bx p={[0.03, 0, 0]} s={[0.05, 1.78, 0.06]} c="#e6e2d8" /><Bx p={[0.03, 0, -0.95]} s={[0.05, 1.78, 0.06]} c="#e6e2d8" /><Bx p={[0.03, 0, 0.95]} s={[0.05, 1.78, 0.06]} c="#e6e2d8" />
           <Bx p={[0.03, 0.88, 0]} s={[0.05, 0.06, 1.9]} c="#e6e2d8" /><Bx p={[0.03, -0.88, 0]} s={[0.05, 0.06, 1.9]} c="#e6e2d8" /><Bx p={[0.03, 0, 0]} s={[0.05, 1.7, 0.04]} c="#e6e2d8" />
           <Bx p={[0.07, 0.56 + (i === 1 ? -0.18 : 0), 0]} s={[0.04, 0.5 + (i === 1 ? 0.18 : 0), 1.9]} c="#aeb3bd" rot={[sway * (i + 1), 0, 0]} />
-          <Shaft from={[-0.1, 0.4, 0]} to={[3.6, -1.9, 0.5]} r0={0.5} r1={1.5} opacity={0.06} color="#eaf1ff" />
+          <Shaft from={[-0.1, 0.4, 0]} to={[3.6, -1.9, 0.5]} r0={0.5} r1={1.5} opacity={0.1} color="#eaf1ff" />
           <Bx p={[0.14, -1.35, 0]} s={[0.22, 0.62, 1.7]} c="#e9e6df" />
           {[...Array(8)].map((_, k) => <Bx key={k} p={[0.15, -1.35, -0.7 + k * 0.2]} s={[0.2, 0.55, 0.02]} c="#cfccc4" />)}
         </group>
@@ -148,8 +148,9 @@ const LiceoAulaBase: React.FC = () => {
         {[-0.18, -0.06, 0.06, 0.18].map((x) => <Bx key={x} p={[x, 1.55, 0.045]} s={[0.004, 0.7, 0.004]} c="#6c7280" />)}
         <Bx p={[0.58, 1.05, 0]} s={[0.1, 2.15, 0.1]} c="#e6e2d8" /><Bx p={[-0.58, 1.05, 0]} s={[0.1, 2.15, 0.1]} c="#e6e2d8" />
       </group>
-      {/* right wall: green exit sign */}
-      <Bx p={[4.92, 2.95, -4.4]} s={[0.04, 0.2, 0.6]} c="#2fa062" unlit mul={0.8} /><Gl p={[4.8, 2.95, -4.4]} s={0.9} c={[90, 220, 150]} />
+      {/* right wall: green exit sign (v20: the old Gl s=0.9 [90,220,150] bloomed into a green blob in every classroom wide — an exit
+          sign is a small dim panel, not a torch) */}
+      <Bx p={[4.92, 2.95, -4.4]} s={[0.04, 0.2, 0.6]} c="#2fa062" unlit mul={0.7} /><Gl p={[4.8, 2.95, -4.4]} s={0.3} c={[60, 150, 105]} />
       {/* radiator under the windows */}
       {[-4.4, -1.4, 1.6].map((z) => <Bx key={z} p={[-4.82, 0.45, z]} s={[0.12, 0.62, 1.35]} c="#e8e6e0" />)}
       {/* desks + chairs facing the camera (students face the cattedra / lavagna behind the lens) */}
@@ -162,6 +163,8 @@ const LiceoAulaBase: React.FC = () => {
       {/* props on Nico's desk: notebook + pencil case + bag on floor */}
       <Bx p={[-3.35, 0.77, -2.92]} s={[0.3, 0.012, 0.22]} c="#e8e4d6" rot={[0, 0.2, 0]} /><Bx p={[-3.0, 0.78, -2.95]} s={[0.2, 0.04, 0.07]} c="#c4443f" />
       <Bx p={[-3.75, 0.2, -3.2]} s={[0.34, 0.4, 0.14]} c="#3a4560" rot={[0, 0.3, 0]} />
+      {/* v20 P1-8: soft pools of window light on the floor where each shaft lands (the cheap 'glossy floor' read) */}
+      {[-4.4, -1.4, 1.6].map((z) => <GlowPlane key={`gp${z}`} pos={[-1.55, 0.014, z + 0.5]} size={[3.8, 2.8]} color="#cfe0ff" opacity={0.12} />)}
       {/* ceiling LED panels (visible in wides) */}
       {[-3.4, 0.4, 3.4].flatMap((x) => [-4, -1, 2].map((z) => <Pl key={`${x}${z}`} p={[x, 3.38, z]} s={[1.2, 0.3]} rot={CEIL} c="#f4f6ff" unlit mul={1.1} />))}
       <Dust box={[-4.6, 0, 0.2, 3.0, -6, 4]} count={70} size={0.02} vel={[0.004, 0.003, 0.002]} seed={31} color="#fff6e6" opacity={0.55} />
@@ -215,7 +218,7 @@ const LiceoCorridoioBase: React.FC = () => {
           <Pl p={[0, 0, 0]} s={[2.6, 1.5]} rot={[0, Math.PI / 2, 0]} c="#cfe0ff" unlit mul={1.15} />
           {[-0.65, 0.0, 0.65].map((o) => <Bx key={o} p={[0.04, 0, o]} s={[0.05, 1.5, 0.05]} c="#e6e2d8" />)}
           <Bx p={[0.04, 0.75, 0]} s={[0.05, 0.05, 2.7]} c="#e6e2d8" /><Bx p={[0.04, -0.75, 0]} s={[0.05, 0.05, 2.7]} c="#e6e2d8" /><Bx p={[0.04, 0, 0]} s={[0.05, 0.04, 2.6]} c="#e6e2d8" />
-          <Shaft from={[-0.1, 0.2, 0]} to={[2.2, -1.9, 0.6]} r0={0.5} r1={1.3} opacity={0.05} color="#eaf1ff" />
+          <Shaft from={[-0.1, 0.2, 0]} to={[2.2, -1.9, 0.6]} r0={0.5} r1={1.3} opacity={0.085} color="#eaf1ff" />
           <Bx p={[0.16, -1.1, 0]} s={[0.2, 0.62, 1.6]} c="#e9e6df" />
         </group>
       ))}
@@ -236,6 +239,13 @@ const LiceoCorridoioBase: React.FC = () => {
         </group>
       ))}
       <GlowPlane pos={[1.5, 0.03, -9.1]} size={[2.2, 2.6]} color="#bcd3ff" opacity={0.22} />
+      {/* v20 P1-8: window light pools + stretched reflections on the corridor floor (glossy terrazzo) */}
+      {[-0.4, -4.6, -8.8].map((z) => (
+        <React.Fragment key={`cgp${z}`}>
+          <GlowPlane pos={[-1.25, 0.016, z + 0.35]} size={[2.6, 3.2]} color="#cfe0ff" opacity={0.13} />
+          <GlowPlane pos={[0.5, 0.018, z + 0.35]} size={[1.1, 3.2]} color="#bcd3ff" opacity={0.07} />
+        </React.Fragment>
+      ))}
       {/* radiators + exit sign + ceiling panels */}
       {[1.0, -3.4, -7.8].map((z) => <Bx key={z} p={[-2.55, 0.4, z]} s={[0.12, 0.62, 1.4]} c="#e8e6e0" />)}
       <Bx p={[0, 2.95, -8]} s={[0.7, 0.22, 0.05]} c="#2fa062" unlit mul={0.85} /><Gl p={[0, 2.95, -7.9]} s={1.1} c={[90, 220, 150]} />
