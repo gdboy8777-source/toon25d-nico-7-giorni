@@ -20,12 +20,28 @@ export const Bx: React.FC<{p: V; s: V; c: string; rot?: V; map?: THREE.Texture; 
     {unlit ? <meshBasicMaterial color={new THREE.Color(c).multiplyScalar(mul)} map={map} toneMapped={false} /> : <meshLambertMaterial color={c} map={map} />}
   </mesh>
 );
-export const Pl: React.FC<{p: V; s: [number, number]; c?: string; rot?: V; map?: THREE.Texture; unlit?: boolean; mul?: number}> = ({p, s, c = '#ffffff', rot, map, unlit, mul = 1}) => (
-  <mesh position={p} rotation={rot}>
-    <planeGeometry args={s} />
-    {unlit ? <meshBasicMaterial color={new THREE.Color(c).multiplyScalar(mul)} map={map} toneMapped={false} side={THREE.DoubleSide} /> : <meshLambertMaterial color={c} map={map} side={THREE.DoubleSide} />}
-  </mesh>
-);
+/** v16: a texture tagged `userData.tileM` (metres per repeat) is cloned + tiled to the plane size instead of being stretched over it. */
+const useTiled = (map: THREE.Texture | undefined, w: number, h: number) =>
+  React.useMemo(() => {
+    const m = map?.userData?.tileM as number | undefined;
+    const asp = !!map?.userData?.tileAspect;
+    if (!map || (!m && !asp)) return map;
+    const c = map.clone();
+    c.wrapS = c.wrapT = THREE.RepeatWrapping;
+    if (m) c.repeat.set(Math.max(1, w / m), Math.max(1, h / m));
+    else c.repeat.set(Math.max(1, w / h), 1); // tileAspect: repeat along the width only (vertical bands like a dado must not tile), square texels
+    c.needsUpdate = true;
+    return c;
+  }, [map, w, h]);
+export const Pl: React.FC<{p: V; s: [number, number]; c?: string; rot?: V; map?: THREE.Texture; unlit?: boolean; mul?: number}> = ({p, s, c = '#ffffff', rot, map, unlit, mul = 1}) => {
+  const tm = useTiled(map, s[0], s[1]);
+  return (
+    <mesh position={p} rotation={rot}>
+      <planeGeometry args={s} />
+      {unlit ? <meshBasicMaterial color={new THREE.Color(c).multiplyScalar(mul)} map={tm} toneMapped={false} side={THREE.DoubleSide} /> : <meshLambertMaterial color={c} map={tm} side={THREE.DoubleSide} />}
+    </mesh>
+  );
+};
 export const Cy: React.FC<{p: V; r: [number, number]; h: number; c: string; rot?: V; seg?: number}> = ({p, r, h, c, rot, seg = 16}) => (
   <mesh position={p} rotation={rot}><cylinderGeometry args={[r[0], r[1], h, seg]} /><meshLambertMaterial color={c} /></mesh>
 );

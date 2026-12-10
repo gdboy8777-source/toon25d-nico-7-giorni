@@ -6,6 +6,10 @@ The original is **2-D hand-inked sprites standing inside real 3-D sets, filmed w
 
 ![preview](docs/preview/contact.jpg)
 
+> **v16 (render-quality audit).** The "ugly blur / grain / noise" had **11** causes: per-frame white noise, random-rotation DOF noise, a wall texture of pure-RGB rectangles stretched over 10 m (rainbow streaks), a lattice texture (dashed wall lines), JPEG intermediates, an orange rim painted over the ink line, an additive glow fog, a dead vignette uniform … Film size **3.8 GB → expected a few hundred MB**. **[docs/AUDIT_V16.md](docs/AUDIT_V16.md)**
+>
+> ![v16 before](docs/preview/v16_before_300.jpg) ![v16 after](docs/preview/v16_after_300.jpg)
+
 > **v14 (animator audit 14).** Wide shots now have **blocking** (principals walk in and meet instead of standing like statues), **extras can no longer occlude the hero** (`clearFront`), beard no longer reads as a face-mask, moustache no longer hides the mouth, eye-roll really ends *up*, a **home set `cucina`** (steam, swaying pots, daylight window key), **8 faces** (chefkiss, scandalized, triumphant, skeptical, sheepish, wistful, grumpy, ecstatic), **9 cast**, demo `Episode-it-v14` (`npm run stills:v14`), palette gate fixed (5/5 PASS). **[docs/AUDIT_V14.md](docs/AUDIT_V14.md)**
 >
 > ![v14 cucina](docs/preview/v14_cucina.jpg)

@@ -1487,9 +1487,12 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     if (rc.width !== w || rc.height !== h) { rc.width = w; rc.height = h; }
     const rx = rc.getContext('2d')!;
     rx.setTransform(1, 0, 0, 1, 0, 0); rx.globalCompositeOperation = 'source-over'; rx.globalAlpha = 1; rx.clearRect(0, 0, w, h);
-    rx.drawImage(canvas, 0, 0);
+    // v16: the v13 strip sat ON the outermost 8 px of the silhouette = painted over the ink line, which read as an orange ghost outline
+    // OUTSIDE the black line. The strip is now moved INWARD past the ink stroke (INK_PX), 4 px wide, so the black contour stays intact.
+    const ld = Math.sign(fx.lightDir), INK_PX = 9, RW = 4.5;
+    rx.drawImage(canvas, -ld * INK_PX * res, 0.6 * INK_PX * res);
     rx.globalCompositeOperation = 'destination-out';
-    rx.drawImage(canvas, -fx.lightDir * 8 * res, 3 * res);
+    rx.drawImage(canvas, -ld * (INK_PX + RW) * res, (0.6 * INK_PX + 2) * res);
     rx.globalCompositeOperation = 'source-in';
     rx.fillStyle = fx.tint && fx.tint !== '#ffffff' ? fx.tint : '#ffab57'; rx.fillRect(0, 0, w, h);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-atop'; ctx.globalAlpha = Math.min(0.66, fx.rim * 1.05);

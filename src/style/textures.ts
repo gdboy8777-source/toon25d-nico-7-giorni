@@ -65,16 +65,31 @@ export const checkerTex = (key: string, a: string, b: string, n = 8) =>
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? a : b; g.fillRect((i * w) / n, (j * h) / n, w / n + 1, h / n + 1); }
   });
 
-/** painterly noise overlay so flat colours feel like gouache */
-export const paintTex = (key: string, base: string, amp = 0.08) =>
-  canvasTex('paint:' + key, 256, 256, (g, w, h) => {
+/**
+ * painterly mottling so flat colours feel like gouache.
+ * v16 FIX (animator audit): v15 filled 900 hard-edged RECTANGLES whose colour channels were each 0 or 255 (pure red/green/blue/cyan/yellow smears),
+ * on a 256x256 canvas that was STRETCHED over a 10 m wall (no repeat) => every party wall was striped with long horizontal rainbow streaks.
+ * Now: neutral (black/white only) soft round blots, seamless (wrap-around), and tagged `userData.tileM` so `Pl` tiles it at ~1.6 m per repeat.
+ */
+export const paintTex = (key: string, base: string, amp = 0.08) => {
+  const t = canvasTex('paint:' + key, 512, 512, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
     const r = rng(7);
-    for (let i = 0; i < 900; i++) {
-      g.fillStyle = `rgba(${r() > 0.5 ? 255 : 0},${r() > 0.5 ? 255 : 0},${r() > 0.5 ? 255 : 0},${r() * amp})`;
-      g.fillRect(r() * w, r() * h, 3 + r() * 24, 2 + r() * 10);
+    for (let i = 0; i < 380; i++) {
+      const x = r() * w, y = r() * h, rad = 14 + r() * 46, dark = r() > 0.5, a = (0.25 + r() * 0.75) * amp;
+      for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
+        const cx = x + ox, cy = y + oy;
+        if (cx + rad < 0 || cx - rad > w || cy + rad < 0 || cy - rad > h) continue;
+        const gr = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
+        const c = dark ? '0,0,0' : '255,255,255';
+        gr.addColorStop(0, `rgba(${c},${a})`); gr.addColorStop(1, `rgba(${c},0)`);
+        g.fillStyle = gr; g.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+      }
     }
   });
+  t.userData.tileM = 1.6;
+  return t;
+};
 
 /** Italian facade: plaster wall with weathering, shuttered windows (persiane), flower box, drying-line hint. 1024x512, 4 bays. */
 export const facadeTex = (key: string, wall: string, shutter: string, lit = '#ffcf7a', bays = 4) =>

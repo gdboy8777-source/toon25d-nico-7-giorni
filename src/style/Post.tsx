@@ -30,14 +30,26 @@ void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
 
 const FRAG = /* glsl */ `
 precision highp float;
-uniform sampler2D tColor; uniform sampler2D tDepth;
+uniform sampler2D tColor; uniform sampler2D tDepth; uniform sampler2D tMid; uniform sampler2D tLo;
 uniform vec2 uRes; uniform float uNear; uniform float uFar; uniform float uFocus; uniform float uAperture;
 uniform float uWhip; uniform float uFrame; uniform float uBar; uniform float uVig; uniform float uContrast;
 uniform float uExposure; uniform float uBloom; uniform float uGrain; uniform float uFade;
 uniform vec3 uTint; uniform vec3 uLift; uniform float uSat; uniform float uInk;
 varying vec2 vUv;
 
-float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+// v16: sin()-hash replaced. fract(sin(x)*43758) loses precision on SwiftShader/ANGLE at pixel-scale arguments and prints visible coloured horizontal
+// streaks. Interleaved-gradient noise is arithmetic-only, well distributed, and gives stable per-pixel rotations for the DOF disc.
+float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+// pre-filtered colour pyramid: full res (lod 0) -> 1/4 res box (lod ~2) -> 1/8 res wide tent (lod ~4). Built by two tiny passes (see Post below);
+// the driver's own generateMipmap on a half-float MSAA target cost ~3 s/frame on the software GL used for rendering.
+vec4 tx(vec2 uv, float lod){
+  vec4 a = texture2D(tColor, uv);
+  if (lod <= 0.01) return a;
+  vec4 b = texture2D(tMid, uv);
+  if (lod <= 2.0) return mix(a, b, clamp(lod * 0.5, 0.0, 1.0));
+  vec4 c = texture2D(tLo, uv);
+  return mix(b, c, clamp((lod - 2.0) * 0.5, 0.0, 1.0));
+}
 float lin(float d){ float z = d*2.0-1.0; return (2.0*uNear*uFar)/(uFar+uNear - z*(uFar-uNear)); }
 vec2 cocAt(vec2 uv){
   float d = lin(texture2D(tDepth, uv).x);
@@ -57,25 +69,27 @@ void main(){
   // already-blurred colour -> green ghost halos on every out-of-focus character. Fringe is also faded out where the image is blurred.
   vec2 fdir = normalize(vUv - vec2(0.5) + 1e-5);
   float fr = smoothstep(0.35, 0.8, distance(vUv, vec2(0.5))) * 0.0014 * (1.0 - smoothstep(0.0, 6.0, R));
-  vec3 col = vec3(texture2D(tColor, vUv + fdir * fr).r, texture2D(tColor, vUv).g, texture2D(tColor, vUv - fdir * fr).b);
+  vec3 col = vec3(tx(vUv + fdir * fr, 0.0).r, tx(vUv, 0.0).g, tx(vUv - fdir * fr, 0.0).b);
 
   if (R > 0.9) {
+    // v16 DOF: the disc is gathered from MIP-FILTERED colour (lod follows the tap spacing) and rotated by a FIXED per-pixel angle. v8-v15 used
+    // 44 raw taps + a per-frame random rotation => every blurred background was a field of coloured salt-and-pepper noise that changed every
+    // frame (the 'ugly grainy blur' + the file-size explosion). Pre-filtered taps give a smooth bokeh with no noise, and nothing flickers.
     vec3 acc = col; float wsum = 1.0;
-    float rot = hash(vUv * uRes + uFrame) * 6.2831;
-    const int N = 44;
+    float rot = ign(gl_FragCoord.xy) * 6.2831;
+    const int N = 28;
+    float lod = log2(max(R * 0.27, 1.0)); // spacing between taps ~ R*sqrt(pi/N)=0.33R; sample slightly sharper than that to keep bokeh edges
     for (int i = 0; i < N; i++) {
       float fi = float(i) + 0.5;
       float r = sqrt(fi / float(N)) * R;
       float a = fi * 2.399963 + rot;
       vec2 uv = vUv + vec2(cos(a), sin(a)) * r * px;
       vec2 sc = cocAt(uv);
-      vec3 s = texture2D(tColor, uv).rgb;
+      vec3 s = tx(uv, lod).rgb;
       float w = 1.0;
       // sharp, closer samples must not bleed onto a blurrier background pixel
       if (sc.y < D - 0.08 * D) w = clamp(sc.x / max(r, 1.0), 0.0, 1.0);
       float l = dot(s, vec3(0.299, 0.587, 0.114));
-      // v9: weight ONLY real HDR highlights (lamps, orbs > 1.0). v8 weighted every pale pixel (l*l*2.5): a blurred pale face out-weighed its own
-      // dark ink outline and bled over it = a white glow around out-of-focus characters (the very halo the art director banned).
       w *= 1.0 + smoothstep(1.0, 2.6, l) * 3.0;
       acc += s * w; wsum += w;
     }
@@ -86,8 +100,8 @@ void main(){
   {
     float sharpW = 1.0 - smoothstep(0.0, 4.0, R);
     if (sharpW > 0.01) {
-      vec3 n1 = texture2D(tColor, vUv + vec2(px.x, 0.0)).rgb + texture2D(tColor, vUv - vec2(px.x, 0.0)).rgb
-              + texture2D(tColor, vUv + vec2(0.0, px.y)).rgb + texture2D(tColor, vUv - vec2(0.0, px.y)).rgb;
+      vec3 n1 = tx(vUv + vec2(px.x, 0.0), 0.0).rgb + tx(vUv - vec2(px.x, 0.0), 0.0).rgb
+              + tx(vUv + vec2(0.0, px.y), 0.0).rgb + tx(vUv - vec2(0.0, px.y), 0.0).rgb;
       vec3 hp = clamp(col - n1 * 0.25, vec3(-0.12), vec3(0.12));
       col += hp * 0.9 * sharpW;
     }
@@ -108,27 +122,30 @@ void main(){
     col = mix(col, vec3(0.03, 0.025, 0.06), clamp(e, 0.0, 0.92));
   }
 
-  // whip-pan blur + chromatic split
+  // whip-pan blur + chromatic split (v16: 28 jittered taps; 16 regular taps printed 16 visible ghost copies of every edge)
   if (uWhip > 0.01) {
     vec3 wacc = vec3(0.0);
-    for (int i = 0; i < 16; i++) {
-      float o = (float(i) / 15.0 - 0.5) * uWhip * 0.22;
+    float jit = ign(gl_FragCoord.xy + 17.0);
+    for (int i = 0; i < 28; i++) {
+      float o = ((float(i) + jit) / 28.0 - 0.5) * uWhip * 0.22;
       float ca = uWhip * 0.012;
-      wacc += vec3(texture2D(tColor, vUv + vec2(o + ca, 0.0)).r, texture2D(tColor, vUv + vec2(o, 0.0)).g, texture2D(tColor, vUv + vec2(o - ca, 0.0)).b);
+      wacc += vec3(tx(vUv + vec2(o + ca, 0.0), 1.0).r, tx(vUv + vec2(o, 0.0), 1.0).g, tx(vUv + vec2(o - ca, 0.0), 1.0).b);
     }
-    wacc /= 16.0;
+    wacc /= 28.0;
     col = mix(col, wacc, clamp(uWhip * 1.6, 0.0, 1.0));
   }
 
-  // bloom (cheap two-ring)
+  // bloom: v16 reads MIP-filtered colour so a small lamp becomes a smooth halo; v15 point-sampled 14 taps on 2 fixed rings = a visible ring of dots
   vec3 glow = vec3(0.0);
-  for (int i = 0; i < 14; i++) {
-    float a = float(i) * 0.4488;
-    float rr = (i < 7 ? 14.0 : 34.0) * (uRes.y / 1080.0);
-    vec3 s = texture2D(tColor, vUv + vec2(cos(a), sin(a)) * rr * px).rgb;
-    glow += max(s - vec3(0.95), 0.0);
+  float ba = ign(gl_FragCoord.xy + 5.0) * 6.2831;
+  for (int i = 0; i < 10; i++) {
+    float a = float(i) * 0.6283 + ba;
+    float far = step(5.0, float(i));
+    float rr = mix(18.0, 46.0, far) * (uRes.y / 1080.0);
+    vec3 s = tx(vUv + vec2(cos(a), sin(a)) * rr * px, mix(3.0, 4.5, far)).rgb;
+    glow += max(s - vec3(0.8), 0.0);
   }
-  col += glow / 14.0 * uBloom * 2.2 * vec3(1.0, 0.86, 0.6);
+  col += glow / 10.0 * uBloom * 2.6 * vec3(1.0, 0.86, 0.6);
 
   // tone map (extended reinhard) -> display gamma
   col *= uExposure;
@@ -140,13 +157,31 @@ void main(){
   col = mix(vec3(lum), col, uSat);
 
   float dd = distance(vUv, vec2(0.5));
-  // grain lighter on bright, in-focus detail so it never eats the ink line (luma-weighted)
-  col += (hash(vUv * uRes + uFrame * 1.7) - 0.5) * uGrain * 0.72 * (1.15 - 0.5 * lum);
+  // v16: vignette was a dead uniform (declared, never used) -> frame edges were flat. Gentle, applied in display space.
+  col *= 1.0 - uVig * 0.26 * smoothstep(0.38, 0.9, dd);
+  // v16 GRAIN: v15 added +-3.5 % white noise per pixel per frame (hash(uv*res + frame*1.7)). That is what the eye reads as 'dirty texture', and
+  // un-compressible noise is why the 20 600-frame film weighed 3.8 GB. Now: a triangular DITHER (+-1.2/255, kills banding in the dark gradients)
+  // plus a whisper of luma grain that only changes every 3rd frame ('on threes', like the line boil) and sits in the shadows.
+  float f3 = floor(uFrame / 3.0);
+  float nA = ign(gl_FragCoord.xy + f3 * 5.588238), nB = ign(gl_FragCoord.yx * 1.37 + 31.0 + f3 * 3.1);
+  float tri = nA + nB - 1.0;
+  col += tri * (1.2 / 255.0 + uGrain * 0.10 * (1.0 - lum));
   col *= (1.0 - uFade);
 
   float bar = step(0.5 - uBar, abs(vUv.y - 0.5));
   col *= 1.0 - bar;
   gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const DS_FRAG = /* glsl */ `
+precision highp float;
+uniform sampler2D tSrc; uniform vec2 uTexel; uniform float uOff;
+varying vec2 vUv;
+void main(){
+  vec2 o = uTexel * uOff;
+  gl_FragColor = 0.25 * (texture2D(tSrc, vUv + vec2(-o.x, -o.y)) + texture2D(tSrc, vUv + vec2(o.x, -o.y))
+                       + texture2D(tSrc, vUv + vec2(-o.x, o.y)) + texture2D(tSrc, vUv + vec2(o.x, o.y)));
 }
 `;
 
@@ -168,14 +203,23 @@ export const Post: React.FC<PostProps> = ({focus, aperture, whip, frame, fade, b
   const rig = useMemo(() => {
     const depthTexture = new THREE.DepthTexture(w, h);
     depthTexture.type = THREE.UnsignedIntType;
-    const rt = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, samples: 4, depthTexture, depthBuffer: true});
+    const rt = new THREE.WebGLRenderTarget(w, h, {type: THREE.HalfFloatType, samples: 4, depthTexture, depthBuffer: true, generateMipmaps: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter});
+    const lw = Math.ceil(w / 4), lh = Math.ceil(h / 4), sw = Math.ceil(w / 8), sh = Math.ceil(h / 8);
+    const mk = (x: number, y: number) => new THREE.WebGLRenderTarget(x, y, {type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false});
+    const rtMid = mk(lw, lh), rtLo = mk(sw, sh);
+    const dsMat = (src: THREE.Texture, tw: number, th: number, off: number) => new THREE.ShaderMaterial({
+      vertexShader: VERT, fragmentShader: DS_FRAG, depthTest: false, depthWrite: false,
+      uniforms: {tSrc: {value: src}, uTexel: {value: new THREE.Vector2(1 / tw, 1 / th)}, uOff: {value: off}},
+    });
+    const dsMid = dsMat(rt.texture, w, h, 1.0);   // 4 bilinear taps at +-1 source px = 4x4 box
+    const dsLo = dsMat(rtMid.texture, lw, lh, 1.0); // from the 1/4 level: 4x4 box of it = wide soft tent at 1/8 res
     const mat = new THREE.ShaderMaterial({
       vertexShader: VERT,
       fragmentShader: FRAG,
       depthTest: false,
       depthWrite: false,
       uniforms: {
-        tColor: {value: rt.texture}, tDepth: {value: depthTexture},
+        tColor: {value: rt.texture}, tDepth: {value: depthTexture}, tMid: {value: rtMid.texture}, tLo: {value: rtLo.texture},
         uRes: {value: new THREE.Vector2(w, h)}, uNear: {value: 0.1}, uFar: {value: 80},
         uFocus: {value: 5}, uAperture: {value: 0}, uWhip: {value: 0}, uFrame: {value: 0}, uBar: {value: 0.063},
         uVig: {value: 0.5}, uContrast: {value: 1}, uExposure: {value: 1}, uBloom: {value: 0.5}, uGrain: {value: 0.06}, uFade: {value: 0},
@@ -187,10 +231,14 @@ export const Post: React.FC<PostProps> = ({focus, aperture, whip, frame, fade, b
     const scene = new THREE.Scene();
     scene.add(quad);
     const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    return {rt, mat, scene, cam};
+    const dsQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), dsMid);
+    dsQuad.frustumCulled = false;
+    const dsScene = new THREE.Scene();
+    dsScene.add(dsQuad);
+    return {rt, rtMid, rtLo, dsMid, dsLo, dsQuad, dsScene, mat, scene, cam};
   }, [w, h]);
 
-  useLayoutEffect(() => () => { rig.rt.dispose(); rig.rt.depthTexture?.dispose(); rig.mat.dispose(); }, [rig]);
+  useLayoutEffect(() => () => { rig.rt.dispose(); rig.rt.depthTexture?.dispose(); rig.rtMid.dispose(); rig.rtLo.dispose(); rig.dsMid.dispose(); rig.dsLo.dispose(); rig.mat.dispose(); }, [rig]);
 
   const u = rig.mat.uniforms;
   u.uFocus.value = focus; u.uAperture.value = aperture; u.uWhip.value = whip; u.uFrame.value = frame; u.uBar.value = bar; u.uFade.value = fade;
@@ -205,6 +253,9 @@ export const Post: React.FC<PostProps> = ({focus, aperture, whip, frame, fade, b
     gl.setRenderTarget(rig.rt);
     gl.clear();
     gl.render(scene, camera);
+    // colour pyramid for the DOF / bloom / whip taps (two tiny passes)
+    rig.dsQuad.material = rig.dsMid; gl.setRenderTarget(rig.rtMid); gl.render(rig.dsScene, rig.cam);
+    rig.dsQuad.material = rig.dsLo; gl.setRenderTarget(rig.rtLo); gl.render(rig.dsScene, rig.cam);
     gl.setRenderTarget(null);
     gl.clear();
     gl.render(rig.scene, rig.cam);

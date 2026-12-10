@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import {Dust, Shaft, GlowPlane, Steam} from '../fx';
 import {canvasTex, paintTex} from '../textures';
 import {useStage} from '../stageCtx';
+import {rng} from '../util';
 import {Bx, Pl, Cy, Sp, Gl, Bulb} from './italy2';
 
 type V = [number, number, number];
@@ -18,17 +19,25 @@ const CEIL: V = [Math.PI / 2, 0, 0];
 const rep = (t: THREE.Texture, x: number, y: number) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
 
 /** two-tone Italian wall: dado (lower band) + upper paint + a dark rail between them */
-const wallTex = (key: string, lower: string, upper: string, split = 0.36) =>
-  canvasTex(key, 256, 256, (ctx, w, h) => {
+const wallTex = (key: string, lower: string, upper: string, split = 0.36) => {
+  const t = canvasTex(key, 256, 256, (ctx, w, h) => {
     ctx.fillStyle = upper; ctx.fillRect(0, 0, w, h);
     if (split > 0) { ctx.fillStyle = lower; ctx.fillRect(0, h * (1 - split), w, h * split); ctx.fillStyle = 'rgba(20,20,40,0.35)'; ctx.fillRect(0, h * (1 - split) - 3, w, 4); }
-    for (let i = 0; i < 900; i++) { // plaster grain
-      ctx.fillStyle = `rgba(${i % 2 ? '255,255,255' : '10,10,30'},${0.02 + (i % 5) * 0.006})`;
-      ctx.fillRect((i * 97) % w, (i * 53) % h, 2, 2);
+    // v16: plaster grain. v15 placed 900 dots on the lattice ((i*97)%w, (i*53)%h) => regular diagonal rows, and the 256 px canvas was then
+    // stretched 3x wider than tall over the long walls => the rows turned into DASHED LINES running across every wall (bedroom, corridor).
+    // Now: seeded random positions, soft, with horizontal wrap-around so the tile repeats seamlessly (see userData.tileAspect + Pl).
+    const r = rng(key.length * 131 + 17);
+    for (let i = 0; i < 700; i++) {
+      const x = r() * w, y = r() * h, d = 2 + r() * 4;
+      ctx.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '10,10,30'},${0.012 + r() * 0.028})`;
+      ctx.fillRect(x, y, d, d); if (x + d > w) ctx.fillRect(x - w, y, d, d);
     }
     const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(0,0,0,0.18)'); g.addColorStop(0.4, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.12)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }, {srgb: true});
+  t.userData.tileAspect = true; // Pl repeats it horizontally with square texels instead of stretching it
+  return t;
+};
 
 const terrazzo = (key: string, base: string, rx: number, ry: number) =>
   rep(canvasTex(key, 256, 256, (ctx, w, h) => {
@@ -298,7 +307,7 @@ export const CameraNico: React.FC = () => {
       <group position={[2.12, 0, 1.6]}>
         <Bx p={[0, 1.05, 0]} s={[0.1, 2.1, 0.95]} c="#4b2c20" />
         <Pl p={[-0.04, 1.3, 0]} s={[0.8, 2.4]} rot={[0, -Math.PI / 2, 0]} c="#ffcf96" unlit mul={0.9} />
-        <Gl p={[-0.5, 1.2, 0]} s={3.0} c={[255, 190, 120]} />
+        <Gl p={[-0.5, 1.2, 0]} s={1.9} c={[255, 190, 120]} />
       </group>
       <Bx p={[1.55, 0.9, 2.9]} s={[0.1, 1.8, 0.9]} c="#5a4a68" />
       <Bx p={[0.1, 0.03, -1.5]} s={[0.45, 0.05, 0.35]} c="#5a6a8a" rot={[0, 0.7, 0]} />
