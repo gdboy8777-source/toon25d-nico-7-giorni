@@ -1,4 +1,6 @@
 name: 1-minute preview (540p, with sound)
+permissions:
+  contents: write   # publish the rendered preview back to the branch (the agent sandbox cannot download Actions artifacts)
 # v20: the animator's 1-minute reel (episodes/nico-preview.json, built by scripts/build-preview.mjs) — 22 hand-picked beats
 # covering every set, framing, insert and the story arc. Rendered at 540p in 3 shards with narration + SFX.
 on:
@@ -76,5 +78,5 @@ jobs:
           mkdir -p docs/preview_v20 && rm -f docs/preview_v20/*
           cp out/preview_1min_540p.mp4 out/contact.jpg out/qa.txt docs/preview_v20/
           git add -f docs/preview_v20
-          git commit -m "ci: 1-minute preview film [skip ci]"
-          git push origin "HEAD:${GITHUB_REF_NAME}" || (git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}")
+          git commit -m "ci: 1-minute preview film [skip ci]" || echo "nothing to commit"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || { git fetch origin "${GITHUB_REF_NAME}" && git rebase FETCH_HEAD && git push origin "HEAD:${GITHUB_REF_NAME}"; }

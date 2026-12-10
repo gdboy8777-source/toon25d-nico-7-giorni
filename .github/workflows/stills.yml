@@ -1,4 +1,6 @@
 name: Stills + QA gates
+permissions:
+  contents: write   # publish the rendered stills back to the branch (the agent sandbox cannot download Actions artifacts)
 on:
   workflow_dispatch:
     inputs:
@@ -46,5 +48,5 @@ jobs:
           cp out/stills/*.png docs/audit_v20/ 2>/dev/null || true
           cp out/audit-measure.txt out/palette.txt docs/audit_v20/ 2>/dev/null || true
           git add -f docs/audit_v20
-          git commit -m "ci: verification stills [skip ci]" || true
-          git push origin "HEAD:${GITHUB_REF_NAME}" || (git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}")
+          git commit -m "ci: verification stills [skip ci]" || echo "nothing to commit"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || { git fetch origin "${GITHUB_REF_NAME}" && git rebase FETCH_HEAD && git push origin "HEAD:${GITHUB_REF_NAME}"; }
