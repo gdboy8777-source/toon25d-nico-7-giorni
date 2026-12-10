@@ -705,8 +705,6 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
   // per-speaker viseme cycle: index changes roughly every 4-5 frames (syllable rate), jittered by the seed
   const perm = VISEME_ORDER[Math.abs(seed) % VISEME_ORDER.length];
   const vi = perm[Math.floor(frame * 0.24 + Math.abs(seed) * 1.7) % 4];
-  // emotion corners: smile kinds pull the mouth up at the edges, frown kinds down — the viseme rides on top
-  const lift = kind === 'smile' || kind === 'grin' || kind === 'cat' || kind === 'tongue' ? -6 : kind === 'smirk' || kind === 'lopsided' ? -2 : kind === 'frown' || kind === 'wail' || kind === 'wavy' ? 10 : 1;
   const sh = (ly: number, ry: number, lx: number, rx: number, topMid: number, D: number) => {
     const cy = (ly + ry) / 2;
     ctx.beginPath(); ctx.moveTo(lx, ly);
@@ -740,7 +738,7 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
     }
   };
   if (kind === 'smile' || kind === 'grin' || kind === 'cat' || kind === 'tongue' || kind === 'kiss') {
-    viseme(vi, my - 6 + lift * 0, 22 + o * 0.4);
+    viseme(vi, my - 6, 22 + o * 0.4);
   } else if (kind === 'smirk' || kind === 'lopsided') {
     ctx.save(); ctx.translate(3, 0); viseme(vi, my - 2, 21 + o * 0.32); ctx.restore();
   } else if (kind === 'frown' || kind === 'wail' || kind === 'wavy') {

@@ -175,7 +175,8 @@ export function epShot(c: EpCtx): any {
           face: BG_SEAT_FACES[Math.floor(rf() * BG_SEAT_FACES.length)], facing: (rf() - 0.5) * 0.9,
           lookX: K([[0, (rf() - 0.5) * 0.9], [1 + rf() * 2, (rf() - 0.5) * 0.9]]),
           ...(walker ? {walk: {to: [Math.max(q[0], Math.min(q[1], x)), Math.max(q[2], Math.min(q[3], z + dir * (1.1 + rf() * 0.5) * dur))] as P2, t0: 0, t1: dur}} : {}),
-          ...(i % 7 === 3 ? {arms: 'propUp' as const, prop: 'phone' as const} : {}),
+          // v20: hands do story — some extras hold a phone, a newspaper or an espresso (was: phone only)
+          ...(i % 7 === 3 ? {arms: 'propUp' as const, prop: 'phone' as const} : i % 11 === 5 ? {arms: 'propUp' as const, prop: 'newspaper' as const} : i % 13 === 7 ? {arms: 'propUp' as const, prop: 'espresso' as const} : {}),
         } as ActorSpec);
         break;
       }

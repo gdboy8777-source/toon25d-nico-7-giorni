@@ -54,6 +54,7 @@ jobs:
     needs: render
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/download-artifact@v4
         with: {pattern: 'p1m-*', path: shards}
@@ -68,3 +69,12 @@ jobs:
         with: {name: preview-1min, path: out/preview_1min_540p.mp4, retention-days: 30, compression-level: 0}
       - uses: actions/upload-artifact@v4
         with: {name: preview-1min-contact, path: out/contact.jpg}
+      - name: Publish preview to the branch (agent sandbox cannot download Actions artifacts)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs/preview_v20 && rm -f docs/preview_v20/*
+          cp out/preview_1min_540p.mp4 out/contact.jpg out/qa.txt docs/preview_v20/
+          git add -f docs/preview_v20
+          git commit -m "ci: 1-minute preview film [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}" || (git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}")

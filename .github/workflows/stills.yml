@@ -37,3 +37,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: stills, path: out/}
+      - name: Publish stills to the branch (agent sandbox cannot download Actions artifacts)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs/audit_v20 && rm -f docs/audit_v20/*
+          cp out/stills/*.png docs/audit_v20/ 2>/dev/null || true
+          cp out/audit-measure.txt out/palette.txt docs/audit_v20/ 2>/dev/null || true
+          git add -f docs/audit_v20
+          git commit -m "ci: verification stills [skip ci]" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}" || (git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}")

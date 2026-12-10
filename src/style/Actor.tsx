@@ -188,6 +188,13 @@ export const Actor: React.FC<ActorSpec> = (a) => {
   return (
     <group position={[pose.x + shiftX + em.dx * sc, y0 + em.dy * sc, pose.z]} rotation={[0, yaw + facing * 0.42, 0]}>
      <group rotation={[0, 0, shiftRot + em.rz + walkLean]} scale={[em.sx, em.sy * walkSy, 1]}>
+      {/* v20 P1-8: pale outer halo (competitor ink language). A second copy of the sprite texture BEHIND the sprite with no alphaTest —
+          the canvas's soft outer glow ring (drawn in characterCanvas) is mostly below the sprite's alphaTest 0.4, so it needs its own
+          pass to be visible; the sprite covers the middle, leaving only the pale ring around the silhouette. */}
+      <mesh position={[0, sc, -0.012]} scale={[(a.flip ? -1 : 1) * CW * PX * sc, CH * PX * sc, 1]}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial map={rig.tex} transparent depthWrite={false} color="#dfe6ff" side={THREE.DoubleSide} opacity={0.55 * (a.opacity ?? 1)} toneMapped={false} />
+      </mesh>
       <mesh position={[0, sc, 0]} scale={[(a.flip ? -1 : 1) * CW * PX * sc, CH * PX * sc, 1]}>
         <planeGeometry args={[1, 1]} />
         {/* alphaToCoverage: with MSAA the sprite edge is anti-aliased (plain alphaTest gave a staircase halo) */}
