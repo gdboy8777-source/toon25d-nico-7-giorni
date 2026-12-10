@@ -1,3 +1,5 @@
-PASS  out/stills/Episode-nico-7-giorni_f0249.png  rgb(71,63,72)  V 0.282  S 0.125
+PASS  out/stills/Episode-nico-7-giorni_f0500.png  rgb(72,65,84)  V 0.329  S 0.226
+PASS  out/stills/Episode-nico-7-giorni_f1400.png  rgb(123,114,133)  V 0.522  S 0.143
+PASS  out/stills/Episode-nico-7-giorni_f2573.png  rgb(54,51,74)  V 0.290  S 0.311
 
-mean V 0.282  S 0.125   channel italiano: film mean V 0.38 / S 0.21   band V 0.24-0.53  S 0.1-0.38
+mean V 0.380  S 0.227   channel italiano: film mean V 0.38 / S 0.21   band V 0.24-0.53  S 0.1-0.38
