@@ -42,11 +42,17 @@ export type Arms = 'rest' | 'wave' | 'cross' | 'hold' | 'point' | 'hip' | 'up'
   /** v8: right hand raised to hold a prop (cup, phone ...) */
   | 'propUp';
 export type Prop = 'espresso' | 'phone' | 'gelato' | 'pizza' | 'valigia' | 'umbrella' | 'map' | 'flower' | 'camera' | 'baguette' | 'cane' | 'balloon' | 'newspaper' | 'wine';
-export type Hair = 'curl' | 'bun' | 'long' | 'spiky' | 'hijab' | 'bob' | 'swoop' | 'none';
+export type Hair = 'curl' | 'bun' | 'long' | 'spiky' | 'hijab' | 'bob' | 'swoop' | 'shaggy' | 'crop' | 'none';
 export type Top = 'hoodie' | 'jacket' | 'cardigan' | 'shirt' | 'sweater' | 'cassock' | 'vest';
 export type Hat = 'chef' | 'cop' | 'sun' | 'beret' | 'helmet' | 'beanie' | 'gondolier' | 'carabiniere' | 'tophat';
 
 export interface Look {
+  /** v18 face structure: 0 = soft round average face, 1 = sharp jaw / defined chin / cheekbone contour (the 'attractive' read) */
+  jaw?: number;
+  /** v18 eyebrow thickness multiplier (1 = default) */
+  brow?: number;
+  /** v18 soft under-eye bags + slightly puffy cheeks (the 'average / tired' read) */
+  puffy?: boolean;
   skin?: string;
   hair: Hair;
   hairColor: string;
@@ -81,8 +87,8 @@ export interface Look {
 /** Generic cast presets (change freely – this is a kit, not a story). */
 export const LOOKS: Record<string, Look> = {
   /* ===== Nico 7 giorni — original cast (before/after share skin, head and eye design; only hair, posture-clothes refinement change) ===== */
-  nicoBefore: {hair: 'bob', hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
-  nicoAfter: {hair: 'swoop', hairColor: '#2b2024', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
+  nicoBefore: {hair: 'shaggy', jaw: 0, puffy: true, brow: 0.85, hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
+  nicoAfter: {hair: 'crop', jaw: 1, brow: 1.4, hairColor: '#241a1e', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
   sofia: {hair: 'long', hairColor: '#3a1f1a', top: 'jacket', topColor: '#7a3d72', inner: '#efe6d2', pants: '#2c2f4a', female: true, blush: true},
   leo: {hair: 'spiky', hairColor: '#2a1c14', top: 'hoodie', topColor: '#3f7a6a', pants: '#2b2d3d', backpack: true},
   lorenzo: {hair: 'swoop', hairColor: '#17131a', top: 'jacket', topColor: '#1d2438', inner: '#e8e4f0', pants: '#1f2236'},
@@ -261,7 +267,8 @@ export interface LightFx {
 
 /* ---------------- ink helpers (line boil) ---------------- */
 type P = [number, number];
-const wob = (seed: number, i: number, bt: number, amp: number) => n2('w' + seed, i * 0.83, bt * 0.61) * amp;
+// v18: the line boil was white-ish noise re-rolled every 2nd frame (15 fps) at 1.4-2.4 px per vertex = the 'jittering characters'. Now a slow continuous drift (<= 0.8 px) so the ink breathes instead of twitching.
+const wob = (seed: number, i: number, bt: number, amp: number) => n2('w' + seed, i * 0.83, bt * 0.61) * amp * 0.38;
 
 function blobPath(ctx: CanvasRenderingContext2D, pts: P[], seed: number, bt: number, amp = 1.8) {
   const p = pts.map(([x, y], i) => [x + wob(seed, i, bt, amp), y + wob(seed + 77, i, bt, amp)] as P);
@@ -286,10 +293,12 @@ const circlePts = (cx: number, cy: number, rx: number, ry: number, n = 36): P[] 
 
 /** v11: egg skull — the upper half is the old circle (hair/hat/cap geometry unchanged), the lower half narrows into a jaw and drops into a chin.
  *  The reference film never draws a compass-perfect circle: every head has a cheek-to-chin taper. */
-const eggPts = (cx: number, cy: number, r: number, n = 48): P[] =>
+const eggPts = (cx: number, cy: number, r: number, n = 48, jaw = 0): P[] =>
   Array.from({length: n}, (_, i) => {
     const a = (i / n) * Math.PI * 2, sn = Math.sin(a), low = Math.max(0, sn);
-    return [cx + Math.cos(a) * r * (1 - 0.15 * low ** 2.2), cy + sn * (r - 2 + 13 * low ** 1.6)] as P;
+    // v18 jaw: 0 = soft round cheeks; 1 = narrower cheeks (taper starts earlier, exponent 1.5) and a longer, squarer-pointed chin
+    const taper = 0.15 + 0.1 * jaw, tp = 2.2 - 0.7 * jaw, drop = 13 + 17 * jaw - 5 * (1 - jaw) * 0;
+    return [cx + Math.cos(a) * r * (1 - taper * low ** tp), cy + sn * (r - 2 + drop * low ** (1.6 - 0.35 * jaw))] as P;
   });
 
 /** v11: stable per-look hash so one character always wears the same shoes */
@@ -699,7 +708,7 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
     if (tongueW > 0) { ctx.fillStyle = '#e0607a'; ctx.beginPath(); ctx.ellipse(0, tongueY, tongueW, 9 + o * 0.35, 0, 0, Math.PI * 2); ctx.fill(); }
     if (teeth > 0) { ctx.fillStyle = '#f8f5ff'; ctx.fillRect(-60, my - 40, 120, 40 + teeth); }
     ctx.restore();
-    ctx.strokeStyle = '#1a1030'; ctx.lineJoin = 'round'; ctx.stroke();
+    ctx.strokeStyle = '#1a1030'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.stroke(); // v18: lip line 4 px (was the 7 px face-ink = a fat black ring round every open mouth)
   };
   const wob = Math.sin(frame * 0.7) * 1.2;
   if (kind === 'smile' || kind === 'grin' || kind === 'cat' || kind === 'tongue' || kind === 'kiss') {
@@ -729,8 +738,11 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
     ctx.beginPath(); ctx.ellipse(0, my + 4, 12 + o * 0.12, 5 + o * 0.95, 0, 0, Math.PI * 2);
     finish(0, my + 10 + o * 0.7, 8);
   } else { // flat / neutral: speech is a wide-narrow flap with a hint of tongue
-    ctx.beginPath(); ctx.ellipse(0, my + 2, 17 - o * 0.2, 3 + o * 0.8, 0, 0, Math.PI * 2);
-    finish(o > 7 ? 4 : 0, my + 9 + o * 0.3, 10);
+    // v18 viseme cycle: wide 'e/a' <-> narrow 'o/u', flat upper lip + rounded lower lip (a D shape, not the old oval 'ring')
+    const vis = 0.5 + 0.5 * Math.sin(frame * 0.31 + 1.3);
+    const w = 12 + vis * 10 - o * 0.1;
+    sh(my + 1, my + 1, -w, w, my + 1 - (1 - vis) * 1.5, 2.5 + o * 0.78);
+    finish(o > 8 ? 4 : 0, my + 9 + o * 0.3, w * 0.6);
   }
 }
 
@@ -744,7 +756,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
   ctx.setTransform(res, 0, 0, res, 0, 0);
 
   s = {...s, seed: Math.abs(Math.round(s.seed)) % 100003};
-  const bt = Math.floor(frame / 2) + s.seed * 13; // "on twos" line boil
+  const bt = frame * 0.16 + s.seed * 13; // v18: continuous slow drift (was "on twos": 15 fps re-rolled noise = jitter)
   const sd = s.seed * 31;
   const skin = look.skin ?? '#efeaf8';
   const breath = Math.sin(frame * 0.06 + s.seed) * 0.012;
@@ -932,8 +944,9 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const nod = (s.mouth ?? 0) * 4;
     ctx.translate(HX, 410);
     ctx.scale(1 + pop * 0.03, 1 - pop * 0.045);
-    ctx.rotate(sway - armMove * 0.03);
-    ctx.translate(-HX, -410 + bob + nod);
+    const speakSway = s.talk ? Math.sin(frame * 0.085 + s.seed) * 0.014 + Math.sin(frame * 0.23 + s.seed * 3) * 0.006 : 0; // v18: talking heads move (was a frozen skull with a flapping mouth)
+    ctx.rotate(sway - armMove * 0.03 + speakSway);
+    ctx.translate(-HX + (s.talk ? Math.sin(frame * 0.06 + s.seed) * 3 : 0), -410 + bob + nod);
     // neck
     { // v11 neck: tapered column that flares into the trapezius, chin cast shadow, collar ring (v10 = flat rectangle box on top of the collar)
       const caps = look.top === 'jacket' || look.top === 'cardigan' || look.top === 'vest' || look.top === 'cassock';
@@ -955,7 +968,19 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     g.addColorStop(0, '#fbf9ff');
     g.addColorStop(0.55, skin);
     g.addColorStop(1, '#c9c3e2');
-    shape(ctx, eggPts(HX, HY, HR, 48), g, sd + 53, bt, 10, 2.4);
+    shape(ctx, eggPts(HX, HY, HR, 48, look.jaw ?? 0), g, sd + 53, bt, 10, 2.4);
+    if ((look.jaw ?? 0) > 0.4 && !s.back) { // v18 cheekbone + jawline contour (soft violet, inside the ink line): the structure of a model's face
+      ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(88,64,150,0.20)'; ctx.lineWidth = 14;
+      [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * (HR - 30), HY + 18); ctx.quadraticCurveTo(HX + sg * (HR - 46), HY + 96, HX + sg * 44, HY + HR + 8); ctx.stroke(); });
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 10; // cheekbone highlight
+      [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * 100, HY + 6); ctx.quadraticCurveTo(HX + sg * 78, HY + 20, HX + sg * 64, HY + 22); ctx.stroke(); });
+      ctx.restore();
+    }
+    if (look.puffy && !s.back) { // v18 'average' read: soft under-eye bags
+      ctx.save(); ctx.strokeStyle = 'rgba(110,84,150,0.26)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * 30, HY + 34); ctx.quadraticCurveTo(HX + sg * 54, HY + 46, HX + sg * 80, HY + 34); ctx.stroke(); });
+      ctx.restore();
+    }
 
     if (s.back) drawBackOfHead(); else drawHairFront();
     if (look.beard && !s.back) {
@@ -1101,7 +1126,6 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const sy = HY + (HR + 2) * Math.sin(Math.PI * 2 - 0.1);
     const ex = HX + (HR + 2) * Math.cos(Math.PI + 0.1);
     const ey = HY + (HR + 2) * Math.sin(Math.PI + 0.1);
-    void sx; void sy;
     switch (look.hair) {
       case 'curl':
         ctx.save();
@@ -1120,6 +1144,29 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         break;
       case 'bob':
         finishHair(() => { ctx.lineTo(HX + HR - 6, HY + 40); ctx.quadraticCurveTo(HX + 50, HY - 80, HX - 50, HY - 74); ctx.quadraticCurveTo(HX - 130, HY - 60, HX - HR + 6, HY + 40); });
+        break;
+      case 'shaggy': // v18 'average' Nico: a big, heavy mop — covers the ears, hangs over the forehead in uneven tufts (lots of hair = unstyled)
+        arcTop(20);
+        ctx.lineTo(HX + HR + 20, HY + 86); ctx.lineTo(HX + HR - 14, HY + 46);
+        for (let k = 0; k <= 8; k++) { const fx = HX + HR - 24 - k * ((2 * HR - 48) / 8); ctx.lineTo(fx, HY - 58 + (k % 2 ? 22 : -4) + Math.sin(k * 1.7) * 9); }
+        ctx.lineTo(HX - HR + 14, HY + 46); ctx.lineTo(HX - HR - 20, HY + 86);
+        ctx.closePath(); ctx.fillStyle = hc; ctx.fill();
+        ctx.lineWidth = 9 * INK_K; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
+        hairDetail(true);
+        break;
+      case 'crop': // v18 'attractive' Nico: short tapered sides, clean high hairline, textured quiff — far LESS hair than before
+        arcTop(1);
+        ctx.lineTo(sx - 8, sy + 38);
+        ctx.quadraticCurveTo(HX + 118, HY - 84, HX + 48, HY - 96);
+        ctx.quadraticCurveTo(HX - 20, HY - 126, HX - 70, HY - 104);
+        ctx.quadraticCurveTo(HX - 118, HY - 74, ex + 8, ey + 38);
+        ctx.closePath(); ctx.fillStyle = hc; ctx.fill();
+        ctx.lineWidth = 9 * INK_K; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.save(); ctx.beginPath(); ctx.arc(HX, HY, HR + 1, Math.PI + 0.1, Math.PI * 2 - 0.1); ctx.lineTo(sx - 8, sy + 38); ctx.quadraticCurveTo(HX + 118, HY - 84, HX + 48, HY - 96); ctx.quadraticCurveTo(HX - 20, HY - 126, HX - 70, HY - 104); ctx.quadraticCurveTo(HX - 118, HY - 74, ex + 8, ey + 38); ctx.closePath();
+        ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(HX + k * 20, HY - HR + 6); ctx.quadraticCurveTo(HX + k * 26 + 14, HY - HR + 40, HX + k * 34 + 30, HY - 98); ctx.stroke(); }
+        ctx.restore();
+        hairDetail(false);
         break;
       case 'swoop':
         finishHair(() => { ctx.quadraticCurveTo(HX + 100, HY - 40, HX - 20, HY - 70); ctx.quadraticCurveTo(HX - 100, HY - 60, ex, ey + 10); });
@@ -1267,7 +1314,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       const y = -46 + ex.browY + (side === 1 && ex.browR ? ex.browR : 0) - (s.stress ? clamp(s.stress) * 6 : 0);
       const inner = ex.tilt * 34; // + = inner end down (sly/angry), - = inner end up (sad)
       // v11 tapered brow (lens shape, thick in the middle, pointed ends) — v10 was a uniform 7 px wire
-      const tw = look.female ? 5.2 : 8.2, bx0 = x - side * 27, by0 = y + inner, bx1 = x + side * 27, by1 = y - inner * 0.4;
+      const tw = (look.female ? 5.2 : 8.2) * (look.brow ?? 1), bx0 = x - side * 27, by0 = y + inner, bx1 = x + side * 27, by1 = y - inner * 0.4;
       ctx.beginPath();
       ctx.moveTo(bx0, by0);
       ctx.quadraticCurveTo(x, y - 9 - tw * 1.1, bx1, by1);

@@ -25,10 +25,10 @@ export function timeline(sb: Storyboard, fps = epFps(sb)) {
   return {from: frames, dur: frames.map((f, i) => (i + 1 < frames.length ? frames[i + 1] : end) - f), total: end};
 }
 
-function overlayFor(b: Beat, ch: Channel, captions: boolean): React.ReactNode {
+function overlayFor(b: Beat, ch: Channel, captions: boolean, idx: number): React.ReactNode {
   const parts: React.ReactNode[] = [];
   if (b.phone) parts.push(<PhoneVideoFrame key="pv" bar={ch.letterbox} />);
-  if (b.screen) parts.push(<PhoneScreen key="scr" screen={b.screen} side={(b.side ?? 1) as 1 | -1} bar={ch.letterbox} />);
+  if (b.screen) parts.push(<PhoneScreen key="scr" screen={b.screen} side={(b.side ?? (idx % 2 ? 1 : -1)) as 1 | -1} /* v18: SAME formula as recipes.compileShot — the old `?? 1` put the phone on top of the hero's face on every even beat */ bar={ch.letterbox} />);
   if (b.tag) parts.push(<SourceTag key="tag" text={b.tag} start={4} />);
   // v6: when the same beat carries an orb timer the stamp drops to the lower third (v5: stamp and orb label overlapped in close shots)
   if (b.stamp) parts.push(<AgeStamp key="stamp" y={b.stamp.y} m={b.stamp.m} d={b.stamp.d} left={b.orb != null || b.orb2 != null ? '80%' : '50%'} top={b.orb != null || b.orb2 != null ? '13%' : '12%'} size={44} start={4} lang={ch.lang} numerals={ch.numerals} />);
@@ -57,9 +57,9 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
         return (
           <Sequence key={i} from={tl.from[i]} durationInFrames={d}>
             {b.framing === 'insert' && b.insert ? (
-              <NotebookInsert lines={b.insert.lines} dur={d / fps} bar={ch.letterbox} overlay={overlayFor(b, ch, captions)} />
+              <NotebookInsert lines={b.insert.lines} dur={d / fps} bar={ch.letterbox} overlay={overlayFor(b, ch, captions, i)} />
             ) : (
-              <Stage shot={{...shots[i], tod: b.tod, dur: d / fps, bar: ch.letterbox, numerals: ch.numerals, overlay: overlayFor(b, ch, captions)} as ShotSpec} />
+              <Stage shot={{...shots[i], tod: b.tod, dur: d / fps, bar: ch.letterbox, numerals: ch.numerals, overlay: overlayFor(b, ch, captions, i)} as ShotSpec} />
             )}
           </Sequence>
         );

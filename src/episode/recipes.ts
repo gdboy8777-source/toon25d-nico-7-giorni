@@ -261,8 +261,50 @@ export function clearFront(framing: string, actors: ActorSpec[]): ActorSpec[] {
   });
 }
 
+/**
+ * v18 EYE CONTACT. v17 wrote the gaze of both people in a conversation from `side` (a camera-drift flag), not from where the partner
+ * actually stands on screen: the default 'base' gaze even pointed AWAY from the partner, so nobody ever looked at anybody.
+ * Now, for every beat with two principals, the screen direction to the partner is measured from the real camera + floor positions;
+ * body yaw turns 50 % toward them and the eyes the rest. The listener holds the speaker's eyes (brief glances down / away every 2-4 s),
+ * the speaker looks away while thinking at the start of a line then returns to the partner.  Explicit `gaze` / phone-holding beats are left alone.
+ */
+function eyeContact(shot: any, b: Beat, seed: number): any {
+  if (!shot.actors || b.cast.length < 2 || b.gaze || b.hold || b.phone || !EP_ENVS.has(String(b.env))) return shot;
+  const a = shot.cam?.a; if (!a) return shot;
+  const fx = a.look[0] - a.pos[0], fz = a.look[2] - a.pos[2], n = Math.hypot(fx, fz) || 1;
+  const rx = -fz / n, rz = fx / n; // screen-right on the floor
+  const P: any[] = shot.actors;
+  const iA = P.findIndex((x) => x.look === b.cast[0] && x.focus), iB = P.findIndex((x) => x.look === b.cast[1] && !x.back && !x.focus);
+  if (iA < 0 || iB < 0) return shot;
+  const endOf = (x: any): [number, number] => (x.walk ? x.walk.to : x.at);
+  const dur = shot.dur as number;
+  const make = (self: any, other: any, speaking: boolean, salt: number) => {
+    const s = endOf(self), o = endOf(other);
+    const dx = o[0] - s[0], dz = o[1] - s[1], dist = Math.hypot(dx, dz) || 1;
+    const sx = dx * rx + dz * rz;
+    let tw = Math.max(-0.9, Math.min(0.9, (sx / Math.max(0.7, dist)) * 1.25));
+    if (Math.abs(tw) < 0.3) tw = (tw < 0 ? -1 : 1) * 0.3;
+    const r = rng(seed * 17 + salt);
+    const eyes = tw * 0.5, away = -Math.sign(tw) * 0.28;
+    const lx: Array<[number, number]> = [], ly: Array<[number, number]> = [];
+    if (speaking && dur > 1.6) { lx.push([0, eyes + away * 1.2]); ly.push([0, -0.25]); lx.push([0.35 + r() * 0.35, eyes]); ly.push([0.35, 0]); }
+    else { lx.push([0, eyes]); ly.push([0, 0]); }
+    for (let t = (speaking ? 1.6 : 1.1) + r() * 1.2; t < dur - 0.5; t += (speaking ? 2.2 : 2.8) + r() * 1.6) {
+      const down = r() < 0.5;
+      lx.push([t, eyes + (down ? away * 0.4 : away * 1.1)]); ly.push([t, down ? 0.4 : -0.15]);
+      lx.push([t + 0.45 + r() * 0.4, eyes]); ly.push([t + 0.45, 0]);
+    }
+    return {facing: tw * 0.5, lookX: K(lx.sort((p, q) => p[0] - q[0])), lookY: K(ly.sort((p, q) => p[0] - q[0]))};
+  };
+  const spk = b.speaker;
+  const out = P.map((x) => x);
+  out[iA] = {...P[iA], ...make(P[iA], P[iB], spk === 0, 1)};
+  out[iB] = {...P[iB], ...make(P[iB], P[iA], spk === 1, 2)};
+  return {...shot, actors: out};
+}
+
 export function compileBeat(b: Beat, i: number, ctx: CompileCtx = {}): CompiledShot {
-  const shot0 = compileShot(b, i, ctx);
+  const shot0: CompiledShot = eyeContact(compileShot(b, i, ctx), b, b.seed ?? 100 + i * 7);
   const shot = shot0.actors ? {...shot0, actors: declump(seatOnBenches(String(b.env), clearFront(String(b.framing), shot0.actors)))} : shot0;
   const seed = b.seed ?? 100 + i * 7;
   const walks = (shot.actors ?? []).some((a) => a.walk); // walking shots keep the authored push (the walkers define the move)

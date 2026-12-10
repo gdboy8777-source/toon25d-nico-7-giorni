@@ -6,6 +6,10 @@ The original is **2-D hand-inked sprites standing inside real 3-D sets, filmed w
 
 ![preview](docs/preview/contact.jpg)
 
+> **v18 (animator audit #2).** Eye contact was impossible (base gaze pointed away from the partner), the phone overlay used a different `side` than the camera and sat on the hero's face, talking mouths had a fat ring, the line boil + 10 fps extras + camera micro-jitter read as jitter, Nico's before/after was only a haircut, and every set was a bare box. **[docs/AUDIT_V18.md](docs/AUDIT_V18.md)**
+>
+> ![v18 before](docs/preview/v18_before_sheet.jpg) ![v18 after](docs/preview/v18_after_sheet.jpg)
+
 > **v17 (animator audit of the Nico film).** Blown-out ceilings (party + bathroom), ghost rim outline, tilt-shift wides, statue-row extras, phone UI covering the hero / cut by the letterbox, bare bedroom wall. **[docs/AUDIT_V17.md](docs/AUDIT_V17.md)**
 >
 > ![v17 before](docs/preview/v17_before_0065.jpg) ![v17 after](docs/preview/v17_after_0065.jpg)

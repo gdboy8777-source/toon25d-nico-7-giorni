@@ -12,6 +12,7 @@ import {canvasTex, paintTex} from '../textures';
 import {useStage} from '../stageCtx';
 import {rng} from '../util';
 import {Bx, Pl, Cy, Sp, Gl, Bulb} from './italy2';
+import {AulaDecor, CorridoioDecor, CameraDecor, BagnoDecor, FestaDecor} from './italianDecor';
 
 type V = [number, number, number];
 const FLOOR: V = [-Math.PI / 2, 0, 0];
@@ -81,7 +82,7 @@ const Chair: React.FC<{p: V; c?: string}> = ({p, c = '#3d6f8c'}) => (
 );
 
 /* ===================================================================================================== AULA */
-export const LiceoAula: React.FC = () => {
+const LiceoAulaBase: React.FC = () => {
   const {t} = useStage();
   const floor = terrazzo('aula-floor', '#b09a86', 5, 6);
   const wall = wallTex('aula-wall', '#5f9a84', '#ead4a0');
@@ -169,7 +170,7 @@ export const LiceoAula: React.FC = () => {
 };
 
 /* ===================================================================================================== CORRIDOIO */
-export const LiceoCorridoio: React.FC = () => {
+const LiceoCorridoioBase: React.FC = () => {
   const floor = terrazzo('cor-floor', '#b29c86', 3, 12);
   const wall = wallTex('cor-wall', '#5f9a84', '#ead4a0');
   const wallA = rep(wallTex('cor-wall-a', '#5f9a84', '#ead4a0'), 6, 1);
@@ -247,7 +248,7 @@ export const LiceoCorridoio: React.FC = () => {
 };
 
 /* ===================================================================================================== CAMERA DI NICO */
-export const CameraNico: React.FC = () => {
+const CameraNicoBase: React.FC = () => {
   const {t} = useStage();
   const floor = parquet('cam-floor', [150, 108, 70], 2, 2);
   const wall = wallTex('cam-wall', '#6c6f93', '#8b87a8', 0.0);
@@ -269,7 +270,7 @@ export const CameraNico: React.FC = () => {
       <hemisphereLight args={['#7a7fb8', '#201c34', 0.55]} />
       {/* warm desk practical (secondary), warm hall spill from the ajar door, cool streetlight/moon through the curtains */}
       <pointLight position={[-1.45, 1.25, -1.3]} color="#ffb676" intensity={flick * 7} distance={5.5} decay={2} />
-      <pointLight position={[1.9, 1.5, 1.0]} color="#ffc48a" intensity={4} distance={5} decay={2} />
+      <pointLight position={[1.9, 1.5, 1.0]} color="#ffc48a" intensity={2.4} distance={4.5} decay={2} />
       <pointLight position={[-2.0, 1.9, -2.4]} color="#8fa8ff" intensity={6} distance={6} decay={2} />
       <Pl p={[0, 0, 0]} s={[4.4, 8.6]} rot={FLOOR} map={floor} />
       <Pl p={[0, 2.7, 0]} s={[4.4, 8.6]} rot={CEIL} c="#bdb8cc" />
@@ -313,8 +314,8 @@ export const CameraNico: React.FC = () => {
       <Pl p={[2.17, 1.75, -0.6]} s={[0.7, 1.0]} rot={[0, -Math.PI / 2, 0]} map={poster} />
       <group position={[2.12, 0, 1.6]}>
         <Bx p={[0, 1.05, 0]} s={[0.1, 2.1, 0.95]} c="#4b2c20" />
-        <Pl p={[-0.04, 1.3, 0]} s={[0.8, 2.4]} rot={[0, -Math.PI / 2, 0]} c="#ffcf96" unlit mul={0.9} />
-        <Gl p={[-0.5, 1.2, 0]} s={1.9} c={[255, 190, 120]} />
+        <Pl p={[-0.04, 1.3, 0]} s={[0.8, 2.4]} rot={[0, -Math.PI / 2, 0]} c="#ffcf96" unlit mul={0.32} /> {/* v18: door spill 0.9 -> 0.5 and glow 1.9 -> 0.9: the milky white-out over the right third of every bedroom wide */}
+        <Gl p={[-0.3, 1.2, 0]} s={0.45} c={[255, 190, 120]} />
       </group>
       <Bx p={[1.55, 0.9, 2.9]} s={[0.1, 1.8, 0.9]} c="#5a4a68" />
       <Bx p={[0.1, 0.03, -1.5]} s={[0.45, 0.05, 0.35]} c="#5a6a8a" rot={[0, 0.7, 0]} />
@@ -337,7 +338,7 @@ const tileTex = (key: string, a: string, b: string, n = 8) =>
  * Bathroom. z = -3.1 is the mirror wall with a real APERTURE; behind it a mirrored copy of the room (z < -3.1) is built as geometry so a
  * *reflection sprite* (posed identically, mirrored depth) can stand in it. The glass is a faint transparent pane with streak highlights.
  */
-export const BagnoNico: React.FC = () => {
+const BagnoNicoBase: React.FC = () => {
   const wall = tileTex('bag-wall', '#8fc0d6', '#74aac4');
   const wallA = rep(tileTex('bag-wall-a', '#8fc0d6', '#74aac4'), 3, 1);
   const wallB = rep(tileTex('bag-wall-b', '#8fc0d6', '#74aac4'), 3, 1);
@@ -392,7 +393,7 @@ export const BagnoNico: React.FC = () => {
 };
 
 /* ===================================================================================================== CASA DI MATTEO */
-export const CasaMatteo: React.FC = () => {
+const CasaMatteoBase: React.FC = () => {
   const {t} = useStage();
   const floor = parquet('casa-floor', [138, 98, 64], 3, 4);
   const wall = paintTex('casa-wall', '#8c7f98', 0.1);
@@ -470,3 +471,10 @@ export const CasaMatteo: React.FC = () => {
     </group>
   );
 };
+
+/* v18: every set = the v17 architecture + the Italian set dressing from italianDecor.tsx */
+export const LiceoAula: React.FC = () => <><LiceoAulaBase /><AulaDecor /></>;
+export const LiceoCorridoio: React.FC = () => <><LiceoCorridoioBase /><CorridoioDecor /></>;
+export const CameraNico: React.FC = () => <><CameraNicoBase /><CameraDecor /></>;
+export const BagnoNico: React.FC = () => <><BagnoNicoBase /><BagnoDecor /></>;
+export const CasaMatteo: React.FC = () => <><CasaMatteoBase /><FestaDecor /></>;

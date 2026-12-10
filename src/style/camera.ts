@@ -60,13 +60,13 @@ export function evalCam(c: CamSpec, t: number, dur: number): CamState {
     // v9: three layers like a real shoulder camera: slow drift (the operator's body), mid wobble (hands), fast micro-jitter (grip)
     const A = hh;
     pos = [
-      pos[0] + (n2('hx' + sd, t * 0.8, 1) * 0.035 + n2('hX' + sd, t * 2.9, 1) * 0.006) * A,
-      pos[1] + (n2('hy' + sd, t * 0.9, 2) * 0.03 + n2('hY' + sd, t * 3.3, 2) * 0.005 + Math.sin(t * 1.55 + sd) * 0.004) * A, // + breathing
-      pos[2] + (n2('hz' + sd, t * 0.7, 3) * 0.03 + n2('hZ' + sd, t * 2.4, 3) * 0.005) * A,
+      pos[0] + (n2('hx' + sd, t * 0.8, 1) * 0.035 + n2('hX' + sd, t * 1.6, 1) * 0.0018) * A,
+      pos[1] + (n2('hy' + sd, t * 0.9, 2) * 0.03 + n2('hY' + sd, t * 1.8, 2) * 0.0015 + Math.sin(t * 1.55 + sd) * 0.004) * A, // + breathing
+      pos[2] + (n2('hz' + sd, t * 0.7, 3) * 0.03 + n2('hZ' + sd, t * 1.5, 3) * 0.0015) * A,
     ];
-    look[0] += (n2('lx' + sd, t * 0.6, 4) * 0.05 + n2('lX' + sd, t * 3.1, 4) * 0.008) * A;
-    look[1] += (n2('ly' + sd, t * 0.7, 5) * 0.04 + n2('lY' + sd, t * 3.6, 5) * 0.007) * A;
-    roll += (n2('hr' + sd, t * 0.5, 6) * 0.006 + n2('hR' + sd, t * 2.2, 6) * 0.0012) * A;
+    look[0] += (n2('lx' + sd, t * 0.6, 4) * 0.05 + n2('lX' + sd, t * 1.7, 4) * 0.0025) * A;
+    look[1] += (n2('ly' + sd, t * 0.7, 5) * 0.04 + n2('lY' + sd, t * 1.9, 5) * 0.0022) * A;
+    roll += (n2('hr' + sd, t * 0.5, 6) * 0.006 + n2('hR' + sd, t * 1.4, 6) * 0.0004) * A;
     const b = c.bob ?? 0;
     if (b > 0) {
       const w = t * Math.PI * 1.9;

@@ -189,8 +189,8 @@ export function epShot(c: EpCtx): any {
   }
 
   /* ----- close (default, incl. 'insert' with a screen overlay, and single-cast 'ots'/'two') ----- */
-  const cu = b.phone ? 0 : (b.screen ? 0.95 : 0.7) * side, // v17: with a phone overlay the hero is pushed further off-centre (head was clipped by the phone)
-     lu = b.phone ? 0 : (b.screen ? 0.2 : 0.12) * side; // recorded phone video: the speaker is centred in the portrait window
+  const cu = b.phone ? 0 : (b.screen ? 0.66 : 0.46) * side, // v18: hero no longer glued to the left/right edge (0.95/0.7 m put him at 22-28 % of the frame width); v17: with a phone overlay the hero is pushed further off-centre (head was clipped by the phone)
+     lu = b.phone ? 0 : (b.screen ? 0.12 : 0.08) * side; // recorded phone video: the speaker is centred in the portrait window
   const a: CamKey = {pos: camAt(S0, cu, b.env === 'camera_nico' ? 2.7 : b.phone ? 2.5 : 3.1, eye(y1) + 0.02), look: lookAt(S0, lu, -2, eye(y1)), fov: b.screen ? 30 : 27, roll: b.phone ? 0 : 0.02 * side};
   const enterC = !!b.walk && dur >= 1.6;
   const mate: ActorSpec[] = two ? [c.mateActor(b.at2 ?? rel(S0, -1.5 * side, -1.5), mateX({legs: true, y: undefined, facing: 0.4 * side, ...c.lookBias(c.A1, 0.3 * side)}))] : [];

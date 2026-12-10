@@ -125,7 +125,7 @@ export const Actor: React.FC<ActorSpec> = (a) => {
   const hasBlinks = a.blinks !== undefined;
 
   useLayoutEffect(() => {
-    if (res < 0.4 && drawn.current && st.frame % 3 !== 0) return;
+    // v18: extras were redrawn every 3rd frame (10 fps) = stuttering crowd; every frame now (the sprites are small)
     const state: CharState = {
       face: faceBlend >= 1 ? faceK.value : faceK.prev,
       faceB: faceK.value,
