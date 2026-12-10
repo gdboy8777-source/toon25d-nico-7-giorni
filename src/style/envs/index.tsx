@@ -16,6 +16,7 @@ import {Lungomare} from './italy5';
 import {Enoteca} from './italy6';
 import {Cucina} from './italy7';
 import {Palcoscenico} from './italy8';
+import {InsertDesk, StadioSet} from './inserts';
 import {LiceoAula, LiceoCorridoio, CameraNico, BagnoNico, CasaMatteo} from './liceo';
 
 type V = [number, number, number];
@@ -573,13 +574,13 @@ export const ENVS = {
   /* episode sets: Nico 7 giorni (liceo, casa, party) */
   liceo_aula: {
     C: LiceoAula, bg: '#5a5f80', fog: ['#666b8c', 14, 44],
-    grade: {tint: [1.05, 0.98, 0.92] as [number, number, number], vignette: 0.68, exposure: 0.36, contrast: 1.1, saturation: 1.5},
+    grade: {tint: [0.97, 0.97, 1.05] as [number, number, number], vignette: 0.68, exposure: 0.36, contrast: 1.1, saturation: 1.1}, // v19: cold violet-grey dusk (was warm tint + sat 1.5)
     light: {rim: 0.5, shade: '#14143a', shadeAmt: 0.26, lightDir: -1},
     tint: '#f0eeff',
   },
   liceo_corridor: {
     C: LiceoCorridoio, bg: '#4c5072', fog: ['#575b80', 8, 30],
-    grade: {tint: [1.05, 0.98, 0.92] as [number, number, number], vignette: 0.68, exposure: 0.43, contrast: 1.12, saturation: 1.5},
+    grade: {tint: [0.97, 0.97, 1.05] as [number, number, number], vignette: 0.68, exposure: 0.43, contrast: 1.12, saturation: 1.1},
     light: {rim: 0.5, shade: '#14143a', shadeAmt: 0.3, lightDir: -1},
     tint: '#eceeff',
   },
@@ -591,7 +592,7 @@ export const ENVS = {
   },
   bagno_nico: {
     C: BagnoNico, bg: '#3a4258', fog: ['#444c64', 6, 22],
-    grade: {tint: [0.98, 0.99, 1.03] as [number, number, number], vignette: 0.7, exposure: 0.55, contrast: 1.1, saturation: 1.9},
+    grade: {tint: [0.98, 0.99, 1.03] as [number, number, number], vignette: 0.7, exposure: 0.55, contrast: 1.1, saturation: 1.2},
     light: {rim: 0.4, shade: '#10162e', shadeAmt: 0.3, lightDir: 1},
     tint: '#e6efff',
   },
@@ -600,6 +601,19 @@ export const ENVS = {
     grade: {tint: [1.02, 0.97, 1.02] as [number, number, number], vignette: 0.72, exposure: 0.74, contrast: 1.1, saturation: 0.8, bloom: 0.5},
     light: {rim: 0.6, shade: '#1a1238', shadeAmt: 0.32, lightDir: 1},
     tint: '#ffe4c8',
+  },
+  /* v19: insert table (top-down objects) + the whole-school stadium */
+  insert_desk: {
+    C: InsertDesk, bg: '#1c1c34', fog: ['#1c1c34', 3, 9],
+    grade: {tint: [0.97, 0.97, 1.04] as [number, number, number], vignette: 0.7, exposure: 0.95, contrast: 1.1, saturation: 0.95, bloom: 0.6},
+    light: {rim: 0.3, shade: '#10122e', shadeAmt: 0.3, lightDir: 1},
+    tint: '#e6e8ff',
+  },
+  stadio: {
+    C: StadioSet, bg: '#1a1c3c', fog: ['#1f2246', 20, 60],
+    grade: {tint: [0.97, 0.97, 1.05] as [number, number, number], vignette: 0.7, exposure: 1.0, contrast: 1.08, saturation: 0.9, bloom: 0.8},
+    light: {rim: 0.3, shade: '#10122e', shadeAmt: 0.3, lightDir: 1},
+    tint: '#e6e8ff',
   },
 } satisfies Record<string, EnvDef>;
 export type EnvName = keyof typeof ENVS;

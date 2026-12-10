@@ -353,13 +353,14 @@ export function act(look: string, inp: ActingInput, dur: number, seed: number, r
   const tR = Math.max(0.2, dur - 0.9 - r() * 0.3);
   if (reaction === 'nod') for (let k = 0; k < 2; k++) { ly.push([tR + k * 0.34, 0.55], [tR + k * 0.34 + 0.15, 0.05]); }
   if (reaction === 'shake') for (let k = 0; k < 3; k++) { lx.push([tR + k * 0.26, base + 0.35], [tR + k * 0.26 + 0.13, base - 0.35]); }
+  if (q && dur > 1.2 && reaction !== 'tilt') tilt.push(...SMOOTH(0.35, 0, 0.1 * side, 0.3)); // v19 P1-7: questions tilt the head 3-8 deg toward the partner
   if (reaction === 'tilt') { tilt.push(...SMOOTH(tR, 0, 0.12 * side, 0.25), ...SMOOTH(Math.min(dur - 0.3, tR + 1.2), 0.12 * side, 0, 0.3)); }
   if (reaction === 'gasp') faceKeys.push([tR, 'surprise']);
 
   /* --- gestures (arms): meaning + emotion + personality; same gesture twice in a row is penalised --- */
   const arms: Array<[number, Arms]> = [[0, 'rest']];
   let g: Arms | undefined = inp.gesture;
-  if (!g && (inp.speaking || role === 0) && r() < Math.min(1, p.gestureRate * (o.boost ?? 1)) * (inp.speaking ? 1.5 : 0.6) && dur > 1.4) {
+  if (!g && (inp.speaking || role === 0) && (inp.speaking ? dur > 0.9 : r() < Math.min(1, p.gestureRate * (o.boost ?? 1)) * 0.6 && dur > 1.4)) { // v19 P1-7: EVERY speaking beat gets a gesture (was a coin flip; audit: statues)
     const w: Partial<Record<Arms, number>> = {hold: 0.6, hip: 0.4, cross: 0.4};
     if (DIGIT.test(text)) w.point = 2.6;
     if (SELF.test(text)) w.hold = 1.8;

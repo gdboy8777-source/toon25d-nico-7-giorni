@@ -74,6 +74,8 @@ export function splitBeats(beats: Beat[], maxShot = 5): Beat[] {
         gaze: p % 2 ? 'partner' : undefined,
         orb: bump(b.orb), orb2: bump(b.orb2),
         insert: b.insert,
+        // v19: split pieces keep the beat's move but never repeat its camera variant
+        motion: b.motion, cv: b.cv ? (['low', 'std', 'high', 'ots', 'locked', 'xcu'] as const)[(baseSeed + p) % 6] : undefined,
         side: p % 2 ? ((b.side ?? 1) * -1 as 1 | -1) : b.side,
         seed: baseSeed + p * 13,
       });

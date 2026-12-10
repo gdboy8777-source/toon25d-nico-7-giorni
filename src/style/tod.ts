@@ -13,9 +13,10 @@ export function applyTod(tod: Tod | undefined, g: Grade, l: LightFx): {grade: Gr
   if (!tod || tod === 'dusk') return {grade: g, light: l};
   if (tod === 'day') {
     return {
-      grade: {...g, exposure: g.exposure * 1.5, tint: mul(g.tint, [1.03, 1.01, 0.96]), lift: [0.03, 0.028, 0.026], vignette: g.vignette * 0.62, bloom: g.bloom * 0.45,
-        saturation: g.saturation * 0.78, contrast: g.contrast * 0.96, grain: g.grain * 0.8},
-      light: {...l, rim: l.rim * 0.5, shade: '#5b4f7e', shadeAmt: l.shadeAmt * 0.55, tint: '#fff4de'},
+      // v19: day = the same cold palette lifted ~15 % (was exposure x1.5 + warm tint = "school cartoon"), saturation x0.8
+      grade: {...g, exposure: g.exposure * 1.15, tint: g.tint, lift: [0.026, 0.026, 0.034], vignette: g.vignette * 0.8, bloom: g.bloom * 0.6,
+        saturation: g.saturation * 0.8, contrast: g.contrast * 0.96, grain: g.grain * 0.8},
+      light: {...l, rim: l.rim * 0.5, shade: '#5b4f7e', shadeAmt: l.shadeAmt * 0.55, tint: '#eef0ff'},
     };
   }
   if (tod === 'golden') {

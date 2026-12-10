@@ -61,7 +61,12 @@ export interface Beat {
   title?: {words: string[]; hi?: number[]};
   /** burned-in caption (the reference has NONE; use for Bangla/English subtitles only if you want them) */
   caption?: string;
-  insert?: {kind: 'notebook'; lines: string[]};
+  insert?: {kind: InsertKind; lines: string[]; /** hand pose for hand-held inserts */ pose?: HandPose};
+  /** v19 camera: variant of the close-up recipe (std = the old 3.1 m/27° lens) and the move (hold = locked, handheld <= 0.08) */
+  /** v19: number of instanced billboards in the 'stadio' (whole-school) shot */
+  stadium?: number;
+  cv?: CamVariant;
+  motion?: Motion;
   /** hard cut is the default (reference); use 'whip' only for scene transitions */
   transition?: 'cut' | 'whip';
   /** v6: 'push' forces the classic slow push-in; default = deterministic mix (push / pull / truck / rise / dutch drift) */
@@ -83,6 +88,12 @@ export interface Beat {
   seed?: number;
 }
 
+export type CamVariant = 'std' | 'low' | 'high' | 'ots' | 'profile' | 'xcu' | 'locked' | 'pullout' | 'dutch';
+export const CAM_VARIANTS: CamVariant[] = ['std', 'low', 'high', 'ots', 'profile', 'xcu', 'locked', 'pullout', 'dutch'];
+export type Motion = 'hold' | 'push' | 'pull' | 'drift';
+/** v19 P0-4: object inserts rendered in 3D (src/style/envs/inserts.tsx) */
+export type InsertKind = 'notebook' | 'phone' | 'writing' | 'watch' | 'case' | 'board' | 'window';
+export type HandPose = 'hold' | 'point' | 'fist' | 'open' | 'relax';
 export interface Storyboard {
   title: string;
   /** channel id in channels/*.json (default 'night-toon'); sets language, numerals, letterbox and the lint/palette thresholds */

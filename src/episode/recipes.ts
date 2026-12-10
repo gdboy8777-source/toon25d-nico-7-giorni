@@ -171,6 +171,21 @@ function moveVariant(cam: CamSpec, i: number, seed: number, dur: number): CamSpe
   }
 }
 
+/**
+ * v19 P0-3: the four moves of the reference film. `hold` = locked-off (handheld <= 0.08: breathing only), the others are cubic in-out
+ * with a 0.3 s lead-in (the operator needs a moment to start) so a push is bell-shaped instead of "fastest at frame 0".
+ */
+export function motionCam(cam: CamSpec, m: NonNullable<Beat['motion']>, dur: number, side: 1 | -1): CamSpec {
+  if (cam.orbit) return cam;
+  const a = cam.a, k = Math.min(1.25, dur / 4), lead = Math.min(0.3, dur * 0.2);
+  if (m === 'hold') return {...cam, b: undefined, ease: 'inOut', handheld: Math.min(cam.handheld ?? 0, 0.08)};
+  const hh = Math.min(cam.handheld ?? 0.25, 0.25);
+  if (m === 'push') return {...cam, b: pushed(a, 0.5 * k), ease: 'inOut', lead, handheld: hh};
+  if (m === 'pull') return {...cam, b: pushed(a, -0.5 * k), ease: 'inOut', lead, handheld: hh};
+  const f: V3 = [a.look[0] - a.pos[0], 0, a.look[2] - a.pos[2]], n = Math.hypot(...f) || 1, right: V3 = [-f[2] / n, 0, f[0] / n], d = 0.4 * k * side; // drift = slow truck
+  return {...cam, ease: 'inOut', lead, handheld: hh, b: {...a, pos: [a.pos[0] + right[0] * d, a.pos[1], a.pos[2] + right[2] * d], look: [a.look[0] + right[0] * d * 0.8, a.look[1], a.look[2] + right[2] * d * 0.8]}};
+}
+
 /** move camera key `d` metres along its viewing direction (a push-in) */
 function pushed(k: CamKey, d: number): CamKey {
   const v: V3 = [k.look[0] - k.pos[0], k.look[1] - k.pos[1], k.look[2] - k.pos[2]];
@@ -308,7 +323,7 @@ export function compileBeat(b: Beat, i: number, ctx: CompileCtx = {}): CompiledS
   const shot = shot0.actors ? {...shot0, actors: declump(seatOnBenches(String(b.env), clearFront(String(b.framing), shot0.actors)))} : shot0;
   const seed = b.seed ?? 100 + i * 7;
   const walks = (shot.actors ?? []).some((a) => a.walk); // walking shots keep the authored push (the walkers define the move)
-  const cam = walks || b.cam === 'push' ? shot.cam : moveVariant(shot.cam, i, seed, shot.dur);
+  const cam = walks || b.cam === 'push' ? shot.cam : b.motion ? motionCam(shot.cam, b.motion, shot.dur, (b.side ?? (i % 2 ? 1 : -1)) as 1 | -1) : moveVariant(shot.cam, i, seed, shot.dur);
   return {...shot, cam: {...cam, seed}};
 }
 

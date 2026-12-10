@@ -165,9 +165,10 @@ export const Actor: React.FC<ActorSpec> = (a) => {
   // v6 weight shift: standing people rock slowly from foot to foot (rotation about the FEET + a small slide). Period 5-9 s per person,
   // amplitude <1.2 deg; zero while walking. Before, a standing actor was frozen except for a 3 px breathing bob.
   const swayPh = (seed % 17) * 0.7;
-  const shiftK = pose.walking ? 0 : Math.sin(st.t * (0.7 + (seed % 5) * 0.06) + swayPh);
-  const shiftRot = shiftK * 0.016;
-  const shiftX = shiftK * 0.018 * sc;
+  // v19 P1-7: weight shift every 1.5-3 s (period = 2*pi/w, w 2.1-3.3 rad/s), dx +-0.02 m, torso rz +-0.02 rad
+  const shiftK = pose.walking ? 0 : Math.sin(st.t * (2.1 + (seed % 5) * 0.3) + swayPh);
+  const shiftRot = shiftK * 0.02;
+  const shiftX = shiftK * 0.02 * sc;
 
   // v8 whole-body emotion motion (hop + squash/stretch on surprise, shiver when scared, sob, laugh jiggle, angry tremble, slump when tired)
   const em = pose.walking ? {dy: 0, rz: 0, sx: 1, sy: 1, dx: 0} : emoMotion(faceK.value, faceK.since, st.t, seed);

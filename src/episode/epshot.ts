@@ -3,13 +3,15 @@ import type {CamKey} from '../style/camera';
 import type {Beat} from './types';
 import {rng, K} from '../style/util';
 import type {Face} from '../style/characterCanvas';
+import React from 'react';
+import {Stadium} from '../style/envs/inserts';
 
 /**
  * Shot compiler for the five episode sets (liceo_aula, liceo_corridor, camera_nico, bagno_nico, casa_matteo_party).
  * Everything is authored RELATIVE to the subject's anchor and the view direction, so one grammar (close / ots / two / wide)
  * works in every room, the camera never leaves the room (bounds clamp) and a reverse angle is just `rev: true`.
  */
-export const EP_ENVS = new Set(['liceo_aula', 'liceo_corridor', 'camera_nico', 'bagno_nico', 'casa_matteo_party']);
+export const EP_ENVS = new Set(['liceo_aula', 'liceo_corridor', 'camera_nico', 'bagno_nico', 'casa_matteo_party', 'stadio']);
 export const TEEN_POOL = ['itRagazzo', 'itRagazza', 'itStudentessa', 'itNerd', 'itRagazzaOcchiali', 'itChitarrista', 'itTifoso', 'bobGirl', 'swoopBoy', 'glassesKid', 'blueBoy', 'greenKid', 'blondeGirl', 'bunGirl', 'longGirl', 'spikyBoy', 'bnSchoolBoy'];
 
 type P2 = [number, number];
@@ -46,7 +48,25 @@ const ENV: Record<string, Env> = {
     seats: [[-3.9, -4.72], [-1.7, -4.72]],
     groups: [[3.0, -3.3], [-4.2, -2.8], [1.4, -0.4], [4.2, -0.6]],
   },
+  stadio: {
+    sit: [0, -1], stand: [0, -1], ySit: -0.4, bounds: {x: [-6, 6], z: [-6, 8]},
+    wide: {pos: [0, 4.2, 9], look: [0, 3.2, -14], fov: 50},
+  },
 };
+
+/** v19 P0-2: free standing areas (x0,x1,z0,z1) where extras may stand without sitting inside desks / furniture */
+const FREE: Record<string, Array<[number, number, number, number]>> = {
+  liceo_aula: [[-1.25, -0.15, -5.9, 4.4], [2.45, 2.95, -5.9, 4.4], [-4.4, 4.4, -5.9, -4.15], [-4.4, 4.4, 2.0, 4.4], [4.1, 4.6, -5, 4], [-4.6, -3.9, -5, 4]],
+  liceo_corridor: [[-2.1, 2.1, -10.5, 3.2]],
+  casa_matteo_party: [[-4.6, 4.6, -5.2, 4.8]],
+};
+/** heads wanted per framing (visible ones are guaranteed by sampling inside the camera cone) */
+const CROWD_N: Record<string, Record<string, number>> = {
+  liceo_aula: {wide: 34, two: 14, ots: 10, close: 8},
+  liceo_corridor: {wide: 18, two: 12, ots: 8, close: 6},
+  casa_matteo_party: {wide: 46, two: 24, ots: 14, close: 10},
+};
+export const crowdTarget = (env: string, framing: string) => CROWD_N[env]?.[framing] ?? 0;
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
@@ -119,6 +139,60 @@ export function epShot(c: EpCtx): any {
   const crowd = b.env === 'casa_matteo_party' ? 3 : b.env === 'liceo_aula' ? 5 : 0;
   const grp = b.env === 'casa_matteo_party' ? 3 : b.env === 'liceo_corridor' ? 3 : b.env === 'liceo_aula' ? 1 : 0;
 
+  /* v19 P0-2: dense crowd. Extras are sampled INSIDE the camera cone (so every one is a visible head), in 3 depth bands (near 1.8-4.5 m,
+     mid 4.5-8 m, far 8-16 m) -> the shot's DOF turns the far bands into bokeh. Cheap sprites (res 0.3). Corridor: a third of them walk, both ways. */
+  const fillCrowd = (cam: CamKey, n: number, keepOut: P2[]): ActorSpec[] => {
+    const rects = FREE[b.env];
+    if (b.empty || !rects || n <= 0) return [];
+    const rf = rng(seed * 17 + 3);
+    const fx = cam.look[0] - cam.pos[0], fz = cam.look[2] - cam.pos[2], fn = Math.hypot(fx, fz) || 1;
+    const F: P2 = [fx / fn, fz / fn], R: P2 = [-F[1], F[0]];
+    const tanH = Math.tan(((cam.fov ?? 35) * Math.PI) / 360) * (16 / 9) * 0.9;
+    // bands start just in front of the principal (never a giant head between lens and hero): near / mid / far
+    const dS = Math.max(2.2, ((S0[0] - cam.pos[0]) * F[0] + (S0[1] - cam.pos[1 + 1]) * F[1]) - 1.0);
+    const bands: Array<[number, number]> = [[dS, dS + 2.6], [dS + 2.6, dS + 6], [dS + 6, dS + 14]];
+    const pool = c.pool.filter((p) => !b.cast.includes(p));
+    const placed: P2[] = [];
+    const out: ActorSpec[] = [];
+    const area = rects.map((q) => (q[1] - q[0]) * (q[3] - q[2])), tot = area.reduce((x, y) => x + y, 0);
+    for (let i = 0; i < n; i++) {
+      const band = bands[i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : 2];
+      for (let k = 0, relax = 0; k < 500; k++) {
+        if (k === 250) relax = 1;
+        let u = rf() * tot, ri = 0; while (ri < rects.length - 1 && u > area[ri]) { u -= area[ri]; ri++; }
+        const q = rects[ri], x = q[0] + rf() * (q[1] - q[0]), z = q[2] + rf() * (q[3] - q[2]);
+        const dx = x - cam.pos[0], dz = z - cam.pos[2], depth = dx * F[0] + dz * F[1], lat = dx * R[0] + dz * R[1];
+        if (depth < dS * 0.9 || Math.abs(lat) > tanH * depth) continue;
+        if (!relax && (depth < band[0] || depth > band[1])) continue;
+        if (keepOut.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.0) || placed.some((p) => Math.hypot(p[0] - x, p[1] - z) < 0.5)) continue;
+        placed.push([x, z]);
+        const walker = b.env === 'liceo_corridor' && i % 3 === 0;
+        const dir = i % 2 ? 1 : -1;
+        out.push({
+          look: pool[Math.floor(rf() * pool.length)], at: [x, z], res: 0.3, seed: seed + 200 + i, scale: 0.94 + rf() * 0.14, legs: true,
+          face: BG_SEAT_FACES[Math.floor(rf() * BG_SEAT_FACES.length)], facing: (rf() - 0.5) * 0.9,
+          lookX: K([[0, (rf() - 0.5) * 0.9], [1 + rf() * 2, (rf() - 0.5) * 0.9]]),
+          ...(walker ? {walk: {to: [Math.max(q[0], Math.min(q[1], x)), Math.max(q[2], Math.min(q[3], z + dir * (1.1 + rf() * 0.5) * dur))] as P2, t0: 0, t1: dur}} : {}),
+          ...(i % 7 === 3 ? {arms: 'propUp' as const, prop: 'phone' as const} : {}),
+        } as ActorSpec);
+        break;
+      }
+    }
+    return out;
+  };
+  const NF = crowdTarget(b.env, b.framing);
+
+  /* ----- v19: the whole school (stadium-scale metaphor shot: 300+ instanced billboards) ----- */
+  if (b.env === 'stadio') {
+    const a: CamKey = {pos: [0, 3.4, 8.5], look: [0, 3.0, -14], fov: 52};
+    return {
+      ...c.base, ...c.whip,
+      cam: {a, b: c.pushed(a, c.push * 1.2), ease: 'inOut', lead: 0.3, handheld: 0.15, dof: 8, focus: [{t: 0, p: [0, 1.4, -1]}]},
+      actors: [c.subjActor([0, -1], {y: undefined, legs: true, facing: 0.15 * side, scale: 1.0})],
+      extras: React.createElement(Stadium, {count: b.stadium ?? 420, seed}),
+    };
+  }
+
   /* ----- bathroom mirror: foreground back-of-head + matched, mirrored reflection standing in the reflected room ----- */
   if (b.env === 'bagno_nico' && b.mirror) {
     const nd = Math.max(0.6, Math.min(1.2, dur / 4));
@@ -152,6 +226,7 @@ export function epShot(c: EpCtx): any {
           : c.subjActor(S1, subjX({facing: 0.4 * side})),
         ...(two ? [c.mateActor(P1, mateX({facing: -0.45 * side, ...c.lookBias(c.A1, -0.3 * side)}))] : []),
         ...bg(crowd, grp),
+        ...fillCrowd(a, NF, [S1, P1]),
         ...(b.env === 'liceo_corridor' ? c.walkers(seed + 9, 1, 'x', [-8.0], [-2.0, 2.0]) : []),
       ],
     };
@@ -168,6 +243,7 @@ export function epShot(c: EpCtx): any {
         c.mateActor(P1, {y: y2 === undefined ? undefined : y2, legs: false, lookX: 0.9 * side, scale: 1.05, back: true}),
         c.subjActor(rel(S0, 0.4 * side, 0), subjX({facing: -0.3 * side, ...c.lookBias(c.A0, -0.45 * side)})),
         ...bg(crowd, grp),
+        ...fillCrowd(a, NF, [S0, P1]),
       ],
     };
   }
@@ -184,6 +260,7 @@ export function epShot(c: EpCtx): any {
         c.subjActor(S0, subjX({facing: 0.45 * side, ...c.lookBias(c.A0, 0.4 * side)})),
         c.mateActor(P1, mateX({facing: -0.45 * side, ...c.lookBias(c.A1, -0.4 * side)})),
         ...bg(crowd, grp),
+        ...fillCrowd(a, NF, [S0, P1]),
       ],
     };
   }
@@ -191,18 +268,38 @@ export function epShot(c: EpCtx): any {
   /* ----- close (default, incl. 'insert' with a screen overlay, and single-cast 'ots'/'two') ----- */
   const cu = b.phone ? 0 : (b.screen ? 0.66 : 0.46) * side, // v18: hero no longer glued to the left/right edge (0.95/0.7 m put him at 22-28 % of the frame width); v17: with a phone overlay the hero is pushed further off-centre (head was clipped by the phone)
      lu = b.phone ? 0 : (b.screen ? 0.12 : 0.08) * side; // recorded phone video: the speaker is centred in the portrait window
-  const a: CamKey = {pos: camAt(S0, cu, b.env === 'camera_nico' ? 2.7 : b.phone ? 2.5 : 3.1, eye(y1) + 0.02), look: lookAt(S0, lu, -2, eye(y1)), fov: b.screen ? 30 : 27, roll: b.phone ? 0 : 0.02 * side};
+  /* v19 P0-3: 9 close-up variants (storyboard `cv`, assigned by scripts/assign-camera.mjs; lint forbids equal neighbours and > 25 % share).
+     Overlays (phone / screen) and walk-ins keep the standard lens: their composition is fixed by the UI. */
+  const cv = b.walk || ((b.phone || b.screen) && ['ots', 'profile', 'xcu'].includes(b.cv ?? 'std')) ? 'std' : b.cv ?? 'std'; // UI overlays own the horizontal composition
+  const dist0 = b.env === 'camera_nico' ? 2.7 : b.phone ? 2.5 : 3.1, e0 = eye(y1);
+  let camU = cu, camV = dist0, camH = e0 + 0.02, lookH = e0, fovC = b.screen ? 30 : 27, rollC = b.phone ? 0 : 0.02 * side, lookU = lu, dofC = 34;
+  let subjFacing = (two ? 0.4 : 0.28) * side, fg = false;
+  switch (cv) {
+    case 'low': camH = e0 - 0.6; lookH = e0 + 0.12; camV = dist0 - 0.3; break;                       // looking up at the hero
+    case 'high': camH = e0 + 0.7; lookH = e0 - 0.12; camV = dist0 - 0.1; rollC = 0.0; break;          // looking down
+    case 'ots': camU = -0.55 * side; lookU = 0.35 * side; camV = dist0 + 0.5; fg = true; break;        // back of a foreground head, hero off-centre
+    case 'profile': camU = 0.9 * side; lookU = -0.1 * side; camV = dist0 - 0.2; subjFacing = -0.95 * side; break; // hero turned away from the lens (max body/head yaw)
+    case 'xcu': camV = 1.55; fovC = 22; camH = e0 + 0.04; lookH = e0 + 0.03; dofC = 46; break;           // extreme close-up (eyes / brow)
+    case 'dutch': rollC = 0.11 * side; break;
+    case 'pullout': camV = dist0 - 0.5; break;                                                          // starts tight (the pull itself = motion 'pull')
+    default: break;                                                                                     // 'std' and 'locked' share the classic lens
+  }
+  const a: CamKey = {pos: camAt(S0, camU, camV, camH), look: lookAt(S0, lookU, -2, lookH), fov: fovC, roll: rollC};
   const enterC = !!b.walk && dur >= 1.6;
   const mate: ActorSpec[] = two ? [c.mateActor(b.at2 ?? rel(S0, -1.5 * side, -1.5), mateX({legs: true, y: undefined, facing: 0.4 * side, ...c.lookBias(c.A1, 0.3 * side)}))] : [];
+  // single-cast 'ots' variant: a pool extra stands in the foreground with his/her back to the lens (head kept inside the frame: u = -0.9 m, not at the edge)
+  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -0.95 * side, 1.9), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.04, seed: seed + 77}] : [];
   return {
     ...c.base, ...c.whip,
-    cam: {a, b: c.pushed(a, c.push), handheld: 0.5, dof: 34, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
+    cam: {a, b: c.pushed(a, c.push), handheld: 0.5, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
     actors: [
       enterC
         ? c.subjActor(rel(S0, -2.4 * side, 0.3), subjX({legs: true, y: undefined, walk: {to: S0, t0: 0, t1: Math.min(2.2, dur * 0.8)}, facing: 0.5 * side}))
-        : c.subjActor(S0, subjX({facing: (two ? 0.4 : 0.28) * side, ...(two ? c.lookBias(c.A0, 0.3 * side) : {})})),
+        : c.subjActor(S0, subjX({facing: subjFacing, ...(two ? c.lookBias(c.A0, 0.3 * side) : {})})),
       ...mate,
+      ...fgHead,
       ...bg(crowd, grp),
+      ...fillCrowd(a, NF, [S0, ...(two ? [rel(S0, -1.5 * side, -1.5)] : [])]),
     ],
   };
 }

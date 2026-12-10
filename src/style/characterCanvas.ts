@@ -42,6 +42,8 @@ export type Arms = 'rest' | 'wave' | 'cross' | 'hold' | 'point' | 'hip' | 'up'
   /** v8: right hand raised to hold a prop (cup, phone ...) */
   | 'propUp';
 export type Prop = 'espresso' | 'phone' | 'gelato' | 'pizza' | 'valigia' | 'umbrella' | 'map' | 'flower' | 'camera' | 'baguette' | 'cane' | 'balloon' | 'newspaper' | 'wine';
+/** v19 P1-5: 'minimal' = the reference's face language (solid eyes, 1 brow, 1 mouth stroke): no blush, no cheek contour, no under-eye bags, no nose hook */
+export const STYLE: {mode: 'minimal' | 'full'} = {mode: 'minimal'};
 export type Hair = 'curl' | 'bun' | 'long' | 'spiky' | 'hijab' | 'bob' | 'swoop' | 'shaggy' | 'crop' | 'none';
 export type Top = 'hoodie' | 'jacket' | 'cardigan' | 'shirt' | 'sweater' | 'cassock' | 'vest';
 export type Hat = 'chef' | 'cop' | 'sun' | 'beret' | 'helmet' | 'beanie' | 'gondolier' | 'carabiniere' | 'tophat';
@@ -952,11 +954,17 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       const caps = look.top === 'jacket' || look.top === 'cardigan' || look.top === 'vest' || look.top === 'cassock';
       const nb = caps ? 440 : 452;
       const ng = ctx.createLinearGradient(0, 380, 0, nb); ng.addColorStop(0, shadeCol('#bdb6dc', 1)); ng.addColorStop(0.5, '#d6d0ea'); ng.addColorStop(1, '#cfc8e6');
+      if (!caps) { // back of the collar (half ellipse behind the neck)
+        const tcb = look.topColor.startsWith('#') ? look.topColor : '#888888';
+        ctx.save(); ctx.fillStyle = shadeCol(tcb, 0.7); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(HX, nb - 8, 58, 26, 0, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
       shape(ctx, polyPts([[301, 380], [339, 380], [350, nb - 6], [352, nb], [288, nb], [290, nb - 6]], 2), ng, sd + 50, bt, 7, 1);
       ctx.save(); ctx.fillStyle = 'rgba(70,50,130,0.30)'; ctx.beginPath(); ctx.ellipse(HX, 418, 24, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       if (!caps) {
         const tc2 = look.topColor.startsWith('#') ? look.topColor : '#888888';
-        shape(ctx, circlePts(HX, nb - 6, 66, 21, 26), shadeCol(tc2, look.top === 'shirt' ? 1.05 : 0.8), sd + 54, bt, 7, 1);
+        // v19 P1-6: no closed outlined ring under the chin. Collar = front V (the neck shows through the V) + the back of the collar peeking over the shoulders
+        const cc = shadeCol(tc2, look.top === 'shirt' ? 1.05 : 0.8);
+        shape(ctx, polyPts([[HX - 70, nb - 2], [HX - 44, nb - 14], [HX - 16, nb - 12], [HX, nb + 14], [HX + 16, nb - 12], [HX + 44, nb - 14], [HX + 70, nb - 2], [HX + 66, nb + 20], [HX, nb + 26], [HX - 66, nb + 20]], 3), cc, sd + 54, bt, 7, 1);
         if (look.top === 'sweater') { ctx.save(); ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 3; for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(HX + k * 24, nb - 22); ctx.lineTo(HX + k * 26, nb + 8); ctx.stroke(); } ctx.restore(); }
       }
     }
@@ -969,14 +977,14 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     g.addColorStop(0.55, skin);
     g.addColorStop(1, '#c9c3e2');
     shape(ctx, eggPts(HX, HY, HR, 48, look.jaw ?? 0), g, sd + 53, bt, 10, 2.4);
-    if ((look.jaw ?? 0) > 0.4 && !s.back) { // v18 cheekbone + jawline contour (soft violet, inside the ink line): the structure of a model's face
+    if ((look.jaw ?? 0) > 0.4 && !s.back && STYLE.mode !== 'minimal') { // v18 cheekbone + jawline contour (soft violet, inside the ink line): the structure of a model's face
       ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(88,64,150,0.20)'; ctx.lineWidth = 14;
       [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * (HR - 30), HY + 18); ctx.quadraticCurveTo(HX + sg * (HR - 46), HY + 96, HX + sg * 44, HY + HR + 8); ctx.stroke(); });
       ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 10; // cheekbone highlight
       [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * 100, HY + 6); ctx.quadraticCurveTo(HX + sg * 78, HY + 20, HX + sg * 64, HY + 22); ctx.stroke(); });
       ctx.restore();
     }
-    if (look.puffy && !s.back) { // v18 'average' read: soft under-eye bags
+    if (look.puffy && !s.back && STYLE.mode !== 'minimal') { // v18 'average' read: soft under-eye bags
       ctx.save(); ctx.strokeStyle = 'rgba(110,84,150,0.26)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
       [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * 30, HY + 34); ctx.quadraticCurveTo(HX + sg * 54, HY + 46, HX + sg * 80, HY + 34); ctx.stroke(); });
       ctx.restore();
@@ -1236,7 +1244,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const blink = s.blink !== undefined ? clamp(s.blink) : bp < 5 ? Math.abs(bp - 2.5) / 2.5 : 1;
     const lid = ex.lid * blink;
     const flush = ex.flush ?? 0;
-    if (look.blush || flush > 0.02) {
+    if (STYLE.mode === 'minimal' ? flush > 0.5 : (look.blush || flush > 0.02)) {
       ctx.fillStyle = `rgba(255,110,145,${(look.blush ? 0.42 : 0.12) + flush * 0.34})`;
       [[-92, 44], [92, 44]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 24 + flush * 6, 14 + flush * 3, 0, 0, Math.PI * 2); ctx.fill(); });
       if (flush > 0.5) { // comic hatch lines on the cheeks
@@ -1413,7 +1421,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     }
     // v7 nose nub: appears only once the head turns (front view stays nose-less like the film, 3/4 and profile gain a bridge)
     const nz = clamp((Math.abs(lk) - 0.45) / 0.5);
-    if (nz > 0.02) {
+    if (nz > 0.02 && STYLE.mode !== 'minimal') {
       const sg = Math.sign(lk) || 1;
       ctx.save(); ctx.globalAlpha = nz; ctx.strokeStyle = INK; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(sg * 3, 20); ctx.quadraticCurveTo(sg * (12 + nz * 9), 36, sg * 4, 46); ctx.stroke(); ctx.restore();

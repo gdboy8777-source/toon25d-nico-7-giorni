@@ -4,6 +4,7 @@ import {Stage, ShotSpec} from '../style/Stage';
 import {AgeStamp, Caption, NotebookInsert, SourceTag, Title} from '../style/Overlays';
 import {compileEpisode} from './recipes';
 import {PhoneScreen, PhoneVideoFrame} from './screens';
+import {InsertObject, INSERT_TOPDOWN} from '../style/envs/inserts';
 import {splitBeats} from './split';
 import {Sfx, audioMix} from './sfx';
 import {resolveOrbs, validateStoryboard} from './validate';
@@ -23,6 +24,22 @@ export function timeline(sb: Storyboard, fps = epFps(sb)) {
   const frames = bs.map((b) => Math.round((b.start - t0) * fps));
   const end = Math.round(((bs[bs.length - 1]?.end ?? 0) - t0) * fps);
   return {from: frames, dur: frames.map((f, i) => (i + 1 < frames.length ? frames[i + 1] : end) - f), total: end};
+}
+
+/** v19 P0-4: an insert is an OBJECT in a 3-D world (hands + phone / notebook / watch / case / board / window), shot top-down or frontal, mostly locked-off. */
+function insertShot(b: Beat, dur: number, bar: number, overlay: React.ReactNode): ShotSpec {
+  const ins = b.insert!, top = INSERT_TOPDOWN.includes(ins.kind);
+  const a = top ? {pos: [0.0, 0.72, 0.1] as [number, number, number], look: [0, 0.02, 0] as [number, number, number], fov: 34}
+    : {pos: [0, 0.52, 1.25] as [number, number, number], look: [0, 0.5, -0.4] as [number, number, number], fov: 34};
+  const hold = b.motion === 'hold';
+  const f = top ? [0, -0.1, -0.011] : [0, 0, 0.1];
+  void f;
+  const bK = hold ? undefined : {...a, pos: [a.pos[0], a.pos[1] - (top ? 0.1 : 0.0), a.pos[2] - (top ? 0.0 : 0.25)] as [number, number, number]};
+  return {
+    env: 'insert_desk' as ShotSpec['env'], dur, bar, tod: b.tod === 'day' ? undefined : b.tod,
+    cam: {a, b: bK, ease: 'inOut', lead: 0.3, handheld: hold ? 0.05 : 0.15, dof: top ? 10 : 6, focus: [{t: 0, p: top ? [0, 0.03, 0] : [0, 0.5, -0.4]}], seed: b.seed},
+    extras: <InsertObject kind={ins.kind} lines={ins.lines} pose={ins.pose} />, overlay,
+  } as ShotSpec;
 }
 
 function overlayFor(b: Beat, ch: Channel, captions: boolean, idx: number): React.ReactNode {
@@ -57,7 +74,7 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
         return (
           <Sequence key={i} from={tl.from[i]} durationInFrames={d}>
             {b.framing === 'insert' && b.insert ? (
-              <NotebookInsert lines={b.insert.lines} dur={d / fps} bar={ch.letterbox} overlay={overlayFor(b, ch, captions, i)} />
+              <Stage shot={insertShot(b, d / fps, ch.letterbox, overlayFor(b, ch, captions, i))} />
             ) : (
               <Stage shot={{...shots[i], tod: b.tod, dur: d / fps, bar: ch.letterbox, numerals: ch.numerals, overlay: overlayFor(b, ch, captions, i)} as ShotSpec} />
             )}

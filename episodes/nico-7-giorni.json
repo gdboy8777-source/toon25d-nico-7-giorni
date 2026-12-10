@@ -22,7 +22,8 @@
    "emo": "tired",
    "tod": "night",
    "hold": true,
-   "seed": 1000
+   "seed": 1000,
+   "motion": "hold"
   },
   {
    "start": 4.36,
@@ -42,7 +43,9 @@
    "gaze": "away",
    "tod": "night",
    "hold": true,
-   "seed": 1013
+   "seed": 1013,
+   "cv": "profile",
+   "motion": "hold"
   },
   {
    "start": 12.3,
@@ -69,14 +72,16 @@
      "Ti ha inviato un video"
     ]
    },
-   "seed": 1026
+   "seed": 1026,
+   "cv": "dutch",
+   "motion": "drift"
   },
   {
    "start": 15.88,
    "end": 19.74,
    "text": "È Sofia. La ragazza più popolare del liceo.",
    "env": "casa_matteo_party",
-   "framing": "two",
+   "framing": "insert",
    "cast": [
     "sofia",
     "amicaA"
@@ -95,7 +100,17 @@
    "emo": "happy",
    "emo2": "laugh",
    "tod": "night",
-   "seed": 1039
+   "seed": 1039,
+   "insert": {
+    "kind": "phone",
+    "lines": [
+     "È Sofia. La ragazza",
+     "più popolare del liceo",
+     "ok"
+    ],
+    "pose": "hold"
+   },
+   "motion": "hold"
   },
   {
    "start": 19.74,
@@ -122,7 +137,8 @@
    "emo2": "laugh",
    "tod": "night",
    "phone": "video",
-   "seed": 1052
+   "seed": 1052,
+   "motion": "push"
   },
   {
    "start": 23.32,
@@ -150,7 +166,8 @@
    "speaker": 0,
    "tod": "night",
    "phone": "video",
-   "seed": 1065
+   "seed": 1065,
+   "motion": "push"
   },
   {
    "start": 27.09,
@@ -178,7 +195,8 @@
    "speaker": 0,
    "tod": "night",
    "phone": "video",
-   "seed": 1078
+   "seed": 1078,
+   "motion": "push"
   },
   {
    "start": 29.78,
@@ -198,7 +216,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 1091
+   "seed": 1091,
+   "cv": "std",
+   "motion": "pull"
   },
   {
    "start": 31.64,
@@ -227,7 +247,9 @@
      "Povero ragazzo"
     ]
    },
-   "seed": 1104
+   "seed": 1104,
+   "cv": "dutch",
+   "motion": "drift"
   },
   {
    "start": 35.28,
@@ -247,7 +269,9 @@
    "gaze": "camera",
    "tod": "night",
    "hold": true,
-   "seed": 1117
+   "seed": 1117,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 40.41,
@@ -266,14 +290,16 @@
    "emo": "tired",
    "gaze": "away",
    "tod": "night",
-   "seed": 1130
+   "seed": 1130,
+   "cv": "high",
+   "motion": "push"
   },
   {
    "start": 44.88,
    "end": 47.78,
    "text": "Quando eri ancora praticamente invisibile.",
    "env": "liceo_aula",
-   "framing": "wide",
+   "framing": "insert",
    "cast": [
     "nicoBefore"
    ],
@@ -285,7 +311,16 @@
    "emo": "bored",
    "tod": "day",
    "transition": "whip",
-   "seed": 1143
+   "seed": 1143,
+   "insert": {
+    "kind": "writing",
+    "lines": [
+     "Quando eri ancora praticamente",
+     "invisibile"
+    ],
+    "pose": "point"
+   },
+   "motion": "push"
   },
   {
    "start": 47.78,
@@ -305,7 +340,9 @@
    "gaze": "away",
    "tod": "day",
    "yaw": -0.5,
-   "seed": 1156
+   "seed": 1156,
+   "cv": "dutch",
+   "motion": "push"
   },
   {
    "start": 50.13,
@@ -325,7 +362,9 @@
    "gaze": "away",
    "tod": "day",
    "yaw": -0.35,
-   "seed": 1169
+   "seed": 1169,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 53.3,
@@ -344,7 +383,9 @@
    "emo": "deadpan",
    "gaze": "camera",
    "tod": "day",
-   "seed": 1182
+   "seed": 1182,
+   "cv": "ots",
+   "motion": "push"
   },
   {
    "start": 57.62,
@@ -362,7 +403,8 @@
    "pose": "sit",
    "emo": "bored",
    "tod": "day",
-   "seed": 1195
+   "seed": 1195,
+   "motion": "hold"
   },
   {
    "start": 61.92,
@@ -388,7 +430,8 @@
    "emo": "sad",
    "gaze": "down",
    "tod": "day",
-   "seed": 1208
+   "seed": 1208,
+   "motion": "push"
   },
   {
    "start": 67.3,
@@ -414,14 +457,15 @@
    "emo": "neutral",
    "emo2": "happy",
    "tod": "day",
-   "seed": 1221
+   "seed": 1221,
+   "motion": "drift"
   },
   {
    "start": 70.94,
    "end": 74.4,
    "text": "I ragazzi ti cercano quando hanno bisogno di una mano con qualcosa.",
    "env": "liceo_aula",
-   "framing": "two",
+   "framing": "insert",
    "cast": [
     "nicoBefore",
     "itRagazzo"
@@ -440,7 +484,17 @@
    "emo": "shy",
    "emo2": "happy",
    "tod": "day",
-   "seed": 1234
+   "seed": 1234,
+   "insert": {
+    "kind": "watch",
+    "lines": [
+     "I ragazzi ti cercano",
+     "quando hanno bisogno di",
+     "una mano con qualcosa"
+    ],
+    "pose": "hold"
+   },
+   "motion": "hold"
   },
   {
    "start": 74.4,
@@ -468,7 +522,9 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 1247
+   "seed": 1247,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 76.44,
@@ -486,7 +542,9 @@
    "emo": "shy",
    "gaze": "partner",
    "tod": "day",
-   "seed": 1260
+   "seed": 1260,
+   "cv": "ots",
+   "motion": "pull"
   },
   {
    "start": 79.22,
@@ -513,7 +571,8 @@
    "emo2": "laugh",
    "tod": "day",
    "walk": true,
-   "seed": 1273
+   "seed": 1273,
+   "motion": "push"
   },
   {
    "start": 84.42,
@@ -545,7 +604,9 @@
      }
     ]
    },
-   "seed": 1286
+   "seed": 1286,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 87.12,
@@ -580,7 +641,9 @@
      }
     ]
    },
-   "seed": 1299
+   "seed": 1299,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 89.42,
@@ -600,7 +663,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 1312
+   "seed": 1312,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 91.48,
@@ -620,7 +685,8 @@
    "tod": "night",
    "transition": "whip",
    "hold": true,
-   "seed": 1325
+   "seed": 1325,
+   "motion": "pull"
   },
   {
    "start": 96.52,
@@ -640,14 +706,16 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 1338
+   "seed": 1338,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 99.68,
    "end": 103.88,
    "text": "Vuoi diventare la persona più attraente della tua scuola?",
    "env": "camera_nico",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoBefore"
    ],
@@ -659,14 +727,17 @@
    "emo": "confused",
    "gaze": "down",
    "tod": "night",
-   "hold": true,
-   "screen": {
-    "kind": "ad",
+   "seed": 1351,
+   "insert": {
+    "kind": "notebook",
     "lines": [
-     "Vuoi diventare la persona più attraente della tua scuola?"
-    ]
+     "Vuoi diventare la persona",
+     "più attraente della tua",
+     "scuola"
+    ],
+    "pose": "relax"
    },
-   "seed": 1351
+   "motion": "push"
   },
   {
    "start": 103.88,
@@ -693,7 +764,9 @@
      "PROVA GRATUITA — 7 GIORNI"
     ]
    },
-   "seed": 1364
+   "seed": 1364,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 108.48,
@@ -713,7 +786,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 1377
+   "seed": 1377,
+   "cv": "profile",
+   "motion": "drift"
   },
   {
    "start": 110.75,
@@ -733,7 +808,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 1390
+   "seed": 1390,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 113.24,
@@ -753,7 +830,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 1403
+   "seed": 1403,
+   "cv": "ots",
+   "motion": "pull"
   },
   {
    "start": 115.16,
@@ -780,7 +859,9 @@
      "PROVA GRATUITA — 7 GIORNI"
     ]
    },
-   "seed": 1416
+   "seed": 1416,
+   "cv": "low",
+   "motion": "drift"
   },
   {
    "start": 119.79,
@@ -806,7 +887,9 @@
      "Carica una foto…"
     ]
    },
-   "seed": 1429
+   "seed": 1429,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 122.74,
@@ -832,7 +915,9 @@
      "Analisi del viso…"
     ]
    },
-   "seed": 1442
+   "seed": 1442,
+   "cv": "low",
+   "motion": "pull"
   },
   {
    "start": 125.09,
@@ -852,7 +937,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 1455
+   "seed": 1455,
+   "cv": "profile",
+   "motion": "hold"
   },
   {
    "start": 127.15,
@@ -879,14 +966,16 @@
      "Vuoi attivare la trasformazione?"
     ]
    },
-   "seed": 1468
+   "seed": 1468,
+   "cv": "high",
+   "motion": "drift"
   },
   {
    "start": 130.06,
    "end": 133.22,
    "text": "Senza pensarci troppo, premi sì.",
    "env": "camera_nico",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoBefore"
    ],
@@ -898,14 +987,16 @@
    "emo": "smug",
    "gaze": "down",
    "tod": "night",
-   "hold": true,
-   "screen": {
-    "kind": "ask",
+   "seed": 1481,
+   "insert": {
+    "kind": "board",
     "lines": [
-     "Vuoi attivare la trasformazione?"
-    ]
+     "ATTENZIONE",
+     "seguaci / giorno"
+    ],
+    "pose": "open"
    },
-   "seed": 1481
+   "motion": "push"
   },
   {
    "start": 133.22,
@@ -931,7 +1022,9 @@
      "Trasformazione programmata. Attivazione: 00:00"
     ]
    },
-   "seed": 1494
+   "seed": 1494,
+   "cv": "dutch",
+   "motion": "push"
   },
   {
    "start": 136.13,
@@ -949,7 +1042,8 @@
    "pose": "sit",
    "emo": "sleepy",
    "tod": "night",
-   "seed": 1507
+   "seed": 1507,
+   "motion": "drift"
   },
   {
    "start": 138.25,
@@ -969,7 +1063,9 @@
    "gaze": "away",
    "tod": "night",
    "yaw": 0.2,
-   "seed": 1520
+   "seed": 1520,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 140.34,
@@ -990,7 +1086,9 @@
    "transition": "whip",
    "walk": true,
    "rev": true,
-   "seed": 1533
+   "seed": 1533,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 144.36,
@@ -1005,7 +1103,8 @@
    "emo": "sleepy",
    "tod": "day",
    "mirror": true,
-   "seed": 1546
+   "seed": 1546,
+   "motion": "hold"
   },
   {
    "start": 146.48,
@@ -1020,7 +1119,8 @@
    "emo": "surprised",
    "tod": "day",
    "mirror": true,
-   "seed": 1559
+   "seed": 1559,
+   "motion": "pull"
   },
   {
    "start": 148.51,
@@ -1036,7 +1136,8 @@
    "tod": "day",
    "mirror": true,
    "close": true,
-   "seed": 1572
+   "seed": 1572,
+   "motion": "pull"
   },
   {
    "start": 151.61,
@@ -1056,7 +1157,9 @@
    "gesture": "up",
    "tod": "day",
    "rev": true,
-   "seed": 1585
+   "seed": 1585,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 154.46,
@@ -1072,7 +1175,8 @@
    "tod": "day",
    "mirror": true,
    "close": true,
-   "seed": 1598
+   "seed": 1598,
+   "motion": "push"
   },
   {
    "start": 156.36,
@@ -1087,14 +1191,15 @@
    "emo": "confused",
    "tod": "day",
    "mirror": true,
-   "seed": 1611
+   "seed": 1611,
+   "motion": "pull"
   },
   {
    "start": 160.48,
    "end": 164.81,
    "text": "Sembri una versione di te stesso che non è mai esistita.",
    "env": "bagno_nico",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -1107,7 +1212,17 @@
    "gaze": "camera",
    "tod": "day",
    "rev": true,
-   "seed": 1624
+   "seed": 1624,
+   "insert": {
+    "kind": "window",
+    "lines": [
+     "Sembri una versione di",
+     "te stesso che non",
+     "è mai esistita"
+    ],
+    "pose": "hold"
+   },
+   "motion": "push"
   },
   {
    "start": 164.81,
@@ -1128,7 +1243,9 @@
    "tod": "day",
    "hold": true,
    "rev": true,
-   "seed": 1637
+   "seed": 1637,
+   "cv": "low",
+   "motion": "push"
   },
   {
    "start": 166.2,
@@ -1157,7 +1274,9 @@
     ],
     "to": 100
    },
-   "seed": 1650
+   "seed": 1650,
+   "cv": "dutch",
+   "motion": "push"
   },
   {
    "start": 168.43,
@@ -1186,7 +1305,9 @@
     ],
     "to": 99
    },
-   "seed": 1663
+   "seed": 1663,
+   "cv": "low",
+   "motion": "pull"
   },
   {
    "start": 170.9,
@@ -1206,7 +1327,9 @@
    "gaze": "camera",
    "tod": "day",
    "rev": true,
-   "seed": 1676
+   "seed": 1676,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 172.65,
@@ -1226,7 +1349,9 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 1689
+   "seed": 1689,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 174.6,
@@ -1245,7 +1370,8 @@
    "emo": "neutral",
    "tod": "day",
    "walk": true,
-   "seed": 1702
+   "seed": 1702,
+   "motion": "push"
   },
   {
    "start": 176.67,
@@ -1271,7 +1397,8 @@
    "emo": "surprised",
    "emo2": "awe",
    "tod": "day",
-   "seed": 1715
+   "seed": 1715,
+   "motion": "hold"
   },
   {
    "start": 180.73,
@@ -1297,7 +1424,9 @@
    "emo": "sly",
    "gaze": "partner",
    "tod": "day",
-   "seed": 1728
+   "seed": 1728,
+   "cv": "dutch",
+   "motion": "drift"
   },
   {
    "start": 182.09,
@@ -1324,7 +1453,8 @@
    "emo2": "awe",
    "speaker": 0,
    "tod": "day",
-   "seed": 1741
+   "seed": 1741,
+   "motion": "push"
   },
   {
    "start": 183.08,
@@ -1349,7 +1479,9 @@
    "side": -1,
    "emo": "surprised",
    "tod": "day",
-   "seed": 1754
+   "seed": 1754,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 184.68,
@@ -1375,7 +1507,9 @@
    "emo": "awe",
    "speaker": 0,
    "tod": "day",
-   "seed": 1767
+   "seed": 1767,
+   "cv": "profile",
+   "motion": "hold"
   },
   {
    "start": 187.01,
@@ -1395,14 +1529,15 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 1780
+   "seed": 1780,
+   "motion": "push"
   },
   {
    "start": 187.9,
    "end": 189.54,
    "text": "Il tuo amico Leo ti guarda.",
    "env": "liceo_aula",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "leo",
     "nicoAfter"
@@ -1421,7 +1556,16 @@
    "emo": "surprised",
    "gaze": "partner",
    "tod": "day",
-   "seed": 1793
+   "seed": 1793,
+   "insert": {
+    "kind": "case",
+    "lines": [
+     "Il tuo amico Leo",
+     "ti guarda"
+    ],
+    "pose": "point"
+   },
+   "motion": "push"
   },
   {
    "start": 189.54,
@@ -1449,7 +1593,8 @@
    "speaker": 0,
    "gesture": "shrug",
    "tod": "day",
-   "seed": 1806
+   "seed": 1806,
+   "motion": "hold"
   },
   {
    "start": 191.42,
@@ -1475,7 +1620,9 @@
    "emo": "confused",
    "speaker": 0,
    "tod": "day",
-   "seed": 1819
+   "seed": 1819,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 192.91,
@@ -1501,7 +1648,9 @@
    "emo": "excited",
    "speaker": 0,
    "tod": "day",
-   "seed": 1832
+   "seed": 1832,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 195.51,
@@ -1527,7 +1676,8 @@
    "emo": "happy",
    "tod": "day",
    "walk": true,
-   "seed": 1845
+   "seed": 1845,
+   "motion": "push"
   },
   {
    "start": 197.6,
@@ -1553,7 +1703,9 @@
    "emo": "happy",
    "speaker": 0,
    "tod": "day",
-   "seed": 1858
+   "seed": 1858,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 198.76,
@@ -1579,7 +1731,9 @@
    "emo": "shy",
    "gaze": "partner",
    "tod": "day",
-   "seed": 1871
+   "seed": 1871,
+   "cv": "low",
+   "motion": "push"
   },
   {
    "start": 200.22,
@@ -1605,7 +1759,9 @@
    "emo": "shy",
    "speaker": 0,
    "tod": "day",
-   "seed": 1884
+   "seed": 1884,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 201.08,
@@ -1630,7 +1786,9 @@
    "side": -1,
    "emo": "happy",
    "tod": "day",
-   "seed": 1897
+   "seed": 1897,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 202.38,
@@ -1656,7 +1814,9 @@
    "emo": "smug",
    "speaker": 0,
    "tod": "day",
-   "seed": 1910
+   "seed": 1910,
+   "cv": "std",
+   "motion": "drift"
   },
   {
    "start": 205.24,
@@ -1682,7 +1842,8 @@
    "emo": "awe",
    "gaze": "partner",
    "tod": "day",
-   "seed": 1923
+   "seed": 1923,
+   "motion": "drift"
   },
   {
    "start": 209.42,
@@ -1701,7 +1862,9 @@
    "emo": "proud",
    "gaze": "camera",
    "tod": "day",
-   "seed": 1936
+   "seed": 1936,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 212,
@@ -1721,7 +1884,8 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 1949
+   "seed": 1949,
+   "motion": "push"
   },
   {
    "start": 215.41,
@@ -1752,14 +1916,16 @@
      "Nuova richiesta: Martina"
     ]
    },
-   "seed": 1962
+   "seed": 1962,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 218.56,
    "end": 220.16,
    "text": "Una ti scrive:",
    "env": "liceo_corridor",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -1771,19 +1937,16 @@
    "emo": "confused",
    "gaze": "down",
    "tod": "day",
-   "hold": true,
-   "screen": {
-    "kind": "chat",
+   "seed": 1975,
+   "insert": {
+    "kind": "phone",
     "lines": [
-     "Giulia"
+     "Una ti scrive:",
+     "ok"
     ],
-    "items": [
-     {
-      "text": "Ciao Nico!"
-     }
-    ]
+    "pose": "hold"
    },
-   "seed": 1975
+   "motion": "hold"
   },
   {
    "start": 220.16,
@@ -1817,7 +1980,9 @@
      }
     ]
    },
-   "seed": 1988
+   "seed": 1988,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 221.44,
@@ -1851,7 +2016,9 @@
      }
     ]
    },
-   "seed": 2001
+   "seed": 2001,
+   "cv": "dutch",
+   "motion": "pull"
   },
   {
    "start": 225.51,
@@ -1877,7 +2044,8 @@
    "emo": "neutral",
    "emo2": "happy",
    "tod": "day",
-   "seed": 2014
+   "seed": 2014,
+   "motion": "hold"
   },
   {
    "start": 229.16,
@@ -1903,7 +2071,9 @@
    "emo": "happy",
    "speaker": 0,
    "tod": "day",
-   "seed": 2027
+   "seed": 2027,
+   "cv": "std",
+   "motion": "drift"
   },
   {
    "start": 231.9,
@@ -1929,7 +2099,9 @@
    "emo": "confused",
    "gaze": "partner",
    "tod": "day",
-   "seed": 2040
+   "seed": 2040,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 233.7,
@@ -1955,7 +2127,8 @@
    "emo": "surprised",
    "emo2": "happy",
    "tod": "day",
-   "seed": 2053
+   "seed": 2053,
+   "motion": "push"
   },
   {
    "start": 236.08,
@@ -1984,7 +2157,9 @@
      "Nuovi follower: +4.488"
     ]
    },
-   "seed": 2066
+   "seed": 2066,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 241.16,
@@ -2012,7 +2187,9 @@
      "sofia.r ha messo mi piace a 4 foto"
     ]
    },
-   "seed": 2079
+   "seed": 2079,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 244.01,
@@ -2032,7 +2209,9 @@
    "gaze": "down",
    "tod": "day",
    "hold": true,
-   "seed": 2092
+   "seed": 2092,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 245.35,
@@ -2063,14 +2242,16 @@
      }
     ]
    },
-   "seed": 2105
+   "seed": 2105,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 246.44,
    "end": 248.24,
    "text": "Non lo so ancora. Perché?",
    "env": "liceo_corridor",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -2082,23 +2263,16 @@
    "emo": "shy",
    "gaze": "down",
    "tod": "day",
-   "hold": true,
-   "screen": {
-    "kind": "chat",
+   "seed": 2118,
+   "insert": {
+    "kind": "writing",
     "lines": [
-     "sofia.r"
+     "Non lo so ancora.",
+     "Perché"
     ],
-    "items": [
-     {
-      "text": "Che fai sabato sera?"
-     },
-     {
-      "me": true,
-      "text": "Non lo so ancora. Perché?"
-     }
-    ]
+    "pose": "relax"
    },
-   "seed": 2118
+   "motion": "push"
   },
   {
    "start": 248.24,
@@ -2136,7 +2310,9 @@
      }
     ]
    },
-   "seed": 2131
+   "seed": 2131,
+   "cv": "low",
+   "motion": "push"
   },
   {
    "start": 251.14,
@@ -2174,7 +2350,9 @@
      }
     ]
    },
-   "seed": 2144
+   "seed": 2144,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 255.26,
@@ -2201,7 +2379,8 @@
    "emo2": "worried",
    "tod": "day",
    "transition": "whip",
-   "seed": 2157
+   "seed": 2157,
+   "motion": "drift"
   },
   {
    "start": 258.41,
@@ -2227,7 +2406,9 @@
    "emo": "neutral",
    "speaker": 0,
    "tod": "day",
-   "seed": 2170
+   "seed": 2170,
+   "cv": "ots",
+   "motion": "push"
   },
   {
    "start": 259.16,
@@ -2253,7 +2434,9 @@
    "emo": "shy",
    "speaker": 0,
    "tod": "day",
-   "seed": 2183
+   "seed": 2183,
+   "cv": "high",
+   "motion": "push"
   },
   {
    "start": 260.65,
@@ -2279,7 +2462,9 @@
    "emo": "deadpan",
    "speaker": 0,
    "tod": "day",
-   "seed": 2196
+   "seed": 2196,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 262.53,
@@ -2305,7 +2490,9 @@
    "emo": "confused",
    "speaker": 0,
    "tod": "day",
-   "seed": 2209
+   "seed": 2209,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 263.57,
@@ -2332,7 +2519,8 @@
    "speaker": 0,
    "gaze": "away",
    "tod": "day",
-   "seed": 2222
+   "seed": 2222,
+   "motion": "drift"
   },
   {
    "start": 267.64,
@@ -2358,7 +2546,9 @@
    "emo": "smug",
    "gaze": "away",
    "tod": "day",
-   "seed": 2235
+   "seed": 2235,
+   "cv": "profile",
+   "motion": "drift"
   },
   {
    "start": 269.44,
@@ -2378,14 +2568,15 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 2248
+   "seed": 2248,
+   "motion": "push"
   },
   {
    "start": 272.33,
    "end": 274.88,
    "text": "E non hai nessuna intenzione di rinunciarci.",
    "env": "liceo_corridor",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -2397,7 +2588,16 @@
    "emo": "smug",
    "gaze": "camera",
    "tod": "day",
-   "seed": 2261
+   "seed": 2261,
+   "insert": {
+    "kind": "watch",
+    "lines": [
+     "E non hai nessuna",
+     "intenzione di rinunciarci"
+    ],
+    "pose": "open"
+   },
+   "motion": "push"
   },
   {
    "start": 274.88,
@@ -2417,26 +2617,25 @@
    "tod": "night",
    "transition": "whip",
    "walk": true,
-   "seed": 2274
+   "seed": 2274,
+   "motion": "push"
   },
   {
    "start": 277.03,
    "end": 279.92,
    "text": "Ci sono praticamente tutti quelli del liceo.",
-   "env": "casa_matteo_party",
+   "env": "stadio",
    "framing": "wide",
    "cast": [
     "nicoAfter"
-   ],
-   "at": [
-    -0.5,
-    -2.2
    ],
    "pose": "stand",
    "emo": "worried",
    "gaze": "away",
    "tod": "night",
-   "seed": 2287
+   "seed": 2287,
+   "stadium": 420,
+   "motion": "hold"
   },
   {
    "start": 279.92,
@@ -2463,7 +2662,8 @@
    "emo2": "surprised",
    "tod": "night",
    "walk": true,
-   "seed": 2300
+   "seed": 2300,
+   "motion": "push"
   },
   {
    "start": 282.76,
@@ -2489,7 +2689,9 @@
    "emo": "happy",
    "speaker": 0,
    "tod": "night",
-   "seed": 2313
+   "seed": 2313,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 284.48,
@@ -2515,7 +2717,9 @@
    "emo": "smug",
    "speaker": 0,
    "tod": "night",
-   "seed": 2326
+   "seed": 2326,
+   "cv": "profile",
+   "motion": "push"
   },
   {
    "start": 287.46,
@@ -2541,7 +2745,8 @@
    "emo": "laugh",
    "emo2": "laugh",
    "tod": "night",
-   "seed": 2339
+   "seed": 2339,
+   "motion": "push"
   },
   {
    "start": 290.54,
@@ -2568,7 +2773,8 @@
    "emo2": "surprised",
    "gesture": "hold",
    "tod": "night",
-   "seed": 2352
+   "seed": 2352,
+   "motion": "push"
   },
   {
    "start": 292.9,
@@ -2594,7 +2800,9 @@
    "emo": "sly",
    "speaker": 0,
    "tod": "night",
-   "seed": 2365
+   "seed": 2365,
+   "cv": "high",
+   "motion": "push"
   },
   {
    "start": 295.76,
@@ -2620,7 +2828,9 @@
    "emo": "happy",
    "speaker": 0,
    "tod": "night",
-   "seed": 2378
+   "seed": 2378,
+   "cv": "std",
+   "motion": "drift"
   },
   {
    "start": 297.86,
@@ -2646,7 +2856,9 @@
    "emo": "neutral",
    "speaker": 0,
    "tod": "night",
-   "seed": 2391
+   "seed": 2391,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 299.56,
@@ -2672,7 +2884,9 @@
    "emo": "deadpan",
    "gaze": "away",
    "tod": "night",
-   "seed": 2404
+   "seed": 2404,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 301.71,
@@ -2698,14 +2912,16 @@
    "emo": "smug",
    "gaze": "camera",
    "tod": "night",
-   "seed": 2417
+   "seed": 2417,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 305.51,
    "end": 306.92,
    "text": "Ed è anche l'ex di Sofia.",
    "env": "casa_matteo_party",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "sofia",
     "nicoAfter"
@@ -2724,7 +2940,16 @@
    "emo": "bored",
    "gaze": "away",
    "tod": "night",
-   "seed": 2430
+   "seed": 2430,
+   "insert": {
+    "kind": "board",
+    "lines": [
+     "ATTENZIONE",
+     "seguaci / giorno"
+    ],
+    "pose": "hold"
+   },
+   "motion": "hold"
   },
   {
    "start": 306.92,
@@ -2749,7 +2974,9 @@
    "side": -1,
    "emo": "worried",
    "tod": "night",
-   "seed": 2443
+   "seed": 2443,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 308.46,
@@ -2775,7 +3002,9 @@
    "emo": "disgust",
    "speaker": 0,
    "tod": "night",
-   "seed": 2456
+   "seed": 2456,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 314.74,
@@ -2801,7 +3030,9 @@
    "emo": "confused",
    "speaker": 0,
    "tod": "night",
-   "seed": 2469
+   "seed": 2469,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 317.22,
@@ -2826,7 +3057,9 @@
    "side": -1,
    "emo": "smug",
    "tod": "night",
-   "seed": 2482
+   "seed": 2482,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 318.58,
@@ -2852,7 +3085,9 @@
    "emo": "sly",
    "speaker": 0,
    "tod": "night",
-   "seed": 2495
+   "seed": 2495,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 322.86,
@@ -2878,7 +3113,9 @@
    "emo": "worried",
    "gaze": "partner",
    "tod": "night",
-   "seed": 2508
+   "seed": 2508,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 325.8,
@@ -2904,7 +3141,9 @@
    "emo": "confused",
    "speaker": 0,
    "tod": "night",
-   "seed": 2521
+   "seed": 2521,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 328.67,
@@ -2931,7 +3170,9 @@
    "speaker": 0,
    "gesture": "shrug",
    "tod": "night",
-   "seed": 2534
+   "seed": 2534,
+   "cv": "std",
+   "motion": "drift"
   },
   {
    "start": 332.595,
@@ -2957,14 +3198,16 @@
    "emo": "worried",
    "gaze": "down",
    "tod": "night",
-   "seed": 2547
+   "seed": 2547,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 334.14,
    "end": 335.82,
    "text": "Ma guardi la sala.",
    "env": "casa_matteo_party",
-   "framing": "wide",
+   "framing": "insert",
    "cast": [
     "nicoAfter",
     "sofia"
@@ -2983,7 +3226,15 @@
    "emo": "worried",
    "gaze": "away",
    "tod": "night",
-   "seed": 2560
+   "seed": 2560,
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "Ma guardi la sala"
+    ],
+    "pose": "point"
+   },
+   "motion": "hold"
   },
   {
    "start": 335.82,
@@ -3002,7 +3253,9 @@
    "emo": "worried",
    "gaze": "camera",
    "tod": "night",
-   "seed": 2573
+   "seed": 2573,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 338.08,
@@ -3021,7 +3274,8 @@
    "emo": "smug",
    "gaze": "camera",
    "tod": "night",
-   "seed": 2586
+   "seed": 2586,
+   "motion": "hold"
   },
   {
    "start": 340.98,
@@ -3040,7 +3294,9 @@
    "emo": "deadpan",
    "gaze": "camera",
    "tod": "night",
-   "seed": 2599
+   "seed": 2599,
+   "cv": "high",
+   "motion": "pull"
   },
   {
    "start": 343.36,
@@ -3059,7 +3315,9 @@
    "emo": "proud",
    "gaze": "partner",
    "tod": "night",
-   "seed": 2612
+   "seed": 2612,
+   "cv": "ots",
+   "motion": "push"
   },
   {
    "start": 346.07,
@@ -3079,7 +3337,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 2625
+   "seed": 2625,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 348.13,
@@ -3105,7 +3365,8 @@
    "emo": "happy",
    "emo2": "happy",
    "tod": "night",
-   "seed": 2638
+   "seed": 2638,
+   "motion": "drift"
   },
   {
    "start": 350.93,
@@ -3132,7 +3393,9 @@
      "Finalmente qualcuno che mi capisce."
     ]
    },
-   "seed": 2651
+   "seed": 2651,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 354.08,
@@ -3159,7 +3422,9 @@
      "Finalmente qualcuno che mi capisce."
     ]
    },
-   "seed": 2664
+   "seed": 2664,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 357.74,
@@ -3179,7 +3444,9 @@
    "gaze": "away",
    "react": "shake",
    "tod": "night",
-   "seed": 2677
+   "seed": 2677,
+   "cv": "ots",
+   "motion": "hold"
   },
   {
    "start": 359.84,
@@ -3199,14 +3466,16 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 2690
+   "seed": 2690,
+   "cv": "dutch",
+   "motion": "pull"
   },
   {
    "start": 362.34,
    "end": 365.16,
    "text": "Tu pensi che stia sorridendo per te.",
    "env": "casa_matteo_party",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter",
     "sofia"
@@ -3225,7 +3494,17 @@
    "emo": "happy",
    "gaze": "partner",
    "tod": "night",
-   "seed": 2703
+   "seed": 2703,
+   "insert": {
+    "kind": "phone",
+    "lines": [
+     "Tu pensi che stia",
+     "sorridendo per te",
+     "ok"
+    ],
+    "pose": "hold"
+   },
+   "motion": "hold"
   },
   {
    "start": 365.16,
@@ -3245,7 +3524,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 2716
+   "seed": 2716,
+   "cv": "ots",
+   "motion": "push"
   },
   {
    "start": 366.5,
@@ -3265,7 +3546,8 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 2729
+   "seed": 2729,
+   "motion": "push"
   },
   {
    "start": 369.36,
@@ -3291,7 +3573,8 @@
    "emo": "happy",
    "emo2": "laugh",
    "tod": "day",
-   "seed": 2742
+   "seed": 2742,
+   "motion": "hold"
   },
   {
    "start": 371.61,
@@ -3310,7 +3593,9 @@
    "emo": "happy",
    "tod": "day",
    "walk": true,
-   "seed": 2755
+   "seed": 2755,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 374,
@@ -3330,7 +3615,9 @@
    "gaze": "away",
    "react": "tilt",
    "tod": "day",
-   "seed": 2768
+   "seed": 2768,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 377.32,
@@ -3357,7 +3644,8 @@
    "emo2": "smug",
    "speaker": 0,
    "tod": "day",
-   "seed": 2781
+   "seed": 2781,
+   "motion": "pull"
   },
   {
    "start": 380.44,
@@ -3382,7 +3670,9 @@
    "side": -1,
    "emo": "laugh",
    "tod": "day",
-   "seed": 2794
+   "seed": 2794,
+   "cv": "ots",
+   "motion": "hold"
   },
   {
    "start": 382.05,
@@ -3409,7 +3699,8 @@
    "emo2": "happy",
    "speaker": 0,
    "tod": "day",
-   "seed": 2807
+   "seed": 2807,
+   "motion": "push"
   },
   {
    "start": 383.46,
@@ -3435,7 +3726,9 @@
    "emo": "happy",
    "speaker": 0,
    "tod": "day",
-   "seed": 2820
+   "seed": 2820,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 386.46,
@@ -3461,14 +3754,16 @@
    "emo": "sly",
    "speaker": 0,
    "tod": "day",
-   "seed": 2833
+   "seed": 2833,
+   "cv": "dutch",
+   "motion": "push"
   },
   {
    "start": 390.52,
    "end": 393.36,
    "text": "Le sue amiche scoppiano a ridere.",
    "env": "liceo_corridor",
-   "framing": "two",
+   "framing": "insert",
    "cast": [
     "amicaA",
     "amicaB"
@@ -3487,7 +3782,16 @@
    "emo": "laugh",
    "emo2": "laugh",
    "tod": "day",
-   "seed": 2846
+   "seed": 2846,
+   "insert": {
+    "kind": "writing",
+    "lines": [
+     "Le sue amiche scoppiano",
+     "a ridere"
+    ],
+    "pose": "relax"
+   },
+   "motion": "push"
   },
   {
    "start": 393.36,
@@ -3513,7 +3817,9 @@
    "emo": "sly",
    "speaker": 0,
    "tod": "day",
-   "seed": 2859
+   "seed": 2859,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 395.32,
@@ -3539,7 +3845,9 @@
    "emo": "smug",
    "speaker": 0,
    "tod": "day",
-   "seed": 2872
+   "seed": 2872,
+   "cv": "ots",
+   "motion": "drift"
   },
   {
    "start": 397.4,
@@ -3559,7 +3867,9 @@
    "gaze": "down",
    "tod": "day",
    "yaw": 0.15,
-   "seed": 2885
+   "seed": 2885,
+   "cv": "profile",
+   "motion": "pull"
   },
   {
    "start": 398.99,
@@ -3578,7 +3888,8 @@
    "emo": "sad",
    "tod": "day",
    "walk": true,
-   "seed": 2898
+   "seed": 2898,
+   "motion": "push"
   },
   {
    "start": 401.62,
@@ -3605,7 +3916,9 @@
      "Ti ha scritto"
     ]
    },
-   "seed": 2911
+   "seed": 2911,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 404.96,
@@ -3636,7 +3949,9 @@
      }
     ]
    },
-   "seed": 2924
+   "seed": 2924,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 406.76,
@@ -3667,7 +3982,9 @@
      }
     ]
    },
-   "seed": 2937
+   "seed": 2937,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 409.14,
@@ -3698,7 +4015,9 @@
      }
     ]
    },
-   "seed": 2950
+   "seed": 2950,
+   "cv": "std",
+   "motion": "pull"
   },
   {
    "start": 410.8,
@@ -3733,7 +4052,9 @@
      }
     ]
    },
-   "seed": 2963
+   "seed": 2963,
+   "cv": "low",
+   "motion": "drift"
   },
   {
    "start": 412.64,
@@ -3771,7 +4092,9 @@
      }
     ]
    },
-   "seed": 2976
+   "seed": 2976,
+   "cv": "std",
+   "motion": "pull"
   },
   {
    "start": 413.94,
@@ -3806,7 +4129,9 @@
      }
     ]
    },
-   "seed": 2989
+   "seed": 2989,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 416,
@@ -3845,7 +4170,9 @@
      }
     ]
    },
-   "seed": 3002
+   "seed": 3002,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 417.64,
@@ -3865,14 +4192,16 @@
    "gaze": "down",
    "tod": "day",
    "hold": true,
-   "seed": 3015
+   "seed": 3015,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 419.99,
    "end": 424.79,
    "text": "Nico, non ti ho mai detto che stavamo insieme. Non montarti la testa.",
    "env": "liceo_corridor",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -3884,23 +4213,18 @@
    "emo": "sad",
    "gaze": "down",
    "tod": "day",
-   "hold": true,
-   "screen": {
-    "kind": "chat",
+   "seed": 3028,
+   "insert": {
+    "kind": "watch",
     "lines": [
-     "sofia.r"
+     "Nico, non ti ho",
+     "mai detto che stavamo",
+     "insieme. Non montarti la",
+     "testa"
     ],
-    "items": [
-     {
-      "me": true,
-      "text": "Lo sai benissimo."
-     },
-     {
-      "text": "Nico, non ti ho mai detto che stavamo insieme. Non montarti la testa."
-     }
-    ]
+    "pose": "open"
    },
-   "seed": 3028
+   "motion": "push"
   },
   {
    "start": 424.79,
@@ -3919,7 +4243,9 @@
    "emo": "sad",
    "gaze": "away",
    "tod": "day",
-   "seed": 3041
+   "seed": 3041,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 426.64,
@@ -3938,7 +4264,9 @@
    "emo": "worried",
    "gaze": "camera",
    "tod": "day",
-   "seed": 3054
+   "seed": 3054,
+   "cv": "profile",
+   "motion": "push"
   },
   {
    "start": 428.72,
@@ -3965,7 +4293,8 @@
    "emo2": "worried",
    "tod": "day",
    "walk": true,
-   "seed": 3067
+   "seed": 3067,
+   "motion": "push"
   },
   {
    "start": 432.19,
@@ -3991,7 +4320,9 @@
    "emo": "smug",
    "speaker": 0,
    "tod": "day",
-   "seed": 3080
+   "seed": 3080,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 433.74,
@@ -4017,7 +4348,9 @@
    "emo": "angry",
    "speaker": 0,
    "tod": "day",
-   "seed": 3093
+   "seed": 3093,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 435.15,
@@ -4042,7 +4375,9 @@
    "side": -1,
    "emo": "smug",
    "tod": "day",
-   "seed": 3106
+   "seed": 3106,
+   "cv": "low",
+   "motion": "push"
   },
   {
    "start": 436.1,
@@ -4068,7 +4403,8 @@
    "emo": "smug",
    "speaker": 0,
    "tod": "day",
-   "seed": 3119
+   "seed": 3119,
+   "motion": "hold"
   },
   {
    "start": 438.46,
@@ -4094,7 +4430,9 @@
    "emo": "confused",
    "speaker": 0,
    "tod": "day",
-   "seed": 3132
+   "seed": 3132,
+   "cv": "low",
+   "motion": "pull"
   },
   {
    "start": 439.7,
@@ -4120,7 +4458,9 @@
    "emo": "deadpan",
    "speaker": 0,
    "tod": "day",
-   "seed": 3145
+   "seed": 3145,
+   "cv": "std",
+   "motion": "drift"
   },
   {
    "start": 443.66,
@@ -4139,7 +4479,8 @@
    "emo": "sad",
    "gaze": "away",
    "tod": "day",
-   "seed": 3158
+   "seed": 3158,
+   "motion": "push"
   },
   {
    "start": 445.56,
@@ -4158,7 +4499,9 @@
    "emo": "sad",
    "gaze": "down",
    "tod": "day",
-   "seed": 3171
+   "seed": 3171,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 448.49,
@@ -4177,14 +4520,16 @@
    "emo": "jealous",
    "gaze": "away",
    "tod": "day",
-   "seed": 3184
+   "seed": 3184,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 450.09,
    "end": 452.02,
    "text": "O che Lorenzo abbia ragione?",
    "env": "liceo_corridor",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -4196,7 +4541,16 @@
    "emo": "worried",
    "gaze": "camera",
    "tod": "day",
-   "seed": 3197
+   "seed": 3197,
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "O che Lorenzo abbia",
+     "ragione"
+    ],
+    "pose": "hold"
+   },
+   "motion": "hold"
   },
   {
    "start": 452.02,
@@ -4216,7 +4570,8 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 3210
+   "seed": 3210,
+   "motion": "push"
   },
   {
    "start": 453.86,
@@ -4243,7 +4598,9 @@
      "Foto dalla festa di Matteo"
     ]
    },
-   "seed": 3223
+   "seed": 3223,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 456.51,
@@ -4270,7 +4627,9 @@
      "condiviso 312 volte"
     ]
    },
-   "seed": 3236
+   "seed": 3236,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 461.19,
@@ -4297,7 +4656,9 @@
      "condiviso 312 volte"
     ]
    },
-   "seed": 3249
+   "seed": 3249,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 462.6,
@@ -4325,7 +4686,9 @@
      "condiviso 312 volte"
     ]
    },
-   "seed": 3262
+   "seed": 3262,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 466.53,
@@ -4352,7 +4715,9 @@
      "condiviso 312 volte"
     ]
    },
-   "seed": 3275
+   "seed": 3275,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 468.6,
@@ -4379,7 +4744,9 @@
      "Ma è un'altra persona?"
     ]
    },
-   "seed": 3288
+   "seed": 3288,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 473.14,
@@ -4408,14 +4775,16 @@
      "Cosa si è fatto??"
     ]
    },
-   "seed": 3301
+   "seed": 3301,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 476.79,
    "end": 481.19,
    "text": "E chi continua a chiederti se Sofia sia davvero la tua ragazza.",
    "env": "liceo_corridor",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -4427,17 +4796,16 @@
    "emo": "sad",
    "gaze": "down",
    "tod": "day",
-   "hold": true,
-   "screen": {
-    "kind": "comments",
+   "seed": 3314,
+   "insert": {
+    "kind": "board",
     "lines": [
-     "Commenti (1.204)",
-     "Usa i filtri, è ovvio",
-     "Cosa si è fatto??",
-     "Ma Sofia è davvero la sua ragazza?"
-    ]
+     "ATTENZIONE",
+     "seguaci / giorno"
+    ],
+    "pose": "point"
    },
-   "seed": 3314
+   "motion": "hold"
   },
   {
    "start": 481.19,
@@ -4457,7 +4825,8 @@
    "tod": "day",
    "walk": true,
    "phones": true,
-   "seed": 3327
+   "seed": 3327,
+   "motion": "push"
   },
   {
    "start": 484.79,
@@ -4484,7 +4853,8 @@
    "gaze": "camera",
    "tod": "day",
    "phones": true,
-   "seed": 3340
+   "seed": 3340,
+   "motion": "push"
   },
   {
    "start": 489.9,
@@ -4522,7 +4892,9 @@
      }
     ]
    },
-   "seed": 3353
+   "seed": 3353,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 492.45,
@@ -4540,7 +4912,8 @@
    "tod": "day",
    "transition": "whip",
    "walk": true,
-   "seed": 3366
+   "seed": 3366,
+   "motion": "push"
   },
   {
    "start": 494.62,
@@ -4556,7 +4929,9 @@
    "emo": "shy",
    "speaker": 0,
    "tod": "day",
-   "seed": 3379
+   "seed": 3379,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 496.97,
@@ -4572,7 +4947,9 @@
    "emo": "deadpan",
    "gaze": "partner",
    "tod": "day",
-   "seed": 3392
+   "seed": 3392,
+   "cv": "ots",
+   "motion": "push"
   },
   {
    "start": 498.34,
@@ -4588,7 +4965,9 @@
    "emo": "sad",
    "speaker": 0,
    "tod": "day",
-   "seed": 3405
+   "seed": 3405,
+   "cv": "std",
+   "motion": "hold"
   },
   {
    "start": 500.46,
@@ -4604,7 +4983,9 @@
    "emo": "worried",
    "speaker": 0,
    "tod": "day",
-   "seed": 3418
+   "seed": 3418,
+   "cv": "ots",
+   "motion": "push"
   },
   {
    "start": 502.1,
@@ -4620,14 +5001,16 @@
    "emo": "sad",
    "speaker": 0,
    "tod": "day",
-   "seed": 3431
+   "seed": 3431,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 509.79,
    "end": 511.59,
    "text": "Rimani in silenzio.",
    "env": "piazza",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter",
     "leo"
@@ -4636,7 +5019,15 @@
    "emo": "sad",
    "gaze": "down",
    "tod": "day",
-   "seed": 3444
+   "seed": 3444,
+   "insert": {
+    "kind": "window",
+    "lines": [
+     "Rimani in silenzio"
+    ],
+    "pose": "hold"
+   },
+   "motion": "push"
   },
   {
    "start": 511.59,
@@ -4653,7 +5044,9 @@
    "gaze": "away",
    "gesture": "hold",
    "tod": "day",
-   "seed": 3457
+   "seed": 3457,
+   "cv": "low",
+   "motion": "pull"
   },
   {
    "start": 513.05,
@@ -4669,7 +5062,9 @@
    "emo": "deadpan",
    "speaker": 0,
    "tod": "day",
-   "seed": 3470
+   "seed": 3470,
+   "cv": "ots",
+   "motion": "push"
   },
   {
    "start": 514.36,
@@ -4683,7 +5078,8 @@
    "emo": "sad",
    "gaze": "away",
    "tod": "day",
-   "seed": 3483
+   "seed": 3483,
+   "motion": "drift"
   },
   {
    "start": 516.54,
@@ -4703,7 +5099,9 @@
    "tod": "night",
    "transition": "whip",
    "walk": true,
-   "seed": 3496
+   "seed": 3496,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 518.24,
@@ -4731,7 +5129,9 @@
     ],
     "to": 20
    },
-   "seed": 3509
+   "seed": 3509,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 521.05,
@@ -4759,7 +5159,9 @@
     ],
     "to": 20
    },
-   "seed": 3522
+   "seed": 3522,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 523.7,
@@ -4779,7 +5181,9 @@
    "gaze": "camera",
    "tod": "night",
    "hold": true,
-   "seed": 3535
+   "seed": 3535,
+   "cv": "ots",
+   "motion": "hold"
   },
   {
    "start": 527.5,
@@ -4799,7 +5203,8 @@
    "tod": "night",
    "transition": "whip",
    "walk": true,
-   "seed": 3548
+   "seed": 3548,
+   "motion": "push"
   },
   {
    "start": 529.56,
@@ -4820,7 +5225,9 @@
    "tod": "night",
    "yaw": -0.3,
    "hold": true,
-   "seed": 3561
+   "seed": 3561,
+   "cv": "low",
+   "motion": "push"
   },
   {
    "start": 532.15,
@@ -4839,7 +5246,8 @@
    "emo": "worried",
    "gaze": "away",
    "tod": "night",
-   "seed": 3574
+   "seed": 3574,
+   "motion": "drift"
   },
   {
    "start": 533.84,
@@ -4865,14 +5273,15 @@
    "emo": "happy",
    "emo2": "smug",
    "tod": "night",
-   "seed": 3587
+   "seed": 3587,
+   "motion": "push"
   },
   {
    "start": 535.89,
    "end": 538.32,
    "text": "Ti vede, ma non viene a salutarti.",
    "env": "casa_matteo_party",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "sofia",
     "lorenzo"
@@ -4891,7 +5300,16 @@
    "emo": "deadpan",
    "gaze": "camera",
    "tod": "night",
-   "seed": 3600
+   "seed": 3600,
+   "insert": {
+    "kind": "case",
+    "lines": [
+     "Ti vede, ma non",
+     "viene a salutarti"
+    ],
+    "pose": "relax"
+   },
+   "motion": "push"
   },
   {
    "start": 538.32,
@@ -4917,7 +5335,8 @@
    "emo": "happy",
    "emo2": "smug",
    "tod": "night",
-   "seed": 3613
+   "seed": 3613,
+   "motion": "push"
   },
   {
    "start": 540.21,
@@ -4944,7 +5363,8 @@
    "emo2": "happy",
    "gesture": "hold",
    "tod": "night",
-   "seed": 3626
+   "seed": 3626,
+   "motion": "push"
   },
   {
    "start": 544.13,
@@ -4969,7 +5389,9 @@
    "side": 1,
    "emo": "smug",
    "tod": "night",
-   "seed": 3639
+   "seed": 3639,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 545.6,
@@ -4989,7 +5411,9 @@
    "gaze": "down",
    "tod": "night",
    "hold": true,
-   "seed": 3652
+   "seed": 3652,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 547,
@@ -5016,7 +5440,9 @@
      "sofia.r ha pubblicato un video"
     ]
    },
-   "seed": 3665
+   "seed": 3665,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 551.17,
@@ -5043,7 +5469,8 @@
    "emo2": "laugh",
    "tod": "night",
    "phone": "video",
-   "seed": 3678
+   "seed": 3678,
+   "motion": "push"
   },
   {
    "start": 553.22,
@@ -5071,7 +5498,8 @@
    "speaker": 0,
    "tod": "night",
    "phone": "video",
-   "seed": 3691
+   "seed": 3691,
+   "motion": "pull"
   },
   {
    "start": 555.96,
@@ -5097,7 +5525,9 @@
      "Commenti"
     ]
    },
-   "seed": 3704
+   "seed": 3704,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 557.94,
@@ -5124,7 +5554,9 @@
      "Povero Nico."
     ]
    },
-   "seed": 3717
+   "seed": 3717,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 559.3,
@@ -5152,7 +5584,9 @@
      "Ma davvero pensava che lei fosse interessata?"
     ]
    },
-   "seed": 3730
+   "seed": 3730,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 561.9,
@@ -5181,7 +5615,9 @@
      "Che figura."
     ]
    },
-   "seed": 3743
+   "seed": 3743,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 563.58,
@@ -5211,7 +5647,9 @@
     ],
     "to": 12
    },
-   "seed": 3756
+   "seed": 3756,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 564.91,
@@ -5232,14 +5670,15 @@
    "tod": "night",
    "yaw": -0.2,
    "empty": true,
-   "seed": 3769
+   "seed": 3769,
+   "motion": "hold"
   },
   {
    "start": 565.72,
    "end": 568.37,
    "text": "Ti restano trenta secondi.",
    "env": "casa_matteo_party",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "nicoAfter"
    ],
@@ -5251,18 +5690,16 @@
    "emo": "worried",
    "gaze": "down",
    "tod": "night",
-   "hold": true,
-   "screen": {
-    "kind": "timer",
-    "big": true,
+   "seed": 3782,
+   "insert": {
+    "kind": "phone",
     "lines": [
-     "TRASFORMAZIONE IN SCADENZA",
-     "0:30",
-     "hot"
+     "Ti restano trenta secondi",
+     "ok"
     ],
-    "to": 3
+    "pose": "open"
    },
-   "seed": 3782
+   "motion": "push"
   },
   {
    "start": 568.37,
@@ -5283,7 +5720,9 @@
    "transition": "whip",
    "walk": true,
    "rev": true,
-   "seed": 3795
+   "seed": 3795,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 569.23,
@@ -5298,7 +5737,8 @@
    "emo": "worried",
    "tod": "night",
    "mirror": true,
-   "seed": 3808
+   "seed": 3808,
+   "motion": "push"
   },
   {
    "start": 571.69,
@@ -5314,7 +5754,8 @@
    "tod": "night",
    "mirror": true,
    "close": true,
-   "seed": 3821
+   "seed": 3821,
+   "motion": "hold"
   },
   {
    "start": 575.47,
@@ -5334,7 +5775,9 @@
    "gaze": "camera",
    "tod": "night",
    "rev": true,
-   "seed": 3834
+   "seed": 3834,
+   "cv": "profile",
+   "motion": "push"
   },
   {
    "start": 579.31,
@@ -5365,7 +5808,9 @@
     ],
     "to": 1
    },
-   "seed": 3847
+   "seed": 3847,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 581.17,
@@ -5380,7 +5825,8 @@
    "emo": "surprised",
    "tod": "night",
    "mirror": true,
-   "seed": 3860
+   "seed": 3860,
+   "motion": "pull"
   },
   {
    "start": 583.68,
@@ -5396,7 +5842,8 @@
    "tod": "night",
    "mirror": true,
    "close": true,
-   "seed": 3873
+   "seed": 3873,
+   "motion": "drift"
   },
   {
    "start": 584.593,
@@ -5412,7 +5859,8 @@
    "tod": "night",
    "mirror": true,
    "close": true,
-   "seed": 3886
+   "seed": 3886,
+   "motion": "push"
   },
   {
    "start": 585.568,
@@ -5428,7 +5876,8 @@
    "tod": "night",
    "mirror": true,
    "close": true,
-   "seed": 3899
+   "seed": 3899,
+   "motion": "push"
   },
   {
    "start": 586.03,
@@ -5444,7 +5893,8 @@
    "tod": "night",
    "mirror": true,
    "close": true,
-   "seed": 3912
+   "seed": 3912,
+   "motion": "push"
   },
   {
    "start": 589.48,
@@ -5471,7 +5921,9 @@
      "TRASFORMAZIONE TERMINATA"
     ]
    },
-   "seed": 3925
+   "seed": 3925,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 591.68,
@@ -5491,7 +5943,9 @@
    "tod": "night",
    "transition": "whip",
    "walk": true,
-   "seed": 3938
+   "seed": 3938,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 593.16,
@@ -5510,14 +5964,15 @@
    "emo": "sad",
    "gaze": "down",
    "tod": "night",
-   "seed": 3951
+   "seed": 3951,
+   "motion": "push"
   },
   {
    "start": 595.04,
    "end": 596.31,
    "text": "Una ragazza sussurra:",
    "env": "casa_matteo_party",
-   "framing": "two",
+   "framing": "insert",
    "cast": [
     "amicaB",
     "amicaA"
@@ -5536,7 +5991,15 @@
    "emo": "sly",
    "emo2": "surprised",
    "tod": "night",
-   "seed": 3964
+   "seed": 3964,
+   "insert": {
+    "kind": "writing",
+    "lines": [
+     "Una ragazza sussurra:"
+    ],
+    "pose": "hold"
+   },
+   "motion": "push"
   },
   {
    "start": 596.31,
@@ -5562,7 +6025,9 @@
    "emo": "confused",
    "speaker": 0,
    "tod": "night",
-   "seed": 3977
+   "seed": 3977,
+   "cv": "xcu",
+   "motion": "hold"
   },
   {
    "start": 598.48,
@@ -5580,7 +6045,9 @@
    "pose": "stand",
    "emo": "laugh",
    "tod": "night",
-   "seed": 3990
+   "seed": 3990,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 599.86,
@@ -5606,7 +6073,9 @@
    "emo": "deadpan",
    "gaze": "camera",
    "tod": "night",
-   "seed": 4003
+   "seed": 4003,
+   "cv": "high",
+   "motion": "push"
   },
   {
    "start": 602.51,
@@ -5632,7 +6101,8 @@
    "emo": "smug",
    "emo2": "smug",
    "tod": "night",
-   "seed": 4016
+   "seed": 4016,
+   "motion": "hold"
   },
   {
    "start": 604,
@@ -5651,7 +6121,9 @@
    "emo": "sad",
    "gaze": "away",
    "tod": "night",
-   "seed": 4029
+   "seed": 4029,
+   "cv": "low",
+   "motion": "pull"
   },
   {
    "start": 606.31,
@@ -5670,7 +6142,8 @@
    "emo": "sad",
    "gaze": "down",
    "tod": "night",
-   "seed": 4042
+   "seed": 4042,
+   "motion": "push"
   },
   {
    "start": 607.98,
@@ -5690,7 +6163,8 @@
    "gaze": "down",
    "tod": "night",
    "yaw": 0.25,
-   "seed": 4055
+   "seed": 4055,
+   "motion": "pull"
   },
   {
    "start": 610.98,
@@ -5709,7 +6183,8 @@
    "emo": "tired",
    "tod": "day",
    "transition": "whip",
-   "seed": 4068
+   "seed": 4068,
+   "motion": "drift"
   },
   {
    "start": 613.43,
@@ -5729,7 +6204,9 @@
    "gaze": "away",
    "tod": "day",
    "yaw": -0.5,
-   "seed": 4081
+   "seed": 4081,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 615.12,
@@ -5757,7 +6234,9 @@
      "nico"
     ]
    },
-   "seed": 4094
+   "seed": 4094,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 617.74,
@@ -5786,7 +6265,9 @@
      "Che figura."
     ]
    },
-   "seed": 4107
+   "seed": 4107,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 621.42,
@@ -5812,14 +6293,15 @@
    "emo": "sad",
    "emo2": "sad",
    "tod": "day",
-   "seed": 4120
+   "seed": 4120,
+   "motion": "drift"
   },
   {
    "start": 624.04,
    "end": 625.44,
    "text": "Non vi parlate più.",
    "env": "liceo_aula",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "leo"
    ],
@@ -5831,7 +6313,15 @@
    "emo": "sad",
    "gaze": "away",
    "tod": "day",
-   "seed": 4133
+   "seed": 4133,
+   "insert": {
+    "kind": "watch",
+    "lines": [
+     "Non vi parlate più"
+    ],
+    "pose": "point"
+   },
+   "motion": "hold"
   },
   {
    "start": 625.44,
@@ -5850,7 +6340,9 @@
    "emo": "sad",
    "gaze": "away",
    "tod": "day",
-   "seed": 4146
+   "seed": 4146,
+   "cv": "ots",
+   "motion": "drift"
   },
   {
    "start": 627.65,
@@ -5870,7 +6362,9 @@
    "gaze": "down",
    "tod": "day",
    "hold": true,
-   "seed": 4159
+   "seed": 4159,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 629.86,
@@ -5897,7 +6391,9 @@
      "Nuova notifica"
     ]
    },
-   "seed": 4172
+   "seed": 4172,
+   "cv": "std",
+   "motion": "push"
   },
   {
    "start": 633.34,
@@ -5924,7 +6420,9 @@
      "Nuova notifica"
     ]
    },
-   "seed": 4185
+   "seed": 4185,
+   "cv": "dutch",
+   "motion": "hold"
   },
   {
    "start": 634.44,
@@ -5951,7 +6449,9 @@
      "La tua prova è terminata."
     ]
    },
-   "seed": 4198
+   "seed": 4198,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 638.96,
@@ -5978,7 +6478,9 @@
      "Vuoi assegnare la prossima trasformazione a qualcun altro?"
     ]
    },
-   "seed": 4211
+   "seed": 4211,
+   "cv": "dutch",
+   "motion": "push"
   },
   {
    "start": 642.36,
@@ -6005,7 +6507,9 @@
      "Vuoi assegnare la prossima trasformazione a qualcun altro?"
     ]
    },
-   "seed": 4224
+   "seed": 4224,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 644.43,
@@ -6031,7 +6535,9 @@
      ""
     ]
    },
-   "seed": 4237
+   "seed": 4237,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 645.54,
@@ -6057,7 +6563,8 @@
    "emo": "worried",
    "emo2": "sad",
    "tod": "day",
-   "seed": 4250
+   "seed": 4250,
+   "motion": "drift"
   },
   {
    "start": 651.36,
@@ -6077,14 +6584,16 @@
    "gaze": "down",
    "tod": "day",
    "hold": true,
-   "seed": 4263
+   "seed": 4263,
+   "cv": "ots",
+   "motion": "hold"
   },
   {
    "start": 653.54,
    "end": 655.05,
    "text": "Apre una pubblicità.",
    "env": "liceo_aula",
-   "framing": "close",
+   "framing": "insert",
    "cast": [
     "primoAnno"
    ],
@@ -6096,15 +6605,16 @@
    "emo": "confused",
    "gaze": "down",
    "tod": "day",
-   "hold": true,
-   "screen": {
-    "kind": "ad",
+   "seed": 4276,
+   "insert": {
+    "kind": "board",
     "lines": [
-     "Vuoi diventare il ragazzo più attraente della scuola?",
-     "PROVA GRATUITA — 7 GIORNI"
-    ]
+     "ATTENZIONE",
+     "seguaci / giorno"
+    ],
+    "pose": "hold"
    },
-   "seed": 4276
+   "motion": "push"
   },
   {
    "start": 655.05,
@@ -6130,7 +6640,8 @@
    "emo": "worried",
    "gaze": "partner",
    "tod": "day",
-   "seed": 4289
+   "seed": 4289,
+   "motion": "hold"
   },
   {
    "start": 658.03,
@@ -6157,7 +6668,9 @@
      "PROVA GRATUITA — 7 GIORNI"
     ]
    },
-   "seed": 4302
+   "seed": 4302,
+   "cv": "high",
+   "motion": "push"
   },
   {
    "start": 661.23,
@@ -6177,7 +6690,9 @@
    "gaze": "down",
    "tod": "day",
    "hold": true,
-   "seed": 4315
+   "seed": 4315,
+   "cv": "pullout",
+   "motion": "pull"
   },
   {
    "start": 662,
@@ -6197,7 +6712,9 @@
    "gaze": "camera",
    "tod": "day",
    "yaw": 0.3,
-   "seed": 4328
+   "seed": 4328,
+   "cv": "low",
+   "motion": "drift"
   },
   {
    "start": 663.74,
@@ -6216,7 +6733,8 @@
    "emo": "sad",
    "gaze": "away",
    "tod": "day",
-   "seed": 4341
+   "seed": 4341,
+   "motion": "hold"
   },
   {
    "start": 666.17,
@@ -6242,7 +6760,9 @@
      "Vuoi attivare la trasformazione?"
     ]
    },
-   "seed": 4354
+   "seed": 4354,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 667.38,
@@ -6268,7 +6788,9 @@
      ""
     ]
    },
-   "seed": 4367
+   "seed": 4367,
+   "cv": "low",
+   "motion": "hold"
   },
   {
    "start": 671.73,
@@ -6294,7 +6816,9 @@
      "Nuova trasformazione attivata."
     ]
    },
-   "seed": 4380
+   "seed": 4380,
+   "cv": "locked",
+   "motion": "hold"
   },
   {
    "start": 673.84,
@@ -6313,7 +6837,9 @@
    "emo": "sad",
    "gaze": "camera",
    "tod": "day",
-   "seed": 4393
+   "seed": 4393,
+   "cv": "high",
+   "motion": "hold"
   },
   {
    "start": 676.76,
@@ -6339,7 +6865,8 @@
    "emo": "neutral",
    "emo2": "sad",
    "tod": "day",
-   "seed": 4406
+   "seed": 4406,
+   "motion": "hold"
   },
   {
    "start": 678.8,
@@ -6358,7 +6885,9 @@
    "emo": "deadpan",
    "gaze": "camera",
    "tod": "day",
-   "seed": 4419
+   "seed": 4419,
+   "cv": "dutch",
+   "motion": "drift"
   },
   {
    "start": 680.12,
@@ -6377,7 +6906,9 @@
    "emo": "neutral",
    "gaze": "camera",
    "tod": "day",
-   "seed": 4432
+   "seed": 4432,
+   "cv": "std",
+   "motion": "drift"
   },
   {
    "start": 685.8,
@@ -6403,7 +6934,9 @@
      "Scrivi la tua risposta nei commenti."
     ]
    },
-   "seed": 4445
+   "seed": 4445,
+   "cv": "high",
+   "motion": "hold"
   }
  ]
 }

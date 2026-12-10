@@ -43,7 +43,7 @@ const wallTex = (key: string, lower: string, upper: string, split = 0.36) => {
 const terrazzo = (key: string, base: string, rx: number, ry: number) =>
   rep(canvasTex(key, 256, 256, (ctx, w, h) => {
     ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
-    const cols = ['#d8d2c6', '#8a8f9c', '#b9a68e', '#6f7488', '#e9e3d6'];
+    const cols = ['#8d8ca6', '#6c7088', '#7c7a96', '#555a74', '#9a99b2']; // v19: cool terrazzo chips
     for (let i = 0; i < 260; i++) {
       ctx.fillStyle = cols[i % cols.length]; ctx.globalAlpha = 0.5;
       ctx.beginPath(); ctx.ellipse((i * 79) % w, (i * 131) % h, 2 + (i % 4), 1.5 + (i % 3), i, 0, Math.PI * 2); ctx.fill();
@@ -65,12 +65,12 @@ const parquet = (key: string, base: [number, number, number], rx: number, ry: nu
   }, {srgb: true}), rx, ry);
 
 /* ---------- shared furniture ---------- */
-const Desk: React.FC<{p: V; w?: number; tone?: string}> = ({p, w = 1.2, tone = '#b79a6e'}) => (
+const Desk: React.FC<{p: V; w?: number; tone?: string}> = ({p, w = 1.2, tone = '#a49db7'}) => (
   <group position={p}>
     <Bx p={[0, 0.74, 0]} s={[w, 0.04, 0.56]} c={tone} />
-    <Bx p={[0, 0.715, 0]} s={[w + 0.02, 0.02, 0.58]} c="#7a6446" />
+    <Bx p={[0, 0.715, 0]} s={[w + 0.02, 0.02, 0.58]} c="#6c687a" />
     {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <Cy key={`${sx}${sz}`} p={[sx * (w / 2 - 0.05), 0.36, sz * 0.22]} r={[0.017, 0.017]} h={0.72} c="#4b5060" seg={6} />))}
-    <Bx p={[0, 0.5, 0.05]} s={[w - 0.1, 0.03, 0.4]} c="#6a5a46" /><Bx p={[0, 0.5, 0.26]} s={[w - 0.04, 0.46, 0.02]} c="#8d7552" />
+    <Bx p={[0, 0.5, 0.05]} s={[w - 0.1, 0.03, 0.4]} c="#615d6a" /><Bx p={[0, 0.5, 0.26]} s={[w - 0.04, 0.46, 0.02]} c="#7e788d" />
   </group>
 );
 const Chair: React.FC<{p: V; c?: string}> = ({p, c = '#3d6f8c'}) => (
@@ -84,9 +84,9 @@ const Chair: React.FC<{p: V; c?: string}> = ({p, c = '#3d6f8c'}) => (
 /* ===================================================================================================== AULA */
 const LiceoAulaBase: React.FC = () => {
   const {t} = useStage();
-  const floor = terrazzo('aula-floor', '#b09a86', 5, 6);
-  const wall = wallTex('aula-wall', '#5f9a84', '#ead4a0');
-  const side = wallTex('aula-wall-l', '#5f9a84', '#e6cf9c');
+  const floor = terrazzo('aula-floor', '#5b5a6e', 5, 6);
+  const wall = wallTex('aula-wall', '#3b4a5c', '#6a6b82');
+  const side = wallTex('aula-wall-l', '#3b4a5c', '#62647c');
   const sway = Math.sin(t * 0.7) * 0.012;
   const clockA = (t * 2 * Math.PI) / 60; // second hand
   const mapTex = canvasTex('aula-map', 256, 340, (ctx, w, h) => {
@@ -96,10 +96,10 @@ const LiceoAulaBase: React.FC = () => {
     const pts: Array<[number, number]> = [[90, 40], [130, 36], [150, 62], [140, 100], [165, 130], [190, 160], [210, 200], [205, 232], [185, 226], [172, 190], [150, 172], [138, 210], [150, 262], [130, 300], [108, 290], [112, 250], [96, 200], [86, 150], [60, 110], [66, 70]];
     ctx.moveTo(pts[0][0], pts[0][1]); pts.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(112, 322, 18, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); // Sicilia
-    ctx.fillStyle = '#e8e0c4'; ctx.fillRect(0, 0, w, 8); ctx.fillStyle = '#3a2f26'; ctx.fillRect(0, h - 10, w, 10);
+    ctx.fillStyle = '#e8e0c4'; ctx.fillRect(0, 0, w, 8); ctx.fillStyle = '#35333a'; ctx.fillRect(0, h - 10, w, 10);
   }, {srgb: true});
   const notice = canvasTex('aula-bacheca', 256, 192, (ctx, w, h) => {
-    ctx.fillStyle = '#b08a5c'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#9a93b0'; ctx.fillRect(0, 0, w, h);
     const sheets = ['#f2efe6', '#f4d98a', '#bcd5ee', '#f2efe6', '#e9b8b8', '#f2efe6'];
     sheets.forEach((c, i) => { ctx.save(); ctx.translate(22 + (i % 3) * 78, 18 + Math.floor(i / 3) * 84); ctx.rotate(((i * 7) % 5 - 2) * 0.03); ctx.fillStyle = c; ctx.fillRect(0, 0, 62, 70); ctx.fillStyle = 'rgba(30,30,60,0.5)'; for (let l = 0; l < 6; l++) ctx.fillRect(6, 10 + l * 9, 40 + (l * 7) % 14, 2); ctx.fillStyle = '#c4443f'; ctx.fillRect(28, -2, 6, 6); ctx.restore(); });
   }, {srgb: true});
@@ -111,7 +111,7 @@ const LiceoAulaBase: React.FC = () => {
       {[-4.4, -1.4, 1.6].map((z) => <pointLight key={z} position={[-4.3, 2.1, z]} color="#e4ecff" intensity={13} distance={9.5} decay={2} />)}
       {[-3.6, -0.2, 3.2].map((x) => <pointLight key={x} position={[x, 3.1, -1.4]} color="#f1f3ff" intensity={4.5} distance={8} decay={2} />)}
       <Pl p={[0, 0, -0.5]} s={[10.4, 12.4]} rot={FLOOR} map={floor} />
-      <Pl p={[0, 3.4, -0.5]} s={[10.4, 12.4]} rot={CEIL} c="#d6d3cf" />
+      <Pl p={[0, 3.4, -0.5]} s={[10.4, 12.4]} rot={CEIL} c="#8a8aa0" />
       <Pl p={[0, 1.7, -6.5]} s={[10.4, 3.4]} map={wall} />
       <Pl p={[-5.0, 1.7, -0.5]} s={[12.4, 3.4]} rot={[0, Math.PI / 2, 0]} map={side} />
       <Pl p={[5.0, 1.7, -0.5]} s={[12.4, 3.4]} rot={[0, -Math.PI / 2, 0]} map={side} />
@@ -135,15 +135,15 @@ const LiceoAulaBase: React.FC = () => {
         <Bx p={[0, 0, 0.036]} s={[0.006, 0.23, 0.01]} c="#c4443f" rot={[0, 0, -clockA]} />
       </group>
       <Pl p={[-0.2, 2.0, -6.46]} s={[1.0, 1.35]} map={mapTex} />
-      <Bx p={[1.6, 2.7, -6.46]} s={[0.04, 0.3, 0.02]} c="#2a2220" /><Bx p={[1.6, 2.74, -6.46]} s={[0.18, 0.04, 0.02]} c="#2a2220" />
+      <Bx p={[1.6, 2.7, -6.46]} s={[0.04, 0.3, 0.02]} c="#27262a" /><Bx p={[1.6, 2.74, -6.46]} s={[0.18, 0.04, 0.02]} c="#27262a" />
       <Pl p={[2.7, 1.9, -6.46]} s={[1.5, 1.1]} map={notice} />
       <group position={[-4.1, 1.35, -6.4]}>
-        <Bx p={[0, 0, 0]} s={[1.3, 0.05, 0.08]} c="#6a5436" />
+        <Bx p={[0, 0, 0]} s={[1.3, 0.05, 0.08]} c="#5c586a" />
         {[-0.5, -0.17, 0.17, 0.5].map((x) => <Cy key={x} p={[x, -0.06, 0.06]} r={[0.02, 0.02]} h={0.12} c="#8a8f9c" seg={6} rot={[Math.PI / 2, 0, 0]} />)}
-        <Bx p={[-0.17, -0.38, 0.1]} s={[0.34, 0.7, 0.07]} c="#3f4f6c" /><Bx p={[0.5, -0.25, 0.1]} s={[0.3, 0.44, 0.1]} c="#7a3f4a" />
+        <Bx p={[-0.17, -0.38, 0.1]} s={[0.34, 0.7, 0.07]} c="#3f4f6c" /><Bx p={[0.5, -0.25, 0.1]} s={[0.3, 0.44, 0.1]} c="#6b657a" />
       </group>
       <group position={[4.35, 0, -6.44]}>
-        <Bx p={[0, 1.05, 0]} s={[1.0, 2.1, 0.06]} c="#8a6a42" /><Bx p={[0.35, 1.0, 0.04]} s={[0.1, 0.1, 0.02]} c="#ccd0d8" />
+        <Bx p={[0, 1.05, 0]} s={[1.0, 2.1, 0.06]} c="#77718a" /><Bx p={[0.35, 1.0, 0.04]} s={[0.1, 0.1, 0.02]} c="#ccd0d8" />
         <Pl p={[0, 1.55, 0.04]} s={[0.36, 0.7]} c="#bdd0e6" unlit mul={0.9} />
         {[-0.18, -0.06, 0.06, 0.18].map((x) => <Bx key={x} p={[x, 1.55, 0.045]} s={[0.004, 0.7, 0.004]} c="#6c7280" />)}
         <Bx p={[0.58, 1.05, 0]} s={[0.1, 2.15, 0.1]} c="#e6e2d8" /><Bx p={[-0.58, 1.05, 0]} s={[0.1, 2.15, 0.1]} c="#e6e2d8" />
@@ -171,12 +171,12 @@ const LiceoAulaBase: React.FC = () => {
 
 /* ===================================================================================================== CORRIDOIO */
 const LiceoCorridoioBase: React.FC = () => {
-  const floor = terrazzo('cor-floor', '#b29c86', 3, 12);
-  const wall = wallTex('cor-wall', '#5f9a84', '#ead4a0');
-  const wallA = rep(wallTex('cor-wall-a', '#5f9a84', '#ead4a0'), 6, 1);
-  const wallB = rep(wallTex('cor-wall-b', '#5f9a84', '#ead4a0'), 6, 1);
+  const floor = terrazzo('cor-floor', '#5b5a6e', 3, 12);
+  const wall = wallTex('cor-wall', '#3b4a5c', '#6a6b82');
+  const wallA = rep(wallTex('cor-wall-a', '#3b4a5c', '#6a6b82'), 6, 1);
+  const wallB = rep(wallTex('cor-wall-b', '#3b4a5c', '#6a6b82'), 6, 1);
   const dR = canvasTex('cor-door', 128, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#8c6c46'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#7a748c'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = 'rgba(0,0,0,0.12)'; for (let i = 0; i < 18; i++) ctx.fillRect(0, i * 14, w, 1);
     ctx.fillStyle = '#c3d3e4'; ctx.fillRect(w * 0.3, h * 0.12, w * 0.4, h * 0.36); // wired glass
     ctx.strokeStyle = 'rgba(70,80,100,0.8)'; ctx.lineWidth = 1;
@@ -185,7 +185,7 @@ const LiceoCorridoioBase: React.FC = () => {
     ctx.fillStyle = '#f2efe6'; ctx.fillRect(w * 0.38, h * 0.02, w * 0.24, h * 0.05); ctx.fillStyle = '#2a2f55'; ctx.fillRect(w * 0.42, h * 0.035, w * 0.16, 3); // class plate
   }, {srgb: true});
   const notice = canvasTex('cor-notice', 256, 160, (ctx, w, h) => {
-    ctx.fillStyle = '#b08a5c'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#9a93b0'; ctx.fillRect(0, 0, w, h);
     ['#f2efe6', '#bcd5ee', '#f4d98a', '#f2efe6', '#e9b8b8'].forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(10 + i * 48, 14 + (i % 2) * 38, 40, 60); ctx.fillStyle = 'rgba(30,30,60,0.5)'; for (let l = 0; l < 5; l++) ctx.fillRect(14 + i * 48, 22 + (i % 2) * 38 + l * 9, 30, 2); });
   }, {srgb: true});
   const vend = (key: string, a: string, b: string) => canvasTex(key, 128, 256, (ctx, w, h) => {
@@ -204,7 +204,7 @@ const LiceoCorridoioBase: React.FC = () => {
       {/* big courtyard windows on the left wall = directional daylight key from camera-left */}
       {[-0.4, -4.6, -8.8].map((z) => <pointLight key={z} position={[-2.4, 2.1, z]} color="#e4ecff" intensity={9} distance={7} decay={2} />)}
       <Pl p={[0, 0, -4.5]} s={[5.4, 18]} rot={FLOOR} map={floor} />
-      <Pl p={[0, 3.3, -4.5]} s={[5.4, 18]} rot={CEIL} c="#d6d3cf" />
+      <Pl p={[0, 3.3, -4.5]} s={[5.4, 18]} rot={CEIL} c="#8a8aa0" />
       <Pl p={[-2.7, 1.65, -4.5]} s={[18, 3.3]} rot={[0, Math.PI / 2, 0]} map={wallA} />
       <Pl p={[2.7, 1.65, -4.5]} s={[18, 3.3]} rot={[0, -Math.PI / 2, 0]} map={wallB} />
       <Pl p={[0, 1.65, -13.4]} s={[5.4, 3.3]} c="#dfe8ff" unlit mul={1.15} /> {/* stairwell window glow at the far end */}
@@ -241,7 +241,7 @@ const LiceoCorridoioBase: React.FC = () => {
       <Bx p={[0, 2.95, -8]} s={[0.7, 0.22, 0.05]} c="#2fa062" unlit mul={0.85} /><Gl p={[0, 2.95, -7.9]} s={1.1} c={[90, 220, 150]} />
       {zs.map((z) => <Pl key={z} p={[0, 3.28, z]} s={[1.4, 0.32]} rot={CEIL} c="#f4f6ff" unlit mul={1.1} />)}
       {/* backpacks parked against the wall */}
-      <Bx p={[-2.2, 0.2, -2.8]} s={[0.3, 0.4, 0.14]} c="#3a4560" rot={[0, 0.5, 0]} /><Bx p={[-2.3, 0.18, -3.1]} s={[0.28, 0.36, 0.14]} c="#7a3f4a" rot={[0, 1.1, 0.1]} />
+      <Bx p={[-2.2, 0.2, -2.8]} s={[0.3, 0.4, 0.14]} c="#3a4560" rot={[0, 0.5, 0]} /><Bx p={[-2.3, 0.18, -3.1]} s={[0.28, 0.36, 0.14]} c="#6b657a" rot={[0, 1.1, 0.1]} />
       <Dust box={[-2.4, 2.4, 0.2, 3.0, -12, 3]} count={60} size={0.018} vel={[0.004, 0.003, 0.002]} seed={32} color="#fff6e6" opacity={0.5} />
     </group>
   );
@@ -287,33 +287,33 @@ const CameraNicoBase: React.FC = () => {
       </group>
       {/* desk with lamp, laptop, chair + backpack */}
       <group position={[-1.5, 0, -1.3]}>
-        <Bx p={[0, 0.74, 0]} s={[0.6, 0.04, 1.3]} c="#9b7c55" />
-        {[-0.6, 0.6].map((z) => <Bx key={z} p={[0, 0.37, z]} s={[0.5, 0.72, 0.04]} c="#7a6040" />)}
+        <Bx p={[0, 0.74, 0]} s={[0.6, 0.04, 1.3]} c="#89829b" />
+        {[-0.6, 0.6].map((z) => <Bx key={z} p={[0, 0.37, z]} s={[0.5, 0.72, 0.04]} c="#6b667a" />)}
         <Bx p={[0.05, 0.78, 0.2]} s={[0.28, 0.012, 0.2]} c="#3a3f55" /><Bx p={[-0.05, 0.9, 0.1]} s={[0.012, 0.22, 0.3]} c="#2a2e44" rot={[0, 0, -0.2]} />
         <Cy p={[-0.1, 0.79, -0.4]} r={[0.07, 0.08]} h={0.03} c="#2b2b35" seg={10} /><Cy p={[-0.1, 0.98, -0.4]} r={[0.012, 0.012]} h={0.4} c="#2b2b35" seg={6} rot={[0, 0, 0.3]} />
         <Bulb p={[-0.2, 1.12, -0.38]} s={0.04} glow={0.9} />
       </group>
-      <Chair p={[-0.85, 0, -1.2]} c="#4a4f6a" /><Bx p={[-0.88, 0.62, -1.38]} s={[0.34, 0.42, 0.14]} c="#7a3f4a" />
+      <Chair p={[-0.85, 0, -1.2]} c="#4a4f6a" /><Bx p={[-0.88, 0.62, -1.38]} s={[0.34, 0.42, 0.14]} c="#6b657a" />
       {/* bed: frame, mattress, duvet, pillows against the back wall */}
       <group position={[0.7, 0, -3.1]}>
-        <Bx p={[0, 0.2, 0]} s={[1.5, 0.3, 2.1]} c="#6a5a46" />
+        <Bx p={[0, 0.2, 0]} s={[1.5, 0.3, 2.1]} c="#615d6a" />
         <Bx p={[0, 0.42, 0.02]} s={[1.44, 0.16, 2.04]} c="#e4e0f0" />
         <Bx p={[0, 0.52, 0.3]} s={[1.46, 0.1, 1.4]} c="#6b70b4" />
         <Bx p={[-0.3, 0.55, -0.82]} s={[0.55, 0.14, 0.34]} c="#f0ece4" /><Bx p={[0.3, 0.55, -0.82]} s={[0.55, 0.14, 0.34]} c="#d9d4e6" />
-        <Bx p={[0, 0.75, -1.07]} s={[1.52, 0.9, 0.06]} c="#6a5a46" />
+        <Bx p={[0, 0.75, -1.07]} s={[1.52, 0.9, 0.06]} c="#615d6a" />
       </group>
       {/* v17: the wall behind the bed filled every bedroom close-up and was a bare purple rectangle. Posters, a shelf with props and warm fairy lights give the close-ups a lived-in, readable background. */}
       <Pl p={[-0.35, 1.6, -4.17]} s={[0.62, 0.86]} map={poster} /><Pl p={[0.55, 1.75, -4.17]} s={[0.5, 0.5]} map={poster2} /><Pl p={[1.45, 1.55, -4.17]} s={[0.56, 0.78]} map={poster3} />
-      <Bx p={[-1.35, 1.55, -4.08]} s={[0.9, 0.04, 0.2]} c="#7a6040" />
+      <Bx p={[-1.35, 1.55, -4.08]} s={[0.9, 0.04, 0.2]} c="#6b667a" />
       {[[-1.65, '#c4443f', 0.2], [-1.5, '#e8b04a', 0.26], [-1.38, '#4a8fd9', 0.18], [-1.18, '#59b36a', 0.24]].map(([x, c, h], i) => <Bx key={i} p={[x as number, 1.57 + (h as number) / 2, -4.08]} s={[0.1, h as number, 0.14]} c={c as string} />)}
       {[...Array(11)].map((_, i) => <Bulb key={i} p={[-1.95 + i * 0.39, 2.42 - Math.sin((i / 10) * Math.PI) * 0.22, -4.14]} s={0.026} glow={0.5} />)}
-      <Bx p={[1.8, 0.28, -3.2]} s={[0.4, 0.56, 0.4]} c="#8a6a46" /><Bulb p={[1.8, 0.7, -3.2]} s={0.035} glow={0.5} />
+      <Bx p={[1.8, 0.28, -3.2]} s={[0.4, 0.56, 0.4]} c="#78728a" /><Bulb p={[1.8, 0.7, -3.2]} s={0.035} glow={0.5} />
       {/* right wall: bookshelf, poster, wardrobe, ajar door with warm hall spill */}
-      <Bx p={[2.0, 1.1, -2.0]} s={[0.3, 2.0, 1.1]} c="#8a6a46" />
+      <Bx p={[2.0, 1.1, -2.0]} s={[0.3, 2.0, 1.1]} c="#78728a" />
       {[0.35, 0.8, 1.25, 1.7].map((y, i) => <Bx key={y} p={[1.84, y, -2.0]} s={[0.12, 0.3, 0.95 - (i % 2) * 0.2]} c={['#c4443f', '#4a8fd9', '#e8b04a', '#59b36a'][i]} />)}
       <Pl p={[2.17, 1.75, -0.6]} s={[0.7, 1.0]} rot={[0, -Math.PI / 2, 0]} map={poster} />
       <group position={[2.12, 0, 1.6]}>
-        <Bx p={[0, 1.05, 0]} s={[0.1, 2.1, 0.95]} c="#4b2c20" />
+        <Bx p={[0, 1.05, 0]} s={[0.1, 2.1, 0.95]} c="#403c4b" />
         <Pl p={[-0.04, 1.3, 0]} s={[0.8, 2.4]} rot={[0, -Math.PI / 2, 0]} c="#ffcf96" unlit mul={0.32} /> {/* v18: door spill 0.9 -> 0.5 and glow 1.9 -> 0.9: the milky white-out over the right third of every bedroom wide */}
         <Gl p={[-0.3, 1.2, 0]} s={0.45} c={[255, 190, 120]} />
       </group>
@@ -435,7 +435,7 @@ const CasaMatteoBase: React.FC = () => {
         <Bx p={[0, 0.25, 0]} s={[3.0, 0.5, 0.95]} c="#4b5a78" /><Bx p={[0, 0.72, -0.4]} s={[3.0, 0.5, 0.2]} c="#43516e" />
         <Bx p={[-1.6, 0.4, 0.2]} s={[0.22, 0.7, 1.4]} c="#43516e" /><Bx p={[1.6, 0.4, 0.2]} s={[0.22, 0.7, 1.4]} c="#43516e" />
         {[-0.9, 0, 0.9].map((x, i) => <Bx key={x} p={[x, 0.58, 0.02]} s={[0.9, 0.12, 0.8]} c={['#4b5a78', '#51608a', '#4b5a78'][i]} />)}
-        <Bx p={[-1.0, 0.62, -0.1]} s={[0.4, 0.4, 0.14]} c="#d4a050" rot={[0, 0.3, 0.2]} />
+        <Bx p={[-1.0, 0.62, -0.1]} s={[0.4, 0.4, 0.14]} c="#b1a6d4" rot={[0, 0.3, 0.2]} />
       </group>
       <Bx p={[-2.7, 0.01, -2.9]} s={[3.2, 0.02, 2.0]} c="#6a4a7a" />
       <group position={[-2.7, 0, -3.0]}>
@@ -449,12 +449,12 @@ const CasaMatteoBase: React.FC = () => {
       {/* back wall left: TV unit + framed photos */}
       <Bx p={[-4.2, 0.3, -6.1]} s={[2.4, 0.6, 0.5]} c="#3a2f3e" /><Bx p={[-4.2, 1.2, -6.35]} s={[1.4, 0.8, 0.06]} c="#0e0f18" />
       <Pl p={[-4.2, 1.2, -6.3]} s={[1.3, 0.7]} c="#1b2036" unlit mul={0.5} />
-      <Pl p={[-3.0, 1.9, -6.36]} s={[0.4, 0.5]} map={frame('fr1', '#d4a050', '#4a3a6a')} /><Pl p={[-2.4, 2.0, -6.36]} s={[0.35, 0.45]} map={frame('fr2', '#6a8ac4', '#d9d4e6')} />
+      <Pl p={[-3.0, 1.9, -6.36]} s={[0.4, 0.5]} map={frame('fr1', '#b1a6d4', '#4a3a6a')} /><Pl p={[-2.4, 2.0, -6.36]} s={[0.35, 0.45]} map={frame('fr2', '#6a8ac4', '#d9d4e6')} />
       {/* kitchen opening (back right): counter island, stools, bottles, cups, fridge, under-cabinet glow */}
       <group position={[2.6, 0, -4.9]}>
         <Bx p={[0, 0.48, 0]} s={[3.2, 0.96, 0.8]} c="#d9d4e6" /><Bx p={[0, 0.98, 0]} s={[3.3, 0.05, 0.9]} c="#554a66" />
         {[[-1.2, 0.2], [-0.5, 0.0], [0.4, 0.15], [0.9, -0.1], [1.3, 0.2]].map(([x, z], i) => <Cy key={i} p={[x, 1.12, z]} r={[i % 2 ? 0.035 : 0.05, i % 2 ? 0.035 : 0.04]} h={i % 2 ? 0.26 : 0.12} c={['#3f7a4a', '#e8e6f0', '#c4443f', '#e8e6f0', '#4a8fd9'][i]} seg={10} />)}
-        {[-1.1, 0.0, 1.1].map((x) => <group key={x}><Cy p={[x, 0.45, 0.85]} r={[0.017, 0.017]} h={0.9} c="#2a2a34" seg={6} /><Cy p={[x, 0.78, 0.85]} r={[0.17, 0.17]} h={0.06} c="#7a3f4a" seg={12} /></group>)}
+        {[-1.1, 0.0, 1.1].map((x) => <group key={x}><Cy p={[x, 0.45, 0.85]} r={[0.017, 0.017]} h={0.9} c="#2a2a34" seg={6} /><Cy p={[x, 0.78, 0.85]} r={[0.17, 0.17]} h={0.06} c="#6b657a" seg={12} /></group>)}
       </group>
       <Bx p={[4.9, 1.0, -5.9]} s={[0.9, 2.0, 0.7]} c="#cfd3dc" /><Bx p={[1.2, 1.9, -6.2]} s={[3.2, 0.9, 0.4]} c="#a69cb4" />
       <Pl p={[2.6, 1.55, -5.98]} s={[3.2, 0.06]} c="#ffe6b8" unlit mul={1.3} /><Gl p={[2.6, 1.5, -5.7]} s={3.0} c={[255, 210, 140]} />
@@ -462,8 +462,8 @@ const CasaMatteoBase: React.FC = () => {
       <Bx p={[3.9, 0.55, -5.9]} s={[0.5, 1.1, 0.4]} c="#17151e" /><Cy p={[3.9, 0.35, -5.68]} r={[0.14, 0.14]} h={0.04} c="#2a2833" seg={14} rot={[Math.PI / 2, 0, 0]} /><Bulb p={[3.9, 1.0, -5.66]} s={0.015} glow={0.5} />
       {strings.map((x, i) => <Bulb key={x} p={[x, 2.45 - Math.sin((i / 13) * Math.PI) * 0.18, -6.3]} s={0.03} glow={0.42} />)}
       <group position={[5.2, 0, 0.8]}>
-        <Bx p={[0, 1.7, 0]} s={[0.08, 0.06, 1.2]} c="#3a2f26" />
-        {[-0.45, -0.15, 0.15, 0.45].map((z, i) => <Bx key={z} p={[-0.08, 1.2, z]} s={[0.12, 1.0, 0.22]} c={['#2a2f55', '#7a3f4a', '#3a4a3a', '#5a4a68'][i]} />)}
+        <Bx p={[0, 1.7, 0]} s={[0.08, 0.06, 1.2]} c="#35333a" />
+        {[-0.45, -0.15, 0.15, 0.45].map((z, i) => <Bx key={z} p={[-0.08, 1.2, z]} s={[0.12, 1.0, 0.22]} c={['#2a2f55', '#6b657a', '#3a4a3a', '#5a4a68'][i]} />)}
       </group>
       <Dust box={[-4.8, 4.8, 0.4, 2.6, -5.8, 4]} count={90} size={0.017} vel={[0.004, 0.002, 0.002]} seed={34} color="#ffe2b8" opacity={0.5} />
       <GlowPlane pos={[sweepX * 0.8, 0.03, -2.4]} size={[3.2, 2.2]} color="#9a7cff" opacity={0.09} />

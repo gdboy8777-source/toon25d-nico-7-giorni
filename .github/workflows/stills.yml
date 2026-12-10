@@ -27,6 +27,10 @@ jobs:
         run: npm run check
       - name: Render stills
         run: node scripts/stills.mjs ${{ github.event.inputs.frames }} --comp=$COMP --scale=${{ github.event.inputs.scale }}
+      - name: v19 competitor-gap gate (warm / cool / green / brightness) — FAILS the job on FAIL
+        run: |
+          pip install pillow numpy
+          python3 scripts/audit-measure.py --repo 'out/stills/*.png' | tee out/audit-measure.txt
       - name: Palette gate (channel italiano)
         continue-on-error: true
         run: node scripts/palette.mjs out/stills/*.png --channel=italiano | tee out/palette.txt

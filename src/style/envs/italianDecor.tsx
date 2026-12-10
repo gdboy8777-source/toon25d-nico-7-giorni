@@ -22,7 +22,7 @@ const Tex = (key: string, w: number, h: number, draw: (c: CanvasRenderingContext
 
 const Flag: React.FC<{p: V; rot?: V; s?: number}> = ({p, rot, s = 1}) => (
   <group position={p} rotation={rot}>
-    <Cy p={[0, 0, 0]} r={[0.012, 0.012]} h={0.9 * s} c="#5a4630" seg={6} rot={[0, 0, Math.PI / 2]} />
+    <Cy p={[0, 0, 0]} r={[0.012, 0.012]} h={0.9 * s} c="#4f4b5a" seg={6} rot={[0, 0, Math.PI / 2]} />
     <Bx p={[0.0, -0.2 * s, 0.02]} s={[0.3 * s, 0.2 * s, 0.01]} c={GRN} /><Bx p={[0.3 * s, -0.2 * s, 0.02]} s={[0.3 * s, 0.2 * s, 0.01]} c={WHT} /><Bx p={[0.6 * s, -0.2 * s, 0.02]} s={[0.3 * s, 0.2 * s, 0.01]} c={RED} />
   </group>
 );
@@ -45,40 +45,40 @@ export const AulaDecor: React.FC = () => {
     c.fillStyle = 'rgba(255,255,255,0.12)'; for (let i = 0; i < 40; i++) c.fillRect((i * 97) % w, (i * 53) % h, 28, 3); // chalk dust smears
   });
   const table = Tex('d-tavola', 160, 220, (c, w, h) => {
-    c.fillStyle = '#f1ead8'; c.fillRect(0, 0, w, h); const cols = ['#d86a5a', '#e8b04a', '#7bb36a', '#5a9ad8', '#a86ac8'];
+    c.fillStyle = '#f1ead8'; c.fillRect(0, 0, w, h); const cols = ['#b7acd8', '#e8b04a', '#7bb36a', '#5a9ad8', '#a86ac8'];
     for (let r = 0; r < 7; r++) for (let k = 0; k < 9; k++) { if ((r < 2 && k > 0 && k < 8) || (r >= 5 && k === 0)) continue; c.fillStyle = cols[(r + k) % cols.length]; c.fillRect(8 + k * 16, 22 + r * 26, 14, 22); }
     c.fillStyle = '#2a2f55'; c.fillRect(8, 6, w - 16, 10);
   });
   const colosseo = Tex('d-colosseo', 200, 140, (c, w, h) => {
     c.fillStyle = '#f2b46a'; c.fillRect(0, 0, w, h); c.fillStyle = '#f8d9a0'; c.beginPath(); c.arc(150, 38, 20, 0, 6.3); c.fill();
-    c.fillStyle = '#9c6a46'; c.beginPath(); c.ellipse(100, 100, 82, 26, 0, 0, 6.3); c.fill(); c.fillRect(18, 62, 164, 38);
-    c.fillStyle = '#6a4630'; for (let r = 0; r < 3; r++) for (let k = 0; k < 11; k++) c.fillRect(24 + k * 14.5, 66 + r * 11, 8, 8);
+    c.fillStyle = '#857e9c'; c.beginPath(); c.ellipse(100, 100, 82, 26, 0, 0, 6.3); c.fill(); c.fillRect(18, 62, 164, 38);
+    c.fillStyle = '#5b566a'; for (let r = 0; r < 3; r++) for (let k = 0; k < 11; k++) c.fillRect(24 + k * 14.5, 66 + r * 11, 8, 8);
     c.fillStyle = '#fff'; c.fillRect(0, h - 22, w, 22); c.fillStyle = '#2a2f55'; c.font = 'bold 14px sans-serif'; c.fillText('ROMA  ·  COLOSSEO', 36, h - 7);
   });
-  const ritratto = Tex('d-ritratto', 96, 120, (c, w, h) => { c.fillStyle = '#d8c9a0'; c.fillRect(0, 0, w, h); c.fillStyle = '#3a3040'; c.fillRect(30, 70, 36, 50); c.fillStyle = '#e2bfa0'; c.beginPath(); c.ellipse(48, 46, 18, 22, 0, 0, 6.3); c.fill(); c.fillStyle = '#9a9aa4'; c.beginPath(); c.ellipse(48, 30, 19, 11, 0, Math.PI, 0); c.fill(); });
+  const ritratto = Tex('d-ritratto', 96, 120, (c, w, h) => { c.fillStyle = '#c9c4d8'; c.fillRect(0, 0, w, h); c.fillStyle = '#3a3040'; c.fillRect(30, 70, 36, 50); c.fillStyle = '#e2bfa0'; c.beginPath(); c.ellipse(48, 46, 18, 22, 0, 0, 6.3); c.fill(); c.fillStyle = '#9a9aa4'; c.beginPath(); c.ellipse(48, 30, 19, 11, 0, Math.PI, 0); c.fill(); });
   return (
     <group>
       {/* back wall: blackboard (wood frame + chalk tray), crocifisso, ritratto, tricolore */}
-      <Bx p={[-0.4, 1.85, -6.46]} s={[3.5, 1.4, 0.05]} c="#8a6a44" />
+      <Bx p={[-0.4, 1.85, -6.46]} s={[3.5, 1.4, 0.05]} c="#78728a" />
       <Pl p={[-0.4, 1.85, -6.43]} s={[3.3, 1.2]} map={board} />
-      <Bx p={[-0.4, 1.17, -6.4]} s={[3.5, 0.05, 0.1]} c="#7a5c3a" />
+      <Bx p={[-0.4, 1.17, -6.4]} s={[3.5, 0.05, 0.1]} c="#69647a" />
       {[-1.2, -0.7, 0.4].map((x, i) => <Bx key={i} p={[x, 1.2, -6.38]} s={[0.07, 0.02, 0.02]} c={i === 1 ? '#f4d98a' : '#f4f4f0'} />)}
-      <Bx p={[-0.4, 2.95, -6.45]} s={[0.07, 0.36, 0.03]} c="#4a3220" /><Bx p={[-0.4, 3.04, -6.45]} s={[0.26, 0.06, 0.03]} c="#4a3220" />
+      <Bx p={[-0.4, 2.95, -6.45]} s={[0.07, 0.36, 0.03]} c="#3f3b4a" /><Bx p={[-0.4, 3.04, -6.45]} s={[0.26, 0.06, 0.03]} c="#3f3b4a" />
       <Pl p={[-2.9, 2.2, -6.45]} s={[0.55, 0.7]} map={ritratto} />
-      <Bx p={[-2.9, 2.2, -6.47]} s={[0.62, 0.77, 0.03]} c="#6a4a2a" />
+      <Bx p={[-2.9, 2.2, -6.47]} s={[0.62, 0.77, 0.03]} c="#59546a" />
       <Flag p={[2.2, 2.2, -6.4]} s={1.15} />
       {/* teacher's desk + chair */}
       <group position={[-0.4, 0, -5.55]}>
-        <Bx p={[0, 0.76, 0]} s={[1.5, 0.05, 0.75]} c="#9b7c55" /><Bx p={[0, 0.38, -0.3]} s={[1.4, 0.72, 0.04]} c="#7a6040" />
-        {[-0.7, 0.7].map((x) => <Bx key={x} p={[x, 0.38, 0]} s={[0.04, 0.72, 0.7]} c="#7a6040" />)}
+        <Bx p={[0, 0.76, 0]} s={[1.5, 0.05, 0.75]} c="#89829b" /><Bx p={[0, 0.38, -0.3]} s={[1.4, 0.72, 0.04]} c="#6b667a" />
+        {[-0.7, 0.7].map((x) => <Bx key={x} p={[x, 0.38, 0]} s={[0.04, 0.72, 0.7]} c="#6b667a" />)}
         <Bx p={[-0.4, 0.82, 0.05]} s={[0.32, 0.05, 0.24]} c="#d9534a" /><Bx p={[0.2, 0.83, -0.05]} s={[0.26, 0.06, 0.2]} c="#2f5a8a" />
         <Cy p={[0.55, 0.88, 0.1]} r={[0.04, 0.035]} h={0.12} c="#e8e6f0" seg={10} />
       </group>
       {/* right wall: periodic table, Colosseum print, hooks with jackets */}
       <Pl p={[4.96, 1.9, -3.6]} s={[1.1, 1.5]} rot={R} map={table} />
       <Pl p={[4.96, 1.9, -1.9]} s={[1.4, 1.0]} rot={R} map={colosseo} />
-      <Bx p={[4.94, 1.9, -1.9]} s={[0.03, 1.08, 1.48]} c="#6a4a2a" />
-      {[-0.2, 1.0, 2.2].map((z, i) => <group key={z}><Bx p={[4.92, 1.55, z]} s={[0.06, 0.05, 0.5]} c="#6a4a2a" /><Bx p={[4.84, 1.1, z]} s={[0.1, 0.8, 0.34]} c={['#2f5a8a', '#b5453f', '#4a4a56'][i]} /></group>)}
+      <Bx p={[4.94, 1.9, -1.9]} s={[0.03, 1.08, 1.48]} c="#59546a" />
+      {[-0.2, 1.0, 2.2].map((z, i) => <group key={z}><Bx p={[4.92, 1.55, z]} s={[0.06, 0.05, 0.5]} c="#59546a" /><Bx p={[4.84, 1.1, z]} s={[0.1, 0.8, 0.34]} c={['#2f5a8a', '#b5453f', '#4a4a56'][i]} /></group>)}
       {/* windowsill plants + a globe on the left */}
       {[-4.4, -1.4].map((z) => <Plant key={z} p={[-4.82, 1.08, z + 0.5]} s={0.8} />)}
       <Bx p={[-4.86, 1.04, -1.4]} s={[0.22, 0.04, 2.0]} c="#d8d2c4" />
@@ -90,21 +90,21 @@ export const AulaDecor: React.FC = () => {
 
 /* ============================================================================================ CORRIDOIO */
 export const CorridoioDecor: React.FC = () => {
-  const plaque = Tex('d-targa', 256, 80, (c, w, h) => { c.fillStyle = '#2d3a5e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#d6b36a'; c.lineWidth = 3; c.strokeRect(5, 5, w - 10, h - 10); c.fillStyle = '#f3e7c4'; c.font = 'bold 22px serif'; c.fillText('LICEO SCIENTIFICO', 32, 34); c.font = '20px serif'; c.fillText('“Galileo Galilei”', 56, 62); });
-  const vit = Tex('d-vitruvio', 128, 160, (c, w, h) => { c.fillStyle = '#e9dcb8'; c.fillRect(0, 0, w, h); c.strokeStyle = '#4a3a2a'; c.lineWidth = 2.5; c.beginPath(); c.arc(64, 82, 48, 0, 6.3); c.stroke(); c.strokeRect(24, 38, 80, 80); c.beginPath(); c.moveTo(64, 50); c.lineTo(64, 100); c.moveTo(30, 74); c.lineTo(98, 74); c.moveTo(64, 100); c.lineTo(48, 130); c.moveTo(64, 100); c.lineTo(80, 130); c.stroke(); c.beginPath(); c.arc(64, 44, 8, 0, 6.3); c.stroke(); });
-  const trofei = Tex('d-trofei', 192, 128, (c, w, h) => { c.fillStyle = '#2a2236'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(190,210,240,0.16)'; c.fillRect(0, 0, w, h); for (let s = 0; s < 2; s++) { c.fillStyle = '#4a3a2e'; c.fillRect(6, 44 + s * 54, w - 12, 5); } [[30, 44], [78, 44], [136, 44], [50, 98], [112, 98]].forEach(([x, y], i) => { c.fillStyle = i % 2 ? '#d9b44a' : '#c0c4cc'; c.beginPath(); c.moveTo(x - 12, y - 28); c.lineTo(x + 12, y - 28); c.lineTo(x + 7, y - 8); c.lineTo(x - 7, y - 8); c.fill(); c.fillRect(x - 3, y - 8, 6, 8); c.fillRect(x - 9, y - 2, 18, 3); }); });
+  const plaque = Tex('d-targa', 256, 80, (c, w, h) => { c.fillStyle = '#2d3a5e'; c.fillRect(0, 0, w, h); c.strokeStyle = '#bab0d6'; c.lineWidth = 3; c.strokeRect(5, 5, w - 10, h - 10); c.fillStyle = '#f3e7c4'; c.font = 'bold 22px serif'; c.fillText('LICEO SCIENTIFICO', 32, 34); c.font = '20px serif'; c.fillText('“Galileo Galilei”', 56, 62); });
+  const vit = Tex('d-vitruvio', 128, 160, (c, w, h) => { c.fillStyle = '#e9dcb8'; c.fillRect(0, 0, w, h); c.strokeStyle = '#423f4a'; c.lineWidth = 2.5; c.beginPath(); c.arc(64, 82, 48, 0, 6.3); c.stroke(); c.strokeRect(24, 38, 80, 80); c.beginPath(); c.moveTo(64, 50); c.lineTo(64, 100); c.moveTo(30, 74); c.lineTo(98, 74); c.moveTo(64, 100); c.lineTo(48, 130); c.moveTo(64, 100); c.lineTo(80, 130); c.stroke(); c.beginPath(); c.arc(64, 44, 8, 0, 6.3); c.stroke(); });
+  const trofei = Tex('d-trofei', 192, 128, (c, w, h) => { c.fillStyle = '#2a2236'; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(190,210,240,0.16)'; c.fillRect(0, 0, w, h); for (let s = 0; s < 2; s++) { c.fillStyle = '#43404a'; c.fillRect(6, 44 + s * 54, w - 12, 5); } [[30, 44], [78, 44], [136, 44], [50, 98], [112, 98]].forEach(([x, y], i) => { c.fillStyle = i % 2 ? '#d9b44a' : '#c0c4cc'; c.beginPath(); c.moveTo(x - 12, y - 28); c.lineTo(x + 12, y - 28); c.lineTo(x + 7, y - 8); c.lineTo(x - 7, y - 8); c.fill(); c.fillRect(x - 3, y - 8, 6, 8); c.fillRect(x - 9, y - 2, 18, 3); }); });
   return (
     <group>
       {/* fluorescent strips down the ceiling (emissive) + soft glow */}
       {[1.2, -2.2, -5.6, -9.0, -12.2].map((z) => <group key={z}><Bx p={[0, 3.27, z]} s={[0.34, 0.04, 1.6]} c="#f4f7ff" unlit mul={1.6} /><Gl p={[0, 3.0, z]} s={1.6} c={[225, 235, 255]} /></group>)}
       {/* right wall furniture */}
       <Pl p={[2.66, 1.6, -3.2]} s={[1.5, 1.0]} rot={R} map={trofei} />
-      <Bx p={[2.64, 1.6, -3.2]} s={[0.05, 1.1, 1.6]} c="#7a5c3a" />
+      <Bx p={[2.64, 1.6, -3.2]} s={[0.05, 1.1, 1.6]} c="#69647a" />
       <Pl p={[2.66, 2.35, -6.2]} s={[1.3, 0.4]} rot={R} map={plaque} />
       <Pl p={[2.66, 1.7, -7.8]} s={[0.75, 0.95]} rot={R} map={vit} />
-      <Bx p={[2.64, 1.7, -7.8]} s={[0.04, 1.02, 0.82]} c="#5a4630" />
+      <Bx p={[2.64, 1.7, -7.8]} s={[0.04, 1.02, 0.82]} c="#4f4b5a" />
       {[-0.4, -6.9, -9.8].map((z, i) => <group key={z}>
-        <Bx p={[2.38, 0.46, z]} s={[0.4, 0.06, 1.5]} c="#8a6a44" />{[-0.65, 0.65].map((o) => <Bx key={o} p={[2.38, 0.22, z + o]} s={[0.36, 0.44, 0.05]} c="#3a3a44" />)}
+        <Bx p={[2.38, 0.46, z]} s={[0.4, 0.06, 1.5]} c="#78728a" />{[-0.65, 0.65].map((o) => <Bx key={o} p={[2.38, 0.22, z + o]} s={[0.36, 0.44, 0.05]} c="#3a3a44" />)}
         {i === 0 ? <Bx p={[2.34, 0.62, z + 0.3]} s={[0.3, 0.22, 0.4]} c="#2f5a8a" /> : null}
       </group>)}
       <Plant p={[2.25, 0, 1.6]} s={1.5} c="#3f8a4e" /><Plant p={[-2.3, 0, -10.8]} s={1.3} />
@@ -130,18 +130,18 @@ export const CameraDecor: React.FC = () => {
       <Pl p={[2.17, 2.12, 0.65]} s={[1.0, 0.28]} rot={R} map={sciarpa} />
       {/* shelf with books, moka, vinyl records */}
       <group position={[2.0, 1.2, 1.9]}>
-        <Bx p={[0, 0, 0]} s={[0.3, 0.04, 1.3]} c="#7a6040" />
+        <Bx p={[0, 0, 0]} s={[0.3, 0.04, 1.3]} c="#6b667a" />
         {['#c8323c', '#2f5aa0', '#e8b830', '#3f8a4e', '#f2efe6', '#7a4aa0', '#c8323c'].map((c, i) => <Bx key={i} p={[0, 0.17, -0.5 + i * 0.075]} s={[0.2, 0.3 + (i % 3) * 0.03, 0.06]} c={c} rot={[0, 0, i === 6 ? 0.18 : 0]} />)}
         <Cy p={[0, 0.14, 0.2]} r={[0.05, 0.075]} h={0.2} c="#c9ced8" seg={8} /><Cy p={[0, 0.27, 0.2]} r={[0.0, 0.05]} h={0.06} c="#c9ced8" seg={8} />
         <Cy p={[0.0, 0.2, 0.5]} r={[0.17, 0.17]} h={0.012} c="#15131c" seg={20} rot={[0, 0, Math.PI / 2]} />
       </group>
       {/* acoustic guitar leaning on the left wall, skateboard, football, sneakers */}
-      <group position={[-2.0, 0, 1.6]} rotation={[0, 0.2, 0]}><Sp p={[0, 0.3, 0]} s={[0.17, 0.22, 0.05]} c="#b5703a" /><Sp p={[0, 0.58, 0]} s={[0.12, 0.14, 0.05]} c="#b5703a" /><Bx p={[0, 0.98, 0]} s={[0.04, 0.6, 0.03]} c="#3a2a1e" /><Cy p={[0, 0.38, 0.05]} r={[0.05, 0.05]} h={0.01} c="#15131c" seg={10} rot={[Math.PI / 2, 0, 0]} /></group>
+      <group position={[-2.0, 0, 1.6]} rotation={[0, 0.2, 0]}><Sp p={[0, 0.3, 0]} s={[0.17, 0.22, 0.05]} c="#b5703a" /><Sp p={[0, 0.58, 0]} s={[0.12, 0.14, 0.05]} c="#b5703a" /><Bx p={[0, 0.98, 0]} s={[0.04, 0.6, 0.03]} c="#33303a" /><Cy p={[0, 0.38, 0.05]} r={[0.05, 0.05]} h={0.01} c="#15131c" seg={10} rot={[Math.PI / 2, 0, 0]} /></group>
       <Bx p={[-2.0, 0.5, 0.6]} s={[0.04, 0.9, 0.22]} c="#d9534a" rot={[0, 0, -0.12]} />
       <Sp p={[1.6, 0.11, 2.4]} s={[0.11, 0.11, 0.11]} c="#f2efe6" />
       {[[1.2, 2.7], [1.38, 2.6]].map(([x, z], i) => <group key={i}><Bx p={[x, 0.05, z]} s={[0.12, 0.1, 0.3]} c={i ? '#e8e6f0' : '#c8323c'} rot={[0, 0.3 + i * 0.4, 0]} /></group>)}
       {/* rug + string of paper lanterns + desk-lamp glow already exist; add warm rug */}
-      <Bx p={[0.2, 0.012, 0.8]} s={[1.7, 0.02, 1.2]} c="#a85a4a" /><Bx p={[0.2, 0.014, 0.8]} s={[1.4, 0.02, 0.9]} c="#d6a85a" />
+      <Bx p={[0.2, 0.012, 0.8]} s={[1.7, 0.02, 1.2]} c="#8f87a8" /><Bx p={[0.2, 0.014, 0.8]} s={[1.4, 0.02, 0.9]} c="#b5abd6" />
       <Plant p={[1.8, 0, -3.8]} s={1.3} />
     </group>
   );

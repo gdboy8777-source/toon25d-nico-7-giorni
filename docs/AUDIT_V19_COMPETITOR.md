@@ -184,3 +184,39 @@ python3 scripts/audit-measure.py --repo 'out/stills/Episode-nico-7-giorni_f*.png
 | D | P1-8 lighting, P2 polish, P3 process | finish |
 
 After each phase: re-render the 16 key frames (`npm run stills:nico` list in the agent prompt) + the 24-frame sequence, run `audit-measure.py`, and **paste the before/after pair next to `audit_v19/cmp_*.jpg`**.
+
+---
+
+## Status (end of the first v19 implementation pass)
+
+Measured with `scripts/audit-measure.py` on the 16 key frames (`--scale=0.5`, same frame numbers as the baseline), before → after:
+
+| metric | v18 baseline | after v19 | pass band | |
+|---|---|---|---|---|
+| warm px | 0.226 | **0.034** | ≤ 0.10 | PASS |
+| cool px | 0.132 | **0.279** | 0.18–0.45 | PASS |
+| green px | 0.026 | **0.003** | ≤ 0.04 | PASS |
+| mean V | 0.421 | **0.375** | 0.28–0.40 | PASS |
+
+Before/after pairs: `docs/audit_v19/after_P0_*.jpg`, insert/stadium stills `after_P0-4_insert_*.jpg`, numbers `metrics_v19_after_P0.json`.
+
+**Done (rendered and looked at)**
+* **P0-1 colour script** – grey-violet walls/dado/floor/desks (`liceo.tsx`, `italianDecor.tsx`, via `scripts/recolor-v19.py`), cold set grades (sat 1.5→1.1, warm tint removed), `tod.ts` day = same palette ×1.15, sat ×0.8 (no ×1.5 / warm tint). Warm only from practicals.
+* **P0-2 crowd** – `fillCrowd()` in `epshot.ts`: extras sampled inside the camera cone, 3 depth bands behind the principal, `res 0.3`, corridor walkers both ways. `node scripts/crowd-count.mjs` (heads inside the frustum, occlusion not tested): aula wide median 42 (min 38), aula two 16, aula ots 11; corridor wide 27, two 21; party wide 55, party two 24; stadium shot 420 instanced billboards (`stadio` env, beat "tutti quelli del liceo"). **Exceptions:** `camera_nico` / `bagno_nico` (private rooms) intentionally have no crowd; party wides with `empty:true` (min 1); `piazza` wides keep the old 13.
+* **P0-3 camera** – 9 close variants (`cv`: std/low/high/ots/profile/xcu/locked/pullout/dutch) + `motion` (hold/push/pull/drift) authored by `scripts/assign-camera.mjs`, consumed in `epshot.ts` / `recipes.motionCam` (cubic in-out + 0.3 s lead, `CamSpec.lead`). Lint now prints the histogram and **fails** on a variant > 25 %, equal neighbours, hold < 35 % (now 41 %), whips > 10 % (6.8 %). Largest share: std 16 %.
+* **P0-4 inserts** – `src/style/envs/inserts.tsx`: 3-D table + mitten hands (5 poses), phone with readable chat UI, notebook, writing with pen (progressive handwriting), wrist-watch, instrument case, bar-chart board, rainy window reflection. 22 inserts (one per ≈ 29 s; `insertEverySec` 40→36 is now a lint **error**).
+* **P1-5 (partly)** – `STYLE.mode = 'minimal'` (default): no cheek blush (except strong-flush emotions), no cheek contour, no under-eye bags, no nose hook on turns. **P1-6** – collar is now back half-ellipse + front V, no closed ring (f5361, f5570 checked).
+* **P1-7 (partly)** – every speaking beat gets a gesture (`acting.ts`), weight shift every 1.5–3 s with dx ±0.02 m / rz ±0.02, question → head tilt ≈ 6°.
+* **P3** – `audit-measure.py` in `stills.yml` (job fails on FAIL), new `preview.yml` (540p, 8 shards, with sound, joined), changelog moved to `docs/CHANGELOG.md`.
+
+**Still open (not claimed as done)**
+* **Hold-shot motion acceptance (mean |Δ| < 0.5)** is *not* demonstrated: the 24-frame sequence f5570-5593 still shows 3.1–5.9 mean |Δ|/frame. Film grain (floor ≈ 3 at 0.4 scale), redrawn crowd sprites and the faster weight shift all contribute; I did not separate them. Needs a grain-off still run on a `hold` beat.
+* P1-5: single brow line / one mouth stroke / "outer lash tick only for female" were **not** implemented (only the removals above); the forehead ticks on f249, the ahoge wire ("attach at the crown, thicker, looped") and the ≥ 4 visemes with different sequences per speaker are untouched.
+* P1-7: gesture is guaranteed by code on every speaking beat, but the "≥ 70 % of dialogue beats show a gesture or prop" test was not measured on the render; head-lags-body-by-3-frames overlap is not implemented; held props (coffee/book) not added.
+* P1-8 lighting: no named-practical bloom pass, no floor light shafts / glossy floor reflection, no pale outer halo on characters (rim is still the old one).
+* P2: OTS foreground head cut-off, seated-neck framing, green glow blob in f1389 not re-checked; wides still use `fov+2` of the old table (≥ 24 holds).
+* Inserts: hands are blocky (sleeve boxes read as grey bars), objects sit small in frame (camera lowered to 0.72 m after the last render – not re-rendered), no "TV with mini scene".
+* Profile variant is only a max body/head turn (sprites are camera-facing billboards, no true 90° view).
+* Split pieces (beats > 5 s) get a rotated camera variant from `split.ts`, not covered by the lint.
+* The 540p preview workflow was written but not run (needs `SOURCE_PASSPHRASE`); no full film was rendered.
+* Security: the GitHub token pasted in chat should be revoked.

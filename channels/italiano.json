@@ -13,7 +13,7 @@
     "shortShotShare": 0.1,
     "closeOtsTwoMin": 0.55,
     "wideMax": 0.2,
-    "insertEverySec": 40,
+    "insertEverySec": 36,
     "wpmMax": 205,
     "cutOnWordsTol": 0.4
   },

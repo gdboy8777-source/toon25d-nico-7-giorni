@@ -47,7 +47,21 @@ if (cnt('close') + cnt('ots') + cnt('two') < G.closeOtsTwoMin) errs.push(`close 
 let last = b[0].start, maxGap = 0;
 for (const x of b) if (x.framing === 'insert') { maxGap = Math.max(maxGap, x.start - last); last = x.start; }
 maxGap = Math.max(maxGap, b[b.length - 1].end - last);
-if (total > 60 && maxGap > G.insertEverySec) warn.push(`no insert (notebook/phone/table) for ${maxGap.toFixed(0)} s — reference has one every 20–30 s`);
+const nIns = b.filter((x) => x.framing === 'insert').length;
+if (total > 60 && maxGap > G.insertEverySec) errs.push(`no insert (object shot) for ${maxGap.toFixed(0)} s — channel.grammar.insertEverySec = ${G.insertEverySec}`); // v19: was a warning (and the value 40 was unused)
+if (total > 60 && nIns < Math.floor(total / 35)) errs.push(`only ${nIns} insert beats — need ≥ ${Math.floor(total / 35)} (≈ one per 30 s)`);
+// ---- v19 P0-3: camera variants + motion (only enforced when the storyboard carries them) ----
+const label = (x) => (x.framing === 'close' ? x.cv || 'std' : x.framing);
+const hist = {}; b.forEach((x) => { hist[label(x)] = (hist[label(x)] || 0) + 1; });
+console.log('camera variants:', Object.entries(hist).sort((p, q) => q[1] - p[1]).map(([k, v]) => `${k} ${v} (${((v / b.length) * 100).toFixed(0)} %)`).join(' · '));
+if (b.some((x) => x.motion)) {
+  for (const [k, v] of Object.entries(hist)) if (k !== 'close' && v / b.length > 0.25) errs.push(`variant "${k}" is ${((v / b.length) * 100).toFixed(0)} % of the shots (max 25 %)`);
+  for (let i = 1; i < b.length; i++) if (b[i].framing === 'close' && b[i - 1].framing === 'close' && b[i].cv && b[i].cv === b[i - 1].cv) errs.push(`beats ${i - 1}/${i}: identical camera variant "${b[i].cv}" back to back`);
+  const mh = {}; b.forEach((x) => { mh[x.motion] = (mh[x.motion] || 0) + 1; });
+  console.log('motion:', Object.entries(mh).map(([k, v]) => `${k} ${v} (${((v / b.length) * 100).toFixed(0)} %)`).join(' · '));
+  if ((mh.hold || 0) / b.length < 0.35) errs.push(`hold shots ${(((mh.hold || 0) / b.length) * 100) | 0} % — need ≥ 35 %`);
+  const whips = b.filter((x) => x.transition === 'whip').length; if (whips / b.length > 0.1) errs.push(`whip transitions ${((whips / b.length) * 100) | 0} % — max 10 %`);
+}
 for (let i = 1; i < b.length; i++) if (b[i].framing === b[i - 1].framing && b[i].env === b[i - 1].env && (b[i].cast || [])[0] === (b[i - 1].cast || [])[0] && b[i].framing !== 'insert') warn.push(`beats ${i - 1}/${i}: identical framing+env+subject (jump cut)`);
 // Bangla counts words by whitespace too; wpm is language dependent so it is only a warning
 const words = b.reduce((n, x) => n + (x.text || '').split(/\s+/).filter(Boolean).length, 0);

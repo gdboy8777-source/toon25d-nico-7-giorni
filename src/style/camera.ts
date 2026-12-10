@@ -12,6 +12,8 @@ export interface CamSpec {
   ease?: EaseName;
   /** circle the point `center` instead of linear pos interpolation (degrees) */
   orbit?: {center: V3; radius: number; from: number; to: number; height?: number | [number, number]};
+  /** v19: seconds of stillness before the move starts (a real operator needs ~0.3 s to start a push) */
+  lead?: number;
   handheld?: number; // 0..1.5
   /** v9: walking-operator step bob (0..1.5): vertical footfall bounce + roll sway at ~1.9 Hz, on top of the handheld noise */
   bob?: number;
@@ -40,7 +42,8 @@ export interface CamState {
 }
 
 export function evalCam(c: CamSpec, t: number, dur: number): CamState {
-  const e = ease[c.ease ?? 'inOut'](clamp(t / Math.max(0.001, dur)));
+  const lead = c.lead ?? 0;
+  const e = ease[c.ease ?? 'inOut'](clamp((t - lead) / Math.max(0.001, dur - lead)));
   const bKey = c.b ?? c.a;
   let pos = lerp3(c.a.pos, bKey.pos, e);
   const look = lerp3(c.a.look, bKey.look, e);
