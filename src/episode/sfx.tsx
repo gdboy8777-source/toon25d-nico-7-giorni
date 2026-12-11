@@ -37,8 +37,9 @@ export const audioMix = (ch: Channel, hasNarration: boolean) => {
   const a = ch.audio ?? {narration: 1, sfx: 0.06, ambience: 0.04, music: 0.035};
   const cap = 0.1 * a.narration; // THE LAW: never louder than a tenth of the voice
   const duck = hasNarration ? 0.7 : 1;
-  // v24: bg music = exactly narration/16 (user spec), CONSTANT — it is a music BED, not a ducking layer; loops full video.
-  return {narration: a.narration, sfx: Math.min(cap, a.sfx) * duck, ambience: Math.min(cap, a.ambience) * duck, music: a.narration / 16};
+  // v24: bg music = CONSTANT music BED (not a ducking layer); loops full video.
+  // v24.2 (user: "ektu barao"): narration/10 — a touch louder than the old /16, still 20 dB under the voice.
+  return {narration: a.narration, sfx: Math.min(cap, a.sfx) * duck, ambience: Math.min(cap, a.ambience) * duck, music: a.narration / 10};
 };
 
 export function planSfx(beats: Beat[], shots: CompiledShot[], from: number[], fps: number, ch: Channel, hasNarration: boolean): {events: SfxEvent[]; beds: AmbBed[]; mix: ReturnType<typeof audioMix>} {
