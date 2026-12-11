@@ -1,5 +1,5 @@
 import React, {useMemo} from 'react';
-import {Audio, Sequence, interpolate, staticFile} from 'remotion';
+import {Audio, Sequence, interpolate, staticFile, useVideoConfig} from 'remotion';
 import type {Beat} from './types';
 import type {CompiledShot} from './recipes';
 import {camKind} from './recipes';
@@ -34,10 +34,10 @@ const STING: Partial<Record<string, SfxName>> = {
 const LEN: Record<SfxName, number> = {whoosh: 0.55, pop: 0.14, tick: 0.05, paper: 0.28, ding: 1.1, boing: 0.55, heart: 0.7, sad: 0.95, zap: 0.55, tension: 1.3, dizzy: 1.05, evil: 1.0, sparkle: 0.7, step: 0.11, kiss: 0.16};
 
 export const audioMix = (ch: Channel, hasNarration: boolean) => {
-  const a = ch.audio ?? {narration: 1, sfx: 0.06, ambience: 0.04};
+  const a = ch.audio ?? {narration: 1, sfx: 0.06, ambience: 0.04, music: 0.035};
   const cap = 0.1 * a.narration; // THE LAW: never louder than a tenth of the voice
   const duck = hasNarration ? 0.7 : 1;
-  return {narration: a.narration, sfx: Math.min(cap, a.sfx) * duck, ambience: Math.min(cap, a.ambience) * duck};
+  return {narration: a.narration, sfx: Math.min(cap, a.sfx) * duck, ambience: Math.min(cap, a.ambience) * duck, music: Math.min(cap, a.music ?? 0.035) * duck};
 };
 
 export function planSfx(beats: Beat[], shots: CompiledShot[], from: number[], fps: number, ch: Channel, hasNarration: boolean): {events: SfxEvent[]; beds: AmbBed[]; mix: ReturnType<typeof audioMix>} {
@@ -83,8 +83,16 @@ export function planSfx(beats: Beat[], shots: CompiledShot[], from: number[], fp
 
 export const Sfx: React.FC<{beats: Beat[]; shots: CompiledShot[]; from: number[]; fps: number; ch: Channel; hasNarration: boolean}> = ({beats, shots, from, fps, ch, hasNarration}) => {
   const plan = useMemo(() => planSfx(beats, shots, from, fps, ch, hasNarration), [beats, shots, from, fps, ch, hasNarration]);
+  const {durationInFrames: total} = useVideoConfig();
   return (
     <>
+      {/* v21 music bed: one gentle 4-chord pad loop under the whole episode (film-critic audit: 687 s of voice with NO melodic support).
+          Hard-capped at the 0.1-of-narration law by audioMix; fades in over 2 s and out over 3 s. */}
+      <Audio
+        src={staticFile('sfx/music_pad.wav')}
+        loop
+        volume={(f) => plan.mix.music * interpolate(f, [0, 60, Math.max(61, total - 90), Math.max(62, total - 1)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
+      />
       {plan.beds.map((bd, i) => (
         <Sequence key={`b${i}`} from={bd.from} durationInFrames={Math.max(1, bd.dur)} layout="none">
           <Audio

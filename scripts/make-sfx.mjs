@@ -70,4 +70,25 @@ write('amb_hum', loopify(mix(gain(lp(brown(L), 220), 0.9), mk(L, (t) => (Math.si
 { const b = mix(gain(lp(brown(L), 900), 0.5)); for (let k = 0; k < 3; k++) place(b, chirp(3200 + rnd() * 1200), 0.5 + rnd() * (L - 1.2), 0.08); write('amb_street', loopify(b, 0.8)); }
 { const n = bp(mk(L, () => noise()), 350, 2600); const w = mk(L, (t, i) => n[i] * (0.35 + 0.25 * Math.sin(TAU * 0.45 * t) + 0.15 * Math.sin(TAU * 0.83 * t + 1))); const b = mix(gain(lp(brown(L), 300), 0.4), gain(w, 0.7)); for (let k = 0; k < 7; k++) place(b, mk(0.2, (t) => Math.sin(TAU * (350 + 380 * t / 0.2) * t) * Math.sin(Math.PI * t / 0.2) ** 2), rnd() * (L - 0.6), 0.1); write('amb_water', loopify(b, 0.8)); }
 { const b = mix(gain(lp(brown(L), 800), 0.4), murmur(L, 4, 0.7), mk(L, (t) => Math.sin(TAU * 110 * t) * 0.025)); place(b, mk(1.2, (t) => (Math.sin(TAU * 880 * t) + (t > 0.3 ? Math.sin(TAU * 1175 * t) : 0)) * Math.exp(-t * 3.5) * 0.4), 2.2, 0.15); write('amb_hall', loopify(b, 0.8)); }
+/* v21 MUSIC BED (film-critic audit: 687 s of narration + ambience with NO melodic support).
+   A gentle 4-chord pad loop (Am – F – C – G, 8 s each = 32 s seamless loop) in soft sine voices with slow tremolo.
+   It plays under the whole episode at channel.audio.music (0.035 — well under the 0.1-of-narration law). */
+{
+  const CHORDS = [[110, 130.81, 164.81], [87.31, 110, 130.81], [130.81, 164.81, 196], [98, 123.47, 146.83]];
+  const CH = 8, XF = 1.2, LOOP = CH * CHORDS.length;
+  const b = new Float32Array(Math.floor((LOOP + XF) * SR));
+  CHORDS.forEach((chord, ci) => {
+    const voice = mk(CH + XF, (t) => {
+      const trem = 0.88 + 0.12 * Math.sin(TAU * 0.11 * t + ci * 1.7);
+      let s = 0;
+      chord.forEach((f, i) => {
+        const a = Math.min(1, t / 1.8) * Math.min(1, (CH + XF - t) / XF) * (1 - i * 0.15);
+        s += a * (Math.sin(TAU * f * t + i * 2.1) + 0.22 * Math.sin(TAU * 2 * f * t + i)) * trem;
+      });
+      return s / 3;
+    });
+    place(b, voice, ci * CH, 1);
+  });
+  write('music_pad', lp(loopify(b, XF), 2200));
+}
 console.log('wrote', fs.readdirSync(out).length, 'files to', out);
