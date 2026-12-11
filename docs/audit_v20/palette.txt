@@ -1,0 +1,14 @@
+PASS  out/stills/Episode-nico-7-giorni_f0948.png  rgb(69,58,69)  V 0.271  S 0.159
+PASS  out/stills/Episode-nico-7-giorni_f14060.png  rgb(81,78,94)  V 0.369  S 0.170
+PASS  out/stills/Episode-nico-7-giorni_f15640.png  rgb(53,50,67)  V 0.263  S 0.254
+FAIL  out/stills/Episode-nico-7-giorni_f20150.png  rgb(52,51,60)  V 0.235  S 0.150
+PASS  out/stills/Episode-nico-7-giorni_f2073.png  rgb(89,89,106)  V 0.416  S 0.160
+PASS  out/stills/Episode-nico-7-giorni_f2260.png  rgb(88,84,99)  V 0.388  S 0.152
+PASS  out/stills/Episode-nico-7-giorni_f2580.png  rgb(53,50,72)  V 0.282  S 0.306
+PASS  out/stills/Episode-nico-7-giorni_f2800.png  rgb(70,61,72)  V 0.282  S 0.153
+FAIL  out/stills/Episode-nico-7-giorni_f3860.png  rgb(47,46,61)  V 0.239  S 0.246
+PASS  out/stills/Episode-nico-7-giorni_f8330.png  rgb(52,51,80)  V 0.314  S 0.362
+PASS  out/stills/Episode-nico-7-giorni_f8340.png  rgb(52,51,80)  V 0.314  S 0.362
+PASS  out/stills/Episode-nico-7-giorni_f8350.png  rgb(52,51,80)  V 0.314  S 0.362
+
+mean V 0.307  S 0.236   channel italiano: film mean V 0.38 / S 0.21   band V 0.24-0.53  S 0.1-0.38
