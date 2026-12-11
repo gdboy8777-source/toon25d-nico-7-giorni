@@ -29,12 +29,21 @@ export function timeline(sb: Storyboard, fps = epFps(sb)) {
 /** v19 P0-4: an insert is an OBJECT in a 3-D world (hands + phone / notebook / watch / case / board / window), shot top-down or frontal, mostly locked-off. */
 function insertShot(b: Beat, dur: number, bar: number, overlay: React.ReactNode): ShotSpec {
   const ins = b.insert!, top = INSERT_TOPDOWN.includes(ins.kind);
-  const a = top ? {pos: [0.0, 0.72, 0.1] as [number, number, number], look: [0, 0.02, 0] as [number, number, number], fov: 34}
-    : {pos: [0, 0.52, 1.25] as [number, number, number], look: [0, 0.5, -0.4] as [number, number, number], fov: 34};
+  // v21 A1: one fixed lens for every object put the phone/watch TINY in an empty desk (f0534/f6580/f8208/f12671/f18742). Per-kind
+  // distance/lens now frames each object at 70-85% of the frame height (the classic object-insert size). Notebook keeps the wide
+  // top-down (it is 38 cm long); the board moves in tight (A3) so its title and bars are actually readable.
+  const TOP_CAM: Record<string, {y: number; fov: number}> = {
+    phone: {y: 0.46, fov: 26}, watch: {y: 0.5, fov: 26}, case: {y: 0.66, fov: 30}, notebook: {y: 0.72, fov: 34}, writing: {y: 0.72, fov: 34},
+  };
+  const tc = TOP_CAM[ins.kind] ?? {y: 0.6, fov: 30};
+  const a = top ? {pos: [0.0, tc.y, 0.1] as [number, number, number], look: [0, 0.02, 0] as [number, number, number], fov: tc.fov}
+    : ins.kind === 'board'
+      ? {pos: [0, 0.5, 1.02] as [number, number, number], look: [0, 0.5, -0.4] as [number, number, number], fov: 30}
+      : {pos: [0, 0.52, 1.25] as [number, number, number], look: [0, 0.5, -0.4] as [number, number, number], fov: 34};
   const hold = b.motion === 'hold';
   const f = top ? [0, -0.1, -0.011] : [0, 0, 0.1];
   void f;
-  const bK = hold ? undefined : {...a, pos: [a.pos[0], a.pos[1] - (top ? 0.1 : 0.0), a.pos[2] - (top ? 0.0 : 0.25)] as [number, number, number]};
+  const bK = hold ? undefined : {...a, pos: [a.pos[0], a.pos[1] - (top ? Math.min(0.1, a.pos[1] * 0.14) : 0.0), a.pos[2] - (top ? 0.0 : 0.25)] as [number, number, number]};
   return {
     env: 'insert_desk' as ShotSpec['env'], dur, bar, tod: b.tod === 'day' ? undefined : b.tod,
     cam: {a, b: bK, ease: 'inOut', lead: 0.3, handheld: hold ? 0.05 : 0.15, dof: top ? 5 : 3, focus: [{t: 0, p: top ? [0, 0.03, 0] : [0, 0.5, -0.4]}], seed: b.seed},

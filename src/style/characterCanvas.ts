@@ -746,10 +746,11 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
   } else if (kind === 'frown' || kind === 'wail' || kind === 'wavy') {
     viseme(vi, my + 9, 19 + o * 0.28);
   } else if (kind === 'grimace' || kind === 'clench') {
-    const w = 27 + o * 0.15, h = 4 + o * 1.0;
-    ctx.beginPath(); ctx.moveTo(-w, my - 2); ctx.lineTo(w, my - 2); ctx.lineTo(w - 5, my + 3 + h); ctx.lineTo(-w + 5, my + 3 + h); ctx.closePath();
+    // v21 A2: the hard-cornered trapezoid read as a BLACK SQUARE stuck on the face (f13020) — rounded corners like every other mouth.
+    const w = 27 + o * 0.15, h = 6 + o * 1.0;
+    ctx.beginPath(); ctx.roundRect(-w, my - 2, 2 * w, h, 6);
     finish(7, my + 8 + h * 0.5, 0);
-    ctx.save(); ctx.strokeStyle = '#1a1030'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-w, my + 6); ctx.lineTo(w, my + 6); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.strokeStyle = '#1a1030'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-w + 6, my + 4 + h * 0.45); ctx.lineTo(w - 6, my + 4 + h * 0.45); ctx.stroke(); ctx.restore();
   } else if (kind === 'shout') {
     ctx.beginPath(); ctx.ellipse(0, my + 8, 30 + wob, 12 + o * 1.0, 0, 0, Math.PI * 2);
     finish(6, my + 14 + o * 0.7, 20);

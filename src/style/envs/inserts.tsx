@@ -130,14 +130,15 @@ const chartTex = (lines: string[], progress: number, key: string) => {
   const c = useMemo(() => { const cv = document.createElement('canvas'); cv.width = 960; cv.height = 540; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return {cv, tx}; }, [key]);
   useLayoutEffect(() => {
     const g = c.cv.getContext('2d')!, w = 960, h = 540;
-    g.fillStyle = '#17193a'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#e9ebff'; g.font = `800 46px ${FONT_DISPLAY}`; g.textBaseline = 'alphabetic'; g.fillText((lines[0] ?? '').toUpperCase(), 54, 84);
-    g.font = `600 28px ${FONT_DISPLAY}`; g.fillStyle = '#9aa0d8'; g.fillText(lines[1] ?? '', 54, 126);
+    // v21 A3: #17193a + 46px title read as a dark, unreadable slate at render size (f14369). Lighter slate, bigger type, stronger grid.
+    g.fillStyle = '#252c5e'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#f2f4ff'; g.font = `800 72px ${FONT_DISPLAY}`; g.textBaseline = 'alphabetic'; g.fillText((lines[0] ?? '').toUpperCase(), 54, 96);
+    g.font = `600 42px ${FONT_DISPLAY}`; g.fillStyle = '#c3c9ff'; g.fillText(lines[1] ?? '', 54, 152);
     const n = 7, bw = 80, gap = 38, base = h - 70, vals = [0.18, 0.26, 0.31, 0.45, 0.58, 0.8, 1.0];
-    g.strokeStyle = 'rgba(160,170,230,0.25)'; g.lineWidth = 2; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(54, base - k * 70); g.lineTo(w - 54, base - k * 70); g.stroke(); }
+    g.strokeStyle = 'rgba(190,200,255,0.4)'; g.lineWidth = 3; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(54, base - k * 70); g.lineTo(w - 54, base - k * 70); g.stroke(); }
     for (let i = 0; i < n; i++) {
       const p = Math.max(0, Math.min(1, progress * 1.6 - i * 0.12)), bh = vals[i] * 300 * p, x = 80 + i * (bw + gap);
-      g.fillStyle = i === n - 1 ? '#ffcf5a' : '#6f6cff'; g.fillRect(x, base - bh, bw, bh);
+      g.fillStyle = i === n - 1 ? '#ffd25a' : '#8f96ff'; g.fillRect(x, base - bh, bw, bh);
     }
     c.tx.needsUpdate = true;
   });
@@ -186,11 +187,14 @@ const Watch: React.FC = () => {
   const tex = watchTex(t);
   return (
     <group rotation={[0, -0.35, 0]} position={[0, 0.0, 0]}>
-      {/* v20c: no 3-D hand — the watch alone is the object insert */}
-      <mesh position={[-0.02, 0.03, 0]} scale={[0.17, 0.05, 0.075]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#8286b2" /></mesh>
-      <mesh position={[-0.04, 0.052, 0]} scale={[0.02, 0.006, 0.06]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#222446" /></mesh>
-      <mesh position={[0.0, 0.056, 0]}><cylinderGeometry args={[0.03, 0.03, 0.01, 32]} /><meshLambertMaterial color="#d6d8ee" /></mesh>
-      <mesh position={[0.0, 0.0615, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.026, 32]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
+      {/* v20c: no 3-D hand — the watch alone is the object insert.
+          v21 A8: the old 5 cm-tall grey slab read as a BOOK with a sticker on it. Slim strap bands + buckle, raised case, bigger bright dial. */}
+      <mesh position={[-0.075, 0.016, 0]} rotation={[0, 0, 0.07]} scale={[0.115, 0.016, 0.05]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#4a4e7e" /></mesh>
+      <mesh position={[0.075, 0.016, 0]} rotation={[0, 0, -0.07]} scale={[0.115, 0.016, 0.05]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#4a4e7e" /></mesh>
+      <mesh position={[-0.132, 0.022, 0]} scale={[0.016, 0.012, 0.06]}><boxGeometry args={[1, 1, 1]} /><meshLambertMaterial color="#c9cde8" /></mesh>
+      <mesh position={[0, 0.032, 0]}><cylinderGeometry args={[0.042, 0.042, 0.018, 32]} /><meshLambertMaterial color="#d6d8ee" /></mesh>
+      <mesh position={[0, 0.0425, 0]}><cylinderGeometry args={[0.037, 0.037, 0.003, 32]} /><meshLambertMaterial color="#f4f5ff" /></mesh>
+      <mesh position={[0, 0.0455, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.034, 32]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
     </group>
   );
 };

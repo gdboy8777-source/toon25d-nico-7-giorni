@@ -2265,7 +2265,7 @@
    "tod": "day",
    "seed": 2118,
    "insert": {
-    "kind": "writing",
+    "kind": "window",
     "lines": [
      "Non lo so ancora.",
      "Perché"
@@ -4215,7 +4215,7 @@
    "tod": "day",
    "seed": 3028,
    "insert": {
-    "kind": "watch",
+    "kind": "notebook",
     "lines": [
      "Nico, non ti ho",
      "mai detto che stavamo",
@@ -6315,7 +6315,7 @@
    "tod": "day",
    "seed": 4133,
    "insert": {
-    "kind": "watch",
+    "kind": "window",
     "lines": [
      "Non vi parlate più"
     ],

@@ -39,10 +39,11 @@ export const AulaDecor: React.FC = () => {
   const board = Tex('d-lavagna', 512, 192, (c, w, h) => {
     c.fillStyle = '#25382f'; c.fillRect(0, 0, w, h);
     const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(255,255,255,0.06)'); g.addColorStop(1, 'rgba(0,0,0,0.12)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-    c.fillStyle = 'rgba(240,240,230,0.85)'; c.font = 'italic 34px serif'; c.fillText('Nel mezzo del cammin', 22, 52); c.fillText('di nostra vita…', 58, 92);
-    c.font = '26px monospace'; c.fillText('x² − 5x + 6 = 0', 290, 150); c.fillText('→ x = 2 ∨ x = 3', 290, 180);
-    c.strokeStyle = 'rgba(240,240,230,0.7)'; c.lineWidth = 3; c.beginPath(); c.arc(90, 150, 26, 0, 6.3); c.moveTo(90, 150); c.lineTo(116, 150); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,0.12)'; for (let i = 0; i < 40; i++) c.fillRect((i * 97) % w, (i * 53) % h, 28, 3); // chalk dust smears
+    // v21 A7: 34px script + monospace scribbles + 40 dust smears read as glyph NOISE at render distance. Bigger Dante, one clean formula line, fewer smears.
+    c.fillStyle = 'rgba(244,244,234,0.92)'; c.font = 'italic 46px serif'; c.fillText('Nel mezzo del cammin', 22, 62); c.fillText('di nostra vita…', 62, 112);
+    c.font = '34px monospace'; c.fillText('x² − 5x + 6 = 0', 272, 160);
+    c.strokeStyle = 'rgba(244,244,234,0.75)'; c.lineWidth = 3; c.beginPath(); c.arc(90, 156, 26, 0, 6.3); c.moveTo(90, 156); c.lineTo(116, 156); c.stroke();
+    c.fillStyle = 'rgba(255,255,255,0.10)'; for (let i = 0; i < 12; i++) c.fillRect((i * 149) % w, (i * 79) % h, 34, 3); // chalk dust smears
   });
   const table = Tex('d-tavola', 160, 220, (c, w, h) => {
     c.fillStyle = '#f1ead8'; c.fillRect(0, 0, w, h); const cols = ['#b7acd8', '#e8b04a', '#7bb36a', '#5a9ad8', '#a86ac8'];

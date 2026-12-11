@@ -159,7 +159,9 @@ export function epShot(c: EpCtx): any {
     const out: ActorSpec[] = [];
     const area = rects.map((q) => (q[1] - q[0]) * (q[3] - q[2])), tot = area.reduce((x, y) => x + y, 0);
     for (let i = 0; i < n; i++) {
-      const band = bands[i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : 2];
+      // v21 A4: strict i%3 alternation laid the extras out in three straight depth ROWS ("school photo"). Weighted-random band pick + the
+      // jittered placement breaks the grid; the near band stays rare so no one crowds the lens.
+      const band = bands[rf() < 0.24 ? 0 : rf() < 0.62 ? 1 : 2];
       for (let k = 0, relax = 0; k < 500; k++) {
         if (k === 250) relax = 1;
         let u = rf() * tot, ri = 0; while (ri < rects.length - 1 && u > area[ri]) { u -= area[ri]; ri++; }
@@ -315,7 +317,11 @@ export function epShot(c: EpCtx): any {
   // single-cast 'ots' variant: a pool extra stands in the foreground with his/her back to the lens. v20b: at -0.7/1.75 the head filled
   // ~95 % of the frame height as a featureless dark ball (f13118 = the audit's "weird dark blur right side"). The ots2 recipe's
   // proportions (partially cut at the frame edge, ~60-70 % height, blurred) read as a real over-the-shoulder — mirror those.
-  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -0.82 * side, 1.35), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.0, seed: seed + 77}] : [];
+  // v21 A5: at rel(S0, -0.82*side, 1.35) the "foreground head" sat only 0.27 m off the camera axis (camU -0.55*side on 'ots') = a giant
+  // blur BALL dead centre (f10740). It now matches the good ots2 proportion (v20b): mostly OUTSIDE the frame edge, partially cut, blurred,
+  // and its depth is clamped to ≥2.6 m from the lens so it can never fill the frame whatever the dolly does.
+  const fgV = Math.max(0.35, camV - 2.6);
+  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -1.35 * side, fgV), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.0, seed: seed + 77}] : [];
   return {
     ...c.base, ...c.whip,
     cam: {a, b: c.pushed(a, c.push), handheld: 0.35, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},
