@@ -85,3 +85,25 @@ fillCrowd extra or the recipes OTS fg). **Fix:** same ≥2.6 m lens clamp applie
 
 Evidence pack: `out/crit2/motion1_b1_acting.jpg`, `motion2_walk.jpg`, `motion3_countdown.jpg`,
 `motion4_transform.jpg`, `singles_a.jpg`, `singles_b.jpg`, `singles_c.jpg`.
+
+---
+
+## ✅ V23 FIX STATUS — ALL 14 ITEMS (round 3 complete)
+
+| Item | Fix | Where |
+|---|---|---|
+| **R1** stadium smudge | sil memo 26→**12** figures, arc ±0.78 rad, **y-variation** ±0.35, lighter `#2c3162`, scale ×0.66–0.92 | `inserts.tsx` Stadium |
+| **B1** frozen puppets | bob 0.045→**0.075** freq ×5 px, sway 0.025→**0.05** at 0.022 freq, breath 0.016, **talk-driven head nod** sin(f·0.38)·3.4 px | `characterCanvas` motion |
+| **B2** lid floor | `lid = (blink<0.6 ? ex.lid : max(ex.lid, 0.42))·blink`, bead height floor 4→5.5 | `characterCanvas` eyes |
+| **B3** talk no-flap | `chatter(k)` seeded talk windows → two-shot principals (noisy only in conversation beats; holds stay deadpan) | `epshot` subjX/mateX |
+| **B4** bg tone | `BG_FACES_DARK/BG_SPEAK_DARK` pools keyed on `emo ∪ inferEmotion(text) ∪ screen==black` — crowds at the cliffhanger no longer giggle | `epshot` + `recipes` groupsAt |
+| **C1** overlay clip | PhoneScreen inset 90→**140 px** + rotateY 13→9° (perspective was magnifying the panel past the inset) | `screens.tsx` |
+| **C2** lamp in video | party pendant [-2.6,-3.1]→**[-3.9,-4.3]** (corner) — no more lampshade across the video window/hero's head | `liceo.tsx` CasaMatteo |
+| **C3** lens-stare | bg/seated lookX side-biased ±(0.3–0.95) | `epshot` |
+| **C4** fg blur heads | fgHead u −1.35→**−1.7**, scale 1.0→0.92; crowd lens-floor 1.1→**1.45** | `epshot` |
+| **D1** bored decision | b36 `face: 'awe'` (explicit face beats inference) | `nico-7-giorni.json` |
+| **D2** teeth boxes | teeth/grimace fill alpha `0.5+0.5·min(1, res·1.5)` — grey at crowd res, white on principals | `characterCanvas` talkMouth |
+| **R2** frog eyes | eyeW·eyeH product clamp ≥0.88 (sqrt-k both) | `characterCanvas` eyes |
+| **R3** big-Mickey ears | back-head ears 15×23→**12×19** | `characterCanvas` |
+
+Verification: `docs/crit2/v23cmp1.jpg` (R1/B2/D1/B4) · `v23cmp2.jpg` (C1/C3/C4) · `v23cmp3.jpg` (C2/R3) — BEFORE (v22) top / AFTER (v23) bottom per panel. Motion strips: `docs/crit2/v23motion_*.jpg`.
