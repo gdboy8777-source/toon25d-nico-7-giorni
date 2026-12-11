@@ -1,5 +1,5 @@
-metric        repo     ref  pass-band      (repo n=21, ref n=82)
-warm_px      0.038   0.039  0.00-0.10   PASS
-cool_px      0.285   0.237  0.18-0.45   PASS
-green_px     0.001   0.005  0.00-0.04   PASS
-mean_V       0.344   0.359  0.28-0.40   PASS
+metric        repo     ref  pass-band      (repo n=10, ref n=82)
+warm_px      0.018   0.039  0.00-0.10   PASS
+cool_px      0.277   0.237  0.18-0.45   PASS
+green_px     0.002   0.005  0.00-0.04   PASS
+mean_V       0.329   0.359  0.28-0.40   PASS
