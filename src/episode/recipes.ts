@@ -4,7 +4,7 @@ import type {CamKey} from '../style/camera';
 import {LOOKS} from '../style/characterCanvas';
 import {rng, V3, Timeline, K, clamp} from '../style/util';
 import type {CamSpec} from '../style/camera';
-import {act} from '../perform/acting';
+import {act, inferEmotion} from '../perform/acting';
 import type {Arms, Face} from '../style/characterCanvas';
 import type {Channel} from '../channel';
 import type {Beat} from './types';
@@ -46,8 +46,12 @@ function crowdAt(seed: number, n: number, xs: number[], zr: [number, number], op
  */
 const BG_FACES: Face[] = ['attentive', 'smile', 'amused', 'curious', 'worried', 'awe', 'shy', 'smug', 'laugh', 'attentive', 'smile', 'bored']; // v10: 1 in 12 is bored (v9: 3 in 11 were neutral/bored = a dead crowd)
 const BG_SPEAK: Face[] = ['smile', 'smirk', 'amused', 'worried', 'awe', 'smug', 'shout', 'curious'];
+// v23 B4: dark-beat pools — crowds keep their conversations but no giggling at the ominous beats
+const BG_FACES_DARK: Face[] = ['attentive', 'curious', 'worried', 'bored', 'shy', 'attentive', 'neutral', 'smirk'];
+const BG_SPEAK_DARK: Face[] = ['worried', 'curious', 'smirk', 'attentive'];
+const NEG_EMOS = new Set(['sad', 'angry', 'worried', 'tense', 'disgust', 'sob', 'rage', 'shock', 'fear', 'evil']);
 const BG_GEST: Arms[] = ['hold', 'purse', 'shrug', 'heart', 'hip', 'up', 'think', 'beckon', 'purse', 'shrug'];
-function groupsAt(seed: number, centers: Array<[number, number]>, pool: string[], dur: number, opts: Partial<ActorSpec> = {}): ActorSpec[] {
+function groupsAt(seed: number, centers: Array<[number, number]>, pool: string[], dur: number, opts: Partial<ActorSpec> = {}, faces?: Face[]): ActorSpec[] {
   const r = rng(seed * 3 + 1);
   const out: ActorSpec[] = [];
   centers.forEach(([cx, cz], g) => {
@@ -64,10 +68,11 @@ function groupsAt(seed: number, centers: Array<[number, number]>, pool: string[]
       const mine = wins.filter((w) => w[2] === k);
       const gl: Array<[number, number]> = [[0, sgn * (0.35 + r() * 0.3)]];
       for (let q = 0.8 + r() * 1.4; q < dur; q += 1.4 + r() * 2.4) gl.push([q, sgn * (r() < 0.3 ? -0.15 : 0.1 + r() * 0.5)]);
-      const f0 = BG_FACES[Math.floor(r() * BG_FACES.length)];
+      const F0 = faces ?? BG_FACES, SP0 = faces ? BG_SPEAK_DARK : BG_SPEAK;
+      const f0 = F0[Math.floor(r() * F0.length)];
       const faceKeys: Array<[number, Face]> = [[0, f0]];
-      mine.forEach(([a0]) => faceKeys.push([a0, BG_SPEAK[Math.floor(r() * BG_SPEAK.length)]]));
-      if (dur > 2.4) faceKeys.push([dur * (0.5 + r() * 0.3), BG_FACES[Math.floor(r() * BG_FACES.length)]]);
+      mine.forEach(([a0]) => faceKeys.push([a0, SP0[Math.floor(r() * SP0.length)]]));
+      if (dur > 2.4) faceKeys.push([dur * (0.5 + r() * 0.3), F0[Math.floor(r() * F0.length)]]);
       faceKeys.sort((x, y) => x[0] - y[0]);
       const armKeys: Array<[number, Arms]> = [[0, 'rest']];
       mine.forEach(([a0, a1], q) => { if (a1 - a0 > 0.9 && (q + k) % 2 === 0) armKeys.push([a0 + 0.2, BG_GEST[Math.floor(r() * BG_GEST.length)]], [a1 - 0.1, 'rest']); });
@@ -345,7 +350,9 @@ function compileShot(b: Beat, i: number, ctx: CompileCtx): CompiledShot {
   const bgPool = pool.filter((k) => !principals.has(k));
   const crowd = (seed: number, n: number, xs: number[], zr: [number, number], opts: Partial<ActorSpec> = {}) => crowdAt(seed, n, xs, zr, opts, bgPool.length ? bgPool : pool);
   const dur0 = Math.max(0.5, b.end - b.start);
-  const groups = (seed: number, centers: Array<[number, number]>, opts: Partial<ActorSpec> = {}) => groupsAt(seed, centers, bgPool.length ? bgPool : pool, dur0, opts);
+  // v23 B4: conversation groups follow the beat's mood (negative emo / ominous black screens → the DARK pool)
+  const darkTone = (() => { const e = b.emo ?? inferEmotion(b.text); return (!!e && NEG_EMOS.has(e)) || b.screen?.kind === 'black'; })();
+  const groups = (seed: number, centers: Array<[number, number]>, opts: Partial<ActorSpec> = {}) => groupsAt(seed, centers, bgPool.length ? bgPool : pool, dur0, opts, darkTone ? BG_FACES_DARK : undefined);
   const walkers = (seed: number, n: number, lane: 'x' | 'z', zs: number[], bounds: [number, number]) => walkersAt(seed, n, dur0, lane, bgPool.length ? bgPool : pool, zs, bounds);
   const dur = Math.max(0.5, b.end - b.start);
   const side = (b.side ?? (i % 2 ? 1 : -1)) as 1 | -1;

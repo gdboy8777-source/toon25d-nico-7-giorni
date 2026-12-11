@@ -474,7 +474,9 @@ const CasaMatteoBase: React.FC = () => {
         <Bx p={[0.0, 0.42, -0.1]} s={[0.22, 0.02, 0.22]} c="#f2d98a" />
       </group>
       <group position={[-4.7, 0, -4.7]}><Cy p={[0, 0.8, 0]} r={[0.02, 0.03]} h={1.6} c="#1a1620" seg={6} /><Cy p={[0, 0.02, 0]} r={[0.18, 0.18]} h={0.04} c="#1a1620" seg={12} /><Cy p={[0, 1.75, 0]} r={[0.12, 0.22]} h={0.3} c="#f1d6a0" seg={12} /><Bulb p={[0, 1.7, 0]} s={0.04} glow={1.2} /></group>
-      <group position={[-2.6, 0, -3.1]}><Cy p={[0, 2.45, 0]} r={[0.008, 0.008]} h={0.9} c="#1a1620" seg={4} /><Cy p={[0, 1.95, 0]} r={[0.07, 0.3]} h={0.25} c="#2a2230" seg={14} /><Bulb p={[0, 1.88, 0]} s={0.06} glow={1.1} /></group>
+      {/* v23 C2: the pendant at [-2.6,-3.1] hung across the phone-video window top (f0830) and over the hero's head (f0249) —
+          moved to the room corner where it stays a practical, never a foreground occluder */}
+      <group position={[-3.9, 0, -4.3]}><Cy p={[0, 2.45, 0]} r={[0.008, 0.008]} h={0.9} c="#1a1620" seg={4} /><Cy p={[0, 1.95, 0]} r={[0.07, 0.3]} h={0.25} c="#2a2230" seg={14} /><Bulb p={[0, 1.88, 0]} s={0.06} glow={1.1} /></group>
       {/* back wall left: TV unit + framed photos */}
       <Bx p={[-4.2, 0.3, -6.1]} s={[2.4, 0.6, 0.5]} c="#3a2f3e" /><Bx p={[-4.2, 1.2, -6.35]} s={[1.4, 0.8, 0.06]} c="#0e0f18" />
       <Pl p={[-4.2, 1.2, -6.3]} s={[1.3, 0.7]} c="#1b2036" unlit mul={0.5} />

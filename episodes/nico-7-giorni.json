@@ -947,6 +947,7 @@
    "text": "Vuoi attivare la trasformazione?",
    "env": "camera_nico",
    "framing": "close",
+   "face": "awe",
    "cast": [
     "nicoBefore"
    ],

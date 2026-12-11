@@ -708,7 +708,7 @@ let rimCv: HTMLCanvasElement | null = null;
 /** v20 P1-5: real speech visemes. Four mouth shapes (wide e/a · round o/u · closed m/b · lower-lip f/v) cycle at syllable rate;
  *  the CYCLE ORDER is seeded per speaker, so two people talking never flap the same sequence (audit: "identical o mouths"). */
 const VISEME_ORDER = [[0, 1, 2, 3], [1, 3, 0, 2], [2, 0, 3, 1], [3, 2, 1, 0], [0, 2, 1, 3], [1, 0, 3, 2]];
-function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: number, frame: number, seed = 0) {
+function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: number, frame: number, seed = 0, res = 1) {
   const DARK = '#2b1a26';
   // per-speaker viseme cycle: index changes roughly every 4-5 frames (syllable rate), jittered by the seed
   const perm = VISEME_ORDER[Math.abs(seed) % VISEME_ORDER.length];
@@ -726,7 +726,8 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
     if (tongueW > 0) { ctx.fillStyle = '#e0607a'; ctx.beginPath(); ctx.ellipse(0, tongueY, tongueW, 9 + o * 0.35, 0, 0, Math.PI * 2); ctx.fill(); }
     // v20d: the old teeth block (40+ px tall) filled most small mouths WHITE — what was left was just the lip stroke around it,
     // reading as a "black ring / double lips". Teeth are now a thin strip at the TOP of the mouth only.
-    if (teeth > 0) { ctx.fillStyle = '#f8f5ff'; ctx.fillRect(-60, my - 40, 120, 30 + Math.min(12, o * 0.8)); }
+    // v23 D2: teeth fade toward grey at crowd res — at res < 0.6 the pure-white block read as a bright BOX on distant faces.
+    if (teeth > 0) { ctx.fillStyle = `rgba(248,245,255,${(0.5 + 0.5 * Math.min(1, res * 1.5)).toFixed(2)})`; ctx.fillRect(-60, my - 40, 120, 30 + Math.min(12, o * 0.8)); }
     ctx.restore();
     ctx.strokeStyle = '#1a1030'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.stroke(); // v18: lip line 4 px (was the 7 px face-ink = a fat black ring round every open mouth)
   };
@@ -789,9 +790,11 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
   // hash-derived per look so a crowd shows tonal variety; explicit `look.skin` still wins.
   const SKIN_LADDER = ['#f2dcc6', '#eac9ae', '#f6e4d2', '#dcb696', '#f0d4b8', '#e2c0a4'];
   const skin = look.skin ?? SKIN_LADDER[lookHash(look.hairColor + look.topColor) % SKIN_LADDER.length];
-  const breath = Math.sin(frame * 0.06 + s.seed) * 0.012;
-  const bob = Math.sin(frame * 0.045 + s.seed * 2) * 3;
-  const sway = n2('sw' + s.seed, frame * 0.012, 0) * 0.025 + s.tilt;
+  const breath = Math.sin(frame * 0.075 + s.seed) * 0.016;
+  // v23 B1: motion triples showed byte-identical poses 7-13 frames apart ("frozen puppets") — the idle channels were too slow/small
+  // to read. Faster bob (0.045→0.075), stronger sway (0.025→0.05), and a talk-driven head nod at viseme rate so dialogue beats breathe.
+  const bob = Math.sin(frame * 0.075 + s.seed * 2) * 5 + (s.talk ? Math.sin(frame * 0.38 + s.seed) * 3.4 : 0);
+  const sway = n2('sw' + s.seed, frame * 0.022, 0) * 0.05 + s.tilt;
 
   /* legs */
   if (s.sit) {
@@ -1101,10 +1104,11 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     g2.addColorStop(0, shadeCol(hc, bald ? 1.06 : 1.45)); g2.addColorStop(0.55, hc); g2.addColorStop(1, shadeCol(hc, 0.66));
     shape(ctx, eggPts(HX, HY + 4, HR + 5, 48), g2, sd + 70, bt, 10, 2.2);
     // v22 CRIT-P4: the OTS back-head was a featureless BLACK BALL in blur. Ears break the circle + a cool rim light separates it from the set.
+    // v23 R3: ears 15×23 → 12×19 (big-Mickey read on tight close-ups)
     if (!bald) {
       [-1, 1].forEach((sg) => {
         ctx.fillStyle = shadeCol(hc, 0.78);
-        ctx.beginPath(); ctx.ellipse(HX + sg * (HR + 1), HY + 26, 15, 23, sg * 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(HX + sg * (HR + 1), HY + 26, 12, 19, sg * 0.3, 0, Math.PI * 2); ctx.fill();
       });
     }
     ctx.strokeStyle = 'rgba(186,202,255,0.55)'; ctx.lineWidth = 11; ctx.lineCap = 'round';
@@ -1283,15 +1287,17 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     ctx.save();
     ctx.translate(HX + ox, HY + oy);
     ctx.scale(1 - Math.min(Math.abs(lk), 1.5) * 0.2, 1);
-    // blink
+    // blink — v23 B2: lid floor 0.42 — worried/tired faces used to render the eyes as CLOSED ARCS on pivotal beats (decision,
+    // countdown, reject): the bead now stays ≥ 40% visible outside the actual 5-frame blink dip, and the emotion lives in brow/mouth.
     const bp = pmod(frame + s.seed * 47, 118);
     const blink = s.blink !== undefined ? clamp(s.blink) : bp < 5 ? Math.abs(bp - 2.5) / 2.5 : 1;
-    const lid = ex.lid * blink;
+    const lid = (blink < 0.6 ? ex.lid : Math.max(ex.lid, 0.42)) * blink;
     const flush = ex.flush ?? 0;
     // v22 CRIT-P1/P2: per-look eye variety + the hero's always-on 'attractive' sparkle (hash-derived = one stable face per look)
     const hf = lookHash(look.hairColor + look.topColor + 'eyes');
-    const eyeW = look.eyeW ?? [1, 1.18, 0.86, 1.06][hf % 4];
-    const eyeH = look.eyeH ?? [1, 0.82, 1.16, 0.94][(hf >> 2) % 4];
+    let eyeW = look.eyeW ?? [1, 1.18, 0.86, 1.06][hf % 4];
+    let eyeH = look.eyeH ?? [1, 0.82, 1.16, 0.94][(hf >> 2) % 4];
+    { const p = eyeW * eyeH; if (p < 0.88) { const k = Math.sqrt(0.88 / p); eyeW *= k; eyeH *= k; } } // v23 R2: never tiny-wide AND tiny-tall together ("frog eyes")
     const spark = ex.sparkle || !!look.sparkle;
     if (STYLE.mode === 'minimal' ? flush > 0.5 : (look.blush || flush > 0.02)) {
       ctx.fillStyle = `rgba(255,110,145,${STYLE.mode === 'minimal' ? 0.16 + flush * 0.16 : (look.blush ? 0.42 : 0.12) + flush * 0.34})`;
@@ -1346,7 +1352,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
           if (STYLE.mode !== 'minimal') { ctx.strokeStyle = '#ff9a2e'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(ex0, cy, 17, 21, 0, 0, Math.PI * 2); ctx.stroke(); } // v20 P1-5: the orange iris ring is gone in minimal mode (solid bead = the reference language)
           ctx.strokeStyle = INK; ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(ex0 + 3, cy - 5, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 24, cy - 14); ctx.quadraticCurveTo(x, cy - 20, x + 24, cy - 10 + (side > 0 ? 0 : 0)); ctx.stroke(); }
       } else {
-        const eh = Math.max(4, 13 * Math.min(lid, 1.2));
+        const eh = Math.max(5.5, 13 * Math.min(lid, 1.2)); // v23 B2: floor 4→5.5 — the bead never disappears behind the lid
         const lidOpen = clamp((lid - 0.45) / 0.55); // v10: the lid line floats ABOVE an open bead (v9 pinned it to the bead = permanently half-asleep)
         const cy = y + 6;
         ctx.beginPath();
@@ -1400,7 +1406,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const talkOpen = s.talk ? (s.mouth !== undefined ? 3 + clamp(s.mouth) * 17 : 5 + Math.abs(Math.sin(frame * 0.85)) * 15) : 0;
     ctx.beginPath();
     if (talkOpen > 0 && ex.mouth !== 'laugh') {
-      talkMouth(ctx, ex.mouth, talkOpen, my, frame, s.seed); // v20: seeded viseme cycle — two speakers never share a sequence
+      talkMouth(ctx, ex.mouth, talkOpen, my, frame, s.seed, res); // v20: seeded viseme cycle — two speakers never share a sequence
     } else if (ex.mouth === 'flat') { ctx.moveTo(-16, my); ctx.lineTo(16, my + 1); ctx.stroke(); }
     else if (ex.mouth === 'smile') { ctx.moveTo(-30, my - 6); ctx.quadraticCurveTo(0, my + 26, 30, my - 6); ctx.stroke(); }
     else if (ex.mouth === 'smirk') { ctx.moveTo(-20, my + 2); ctx.quadraticCurveTo(8, my + 16, 34, my - 12); ctx.stroke(); }
@@ -1409,7 +1415,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     else if (ex.mouth === 'wavy') { ctx.moveTo(-26, my + 2); for (let k = 1; k <= 4; k++) ctx.lineTo(-26 + k * 13, my + 2 + (k % 2 ? -7 : 5) + Math.sin(frame * 0.5 + k) * 1.5); ctx.stroke(); }
     else if (ex.mouth === 'grimace') {
       ctx.moveTo(-30, my - 4); ctx.lineTo(30, my - 4); ctx.lineTo(26, my + 18); ctx.lineTo(-26, my + 18); ctx.closePath();
-      ctx.fillStyle = '#f6f3fc'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = `rgba(246,243,252,${(0.55 + 0.45 * Math.min(1, res * 1.5)).toFixed(2)})`; ctx.fill(); ctx.stroke(); // v23 D2: teeth box softens at crowd res
       ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-30, my + 7); ctx.lineTo(30, my + 7); [-10, 10].forEach((x) => { ctx.moveTo(x, my - 4); ctx.lineTo(x, my + 18); }); ctx.stroke();
     }
     else if (ex.mouth === 'wail') {

@@ -3,6 +3,7 @@ import type {CamKey} from '../style/camera';
 import type {Beat} from './types';
 import {rng, K} from '../style/util';
 import type {Face} from '../style/characterCanvas';
+import {inferEmotion} from '../perform/acting';
 import React from 'react';
 import {Stadium} from '../style/envs/inserts';
 
@@ -85,6 +86,9 @@ export interface EpCtx {
 }
 
 const BG_SEAT_FACES: Face[] = ['attentive', 'bored', 'smile', 'attentive', 'curious', 'attentive', 'amused', 'bored'];
+// v23 B4: bg acting must respect story tone — smiling crowds at the ominous beats (cliffhanger!) read as a mistake
+const BG_SEAT_FACES_DARK: Face[] = ['attentive', 'worried', 'bored', 'curious', 'shy', 'attentive', 'neutral', 'bored'];
+const NEG_EMOS = new Set(['sad', 'angry', 'worried', 'tense', 'disgust', 'sob', 'rage', 'shock', 'fear', 'evil']);
 
 export function epShot(c: EpCtx): any {
   const {b, dur, side, push, seed} = c;
@@ -109,22 +113,28 @@ export function epShot(c: EpCtx): any {
   };
   const lookAt = (S: P2, u: number, v: number, h: number): [number, number, number] => { const p = rel(S, u, v); return [p[0], h, p[1]]; };
   const hold = b.hold ? {arms: 'propUp' as const, prop: 'phone' as const, tint: b.env === 'camera_nico' || b.env === 'casa_matteo_party' ? '#cfd8ff' : undefined} : {};
-  const subjX = (extra: Partial<ActorSpec> = {}) => ({y: y1, legs: !sit1, ...hold, ...extra});
-  const mateX = (extra: Partial<ActorSpec> = {}) => ({y: y2, legs: !sit2, ...extra});
+  const subjX = (extra: Partial<ActorSpec> = {}) => ({y: y1, legs: !sit1, ...hold, ...(b.cast.length > 1 && b.text ? {talk: chatter(1)} : {}), ...extra});
+  const mateX = (extra: Partial<ActorSpec> = {}) => ({y: y2, legs: !sit2, ...(b.cast.length > 1 && b.text ? {talk: chatter(2)} : {}), ...extra});
   const two = b.cast.length > 1;
   const sd = (b.speaker === 1 ? -1 : 1) as 1 | -1;
   void sd;
 
   /* ----- background life ----- */
   const rr = rng(seed * 11 + 5);
+  // v23 B4: beat-scoped crowd mood (negative emo / ominous black screens → the DARK pool; no more giggling cliffhangers)
+  const darkTone = (() => { const e = b.emo ?? inferEmotion(b.text); return (!!e && NEG_EMOS.has(e)) || b.screen?.kind === 'black'; })();
+  const bgFaces = darkTone ? BG_SEAT_FACES_DARK : BG_SEAT_FACES;
+  // v23 B3: principals in conversation beats get seeded chatter windows (talking mouths that actually flap)
+  const chatter = (k: number) => { const r2 = rng(seed * 29 + k); const w: Array<[number, number]> = []; let t = 0.2 + r2() * 0.8; while (t < dur) { const len = 0.7 + r2() * 1.1; w.push([t, Math.min(dur, t + len)]); t += len + 0.9 + r2() * 1.7; } return w; };
   const bgSeated = (n: number): ActorSpec[] => {
     const seats = (E.seats ?? []).filter((s) => Math.hypot(s[0] - S0[0], s[1] - S0[1]) > 1.05 && (!two || !b.at2 && Math.hypot(s[0] - (rel(S0, 1.25 * side, 0.2)[0]), s[1] - rel(S0, 1.25 * side, 0.2)[1]) > 1.05));
     const picked = seats.map((s) => ({s, k: rr()})).sort((a, b2) => a.k - b2.k).slice(0, n);
     const pool = c.pool.filter((p) => !b.cast.includes(p));
     return picked.map(({s}, i) => ({
       look: pool[Math.floor(rr() * pool.length)], at: s, y: E.ySit, res: 0.75, seed: seed + 40 + i, scale: 0.96 + rr() * 0.08,
-      face: K([[0, BG_SEAT_FACES[Math.floor(rr() * BG_SEAT_FACES.length)]], [1.5 + rr() * 2, BG_SEAT_FACES[Math.floor(rr() * BG_SEAT_FACES.length)]]]),
-      lookX: K([[0, (rr() - 0.5) * 0.5], [1 + rr() * 2, (rr() - 0.5) * 0.9], [3 + rr() * 2, (rr() - 0.5) * 0.4]]),
+      face: K([[0, bgFaces[Math.floor(rr() * bgFaces.length)]], [1.5 + rr() * 2, bgFaces[Math.floor(rr() * bgFaces.length)]]]),
+      // v23 C3: eyes bias to the SIDE (talking to neighbours) — the lens-stare "group photo" read
+      lookX: K([[0, (rr() < 0.5 ? -1 : 1) * (0.3 + rr() * 0.5)], [1 + rr() * 2, (rr() < 0.5 ? -1 : 1) * (0.35 + rr() * 0.6)], [3 + rr() * 2, (rr() - 0.5) * 0.5]]),
       facing: (rr() - 0.5) * 0.5,
       ...(b.phones && i % 2 === 0 ? {arms: 'propUp', prop: 'phone'} : {}),
     }) as ActorSpec);
@@ -170,7 +180,7 @@ export function epShot(c: EpCtx): any {
         // v20b: the old floor (dS*0.9 ≈ 1.9 m on a close shot) let an extra stand 1.9 m from the lens; the dolly-in (push up to ~1.1 m)
         // then brought it to 1.7 m = the "lens-breaking giant head" (f5361). Floor at subject depth + the dolly so extras are never
         // closer than the principal, whatever the camera move.
-        if (depth < dS * 0.9 + 1.1 || Math.abs(lat) > tanH * depth) continue;
+        if (depth < dS * 0.9 + 1.45 || Math.abs(lat) > tanH * depth) continue; // v23 C4: floor 1.1→1.45 — no more lens-hugging blur-heads
         if (!relax && (depth < band[0] || depth > band[1])) continue;
         if (keepOut.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.45) || placed.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.15)) continue;
         placed.push([x, z]);
@@ -179,8 +189,8 @@ export function epShot(c: EpCtx): any {
         out.push({
           // v20d: res 0.3 made every NPC a "140p" blur next to the HD hero — band-based res (near 0.85 / mid 0.6 / far 0.4)
           look: pool[Math.floor(rf() * pool.length)], at: [x, z], res: [0.85, 0.6, 0.4][i % 3], seed: seed + 200 + i, scale: 0.94 + rf() * 0.14, legs: true,
-          face: BG_SEAT_FACES[Math.floor(rf() * BG_SEAT_FACES.length)], facing: (rf() - 0.5) * 0.9,
-          lookX: K([[0, (rf() - 0.5) * 0.9], [1 + rf() * 2, (rf() - 0.5) * 0.9]]),
+          face: bgFaces[Math.floor(rf() * bgFaces.length)], facing: (rf() - 0.5) * 0.9,
+          lookX: K([[0, (rf() < 0.5 ? -1 : 1) * (0.3 + rf() * 0.6)], [1 + rf() * 2, (rf() < 0.5 ? -1 : 1) * (0.3 + rf() * 0.6)]]),
           ...(walker ? {walk: {to: [Math.max(q[0], Math.min(q[1], x)), Math.max(q[2], Math.min(q[3], z + dir * (1.1 + rf() * 0.5) * dur))] as P2, t0: 0, t1: dur}} : {}),
           // v20: hands do story — some extras hold a phone, a newspaper or an espresso (was: phone only)
           ...(i % 7 === 3 ? {arms: 'propUp' as const, prop: 'phone' as const} : i % 11 === 5 ? {arms: 'propUp' as const, prop: 'newspaper' as const} : i % 13 === 7 ? {arms: 'propUp' as const, prop: 'espresso' as const} : {}),
@@ -324,7 +334,8 @@ export function epShot(c: EpCtx): any {
   // blur BALL dead centre (f10740). It now matches the good ots2 proportion (v20b): mostly OUTSIDE the frame edge, partially cut, blurred,
   // and its depth is clamped to ≥2.6 m from the lens so it can never fill the frame whatever the dolly does.
   const fgV = Math.max(0.35, camV - 2.6);
-  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -1.35 * side, fgV), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 1.0, seed: seed + 77}] : [];
+  // v23 C4: u -1.35→-1.7 + scale 0.92 — at 17° off-axis it still ate 30% of the frame (f19680); now it hugs the frame edge
+  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -1.7 * side, fgV), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 0.92, seed: seed + 77}] : [];
   return {
     ...c.base, ...c.whip,
     cam: {a, b: c.pushed(a, c.push), handheld: 0.35, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},

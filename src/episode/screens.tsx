@@ -192,11 +192,13 @@ export const PhoneScreen: React.FC<{screen: Screen; side: 1 | -1; bar: number}> 
   const enter = interpolate(f, [0, 9], [1, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
   const drift = Math.sin(f / 33) * 1.2, dy = Math.sin(f / 21) * 5;
   const sx = -side; // phone opposite the subject
-  const left = sx > 0 ? undefined : 90, right = sx > 0 ? 90 : undefined;
+  // v23 C1: rotateY(13°) + perspective magnified the panel past the 90 px inset → its text clipped at the frame edge (f2260/f14060).
+  // Inset 140 px + gentler 9° tilt keeps the whole phone inside the frame on both sides.
+  const left = sx > 0 ? undefined : 140, right = sx > 0 ? 140 : undefined;
   return (
     <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', fontFamily: F}}>
       <div style={{position: 'absolute', left, right, top: `calc(${(bar * 100).toFixed(1)}% + ${big ? 60 : 110}px)`, width: W, height: H,
-        transform: `perspective(1500px) rotateY(${-sx * 13}deg) rotateX(4deg) rotateZ(${drift}deg) translate(${sx * enter * 260}px, ${enter * 160 + dy}px)`, transformOrigin: '50% 50%'}}>
+        transform: `perspective(1700px) rotateY(${-sx * 9}deg) rotateX(4deg) rotateZ(${drift}deg) translate(${sx * enter * 260}px, ${enter * 160 + dy}px)`, transformOrigin: '50% 50%'}}>
         <div style={{position: 'absolute', inset: 0, borderRadius: 54, background: '#07060d', boxShadow: '0 50px 90px rgba(0,0,0,0.6), 0 0 0 3px #1c1a2a, inset 0 0 0 2px #2c2a40'}} />
         <div style={{position: 'absolute', inset: 14, borderRadius: 42, overflow: 'hidden', background: '#000', boxShadow: '0 0 60px rgba(150,170,255,0.18)'}}>
           <div style={{width: W - 28, height: H - 28, transform: `scale(${(W - 28) / 380})`, transformOrigin: '0 0'}}>
