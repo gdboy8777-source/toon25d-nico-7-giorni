@@ -52,6 +52,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@remotion/bundler": "^4.0.549",
     "@remotion/renderer": "^4.0.549",
     "@types/react": "^19.3.3",

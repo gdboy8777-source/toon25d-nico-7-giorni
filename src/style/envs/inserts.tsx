@@ -163,7 +163,11 @@ const Notebook: React.FC<{lines: string[]; writing: boolean; pose: HandPose}> = 
   const {t} = useStage();
   const prog = writing ? Math.min(1, t / 4.2) : 1;
   const tex = pageTex(lines, prog, lines.join('|') + writing);
-  const px = -0.07 + prog * 0.1, py = 0.12 - (Math.ceil(lines.join('').length * prog / 18) / 7) * 0.1;
+  // v24.1: the tip now TRACKS the end of the written text (pageTex layout: 720×960 canvas, text at x 104, baseline y 104, ≈24 px/char).
+  // Old px/py formula parked the pencil in the page's bottom corner while the text wrote at the top ("pencil oirokom hoynah").
+  const shown = Math.ceil(lines.join('').length * prog);
+  const px = ((104 + shown * 24) / 720 - 0.5) * 0.28 + 0.012;
+  const py = (104 / 960 - 0.5) * 0.37 + 0.015;
   void pose;
   return (
     <group>
@@ -174,7 +178,7 @@ const Notebook: React.FC<{lines: string[]; writing: boolean; pose: HandPose}> = 
            writing point: the hand is simply out of frame (the clean object-insert language).
            v24 (user: "pencil oirokom hoynah"): the old stack misaligned the cones on the barrel = an ice-cream scoop on a stick.
            Rebuilt on ONE axis: graphite tip -> wood cone -> hexagonal barrel -> ferrule -> eraser, real pencil proportions. */
-        <group position={[px, 0.02, Math.max(-0.12, py)]} rotation={[0, -0.5, 0]}>
+        <group position={[px, 0.02, py]} rotation={[0, -0.5, 0]} scale={1.35}>
           <group rotation={[1.32, 0, 0]}>
             {/* tip at local y=0 (touches the page), +Y runs up the shaft toward the camera */}
             <mesh position={[0, 0.011, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.0021, 0.022, 10]} /><meshLambertMaterial color="#2a2233" /></mesh>

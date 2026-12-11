@@ -1020,8 +1020,10 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       ctx.restore();
     }
     if (look.puffy && !s.back && STYLE.mode !== 'minimal') { // v18 'average' read: soft under-eye bags
-      ctx.save(); ctx.strokeStyle = 'rgba(110,84,150,0.26)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-      [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * 30, HY + 34); ctx.quadraticCurveTo(HX + sg * 54, HY + 46, HX + sg * 80, HY + 34); ctx.stroke(); });
+      // v24.1: the old stroked arc got chopped into 3 pale dashes by the skin-noise pass = "white dots under the eyes"
+      // on every nicoBefore close-up. A soft FILL crescent can't break up.
+      ctx.save(); ctx.fillStyle = 'rgba(110,84,150,0.15)';
+      [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.ellipse(HX + sg * 54, HY + 40, 24, 7, 0, 0, Math.PI * 2); ctx.fill(); });
       ctx.restore();
     }
 
@@ -1189,13 +1191,9 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         // v24 (user: "ekta curl thakbenah — shobchul curly, Timothée Chalamet moto"): a FULL curly mop — dense scalloped curls
         // across the crown, curl volume over the temples/ears, inner C-curl texture. The single antenna ahoge is GONE.
         finishHair(() => { const N = 11; for (let k = 0; k < N; k++) { const t0 = k / N, t1 = (k + 1) / N; const x0 = sx + (ex - sx) * t0, x1 = sx + (ex - sx) * t1; const y0 = sy - 96 * Math.sin(Math.PI * t0) - 10, y1 = sy - 96 * Math.sin(Math.PI * t1) - 10; ctx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 26 + ((k * 7) % 3) * 6, x1, y1); } }, false);
+        // v24.1: temple "curl masses" (5 overlapping circles at head-sides) ballooned over the EYES = black blob eyes (f4508).
+        // Removed — the scalloped mop + inner C-curl texture carries the curly read on its own.
         ctx.save();
-        ctx.fillStyle = hc; ctx.strokeStyle = INK; ctx.lineWidth = 8 * INK_K; ctx.lineJoin = 'round';
-        [[-1, HX - 96], [1, HX + 96]].forEach(([sg, cx]) => {
-          ctx.beginPath();
-          for (let k = 0; k < 5; k++) { const a = Math.PI * (0.62 + k * 0.19), r = 40 + (k % 2) * 8; ctx.arc(cx + Math.cos(a) * 26 * (sg as number), sy - 6 + Math.sin(a) * 30, r, 0, Math.PI * 2); }
-          ctx.fill(); ctx.stroke();
-        });
         ctx.strokeStyle = 'rgba(0,0,0,0.32)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
         for (let k = 0; k < 6; k++) { const cx = HX - 78 + k * 31, cy = sy - 74 - (k % 2) * 14; ctx.beginPath(); ctx.arc(cx, cy, 13, Math.PI * 0.15, Math.PI * 1.25); ctx.stroke(); }
         ctx.restore();
