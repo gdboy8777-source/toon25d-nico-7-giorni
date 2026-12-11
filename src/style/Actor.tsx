@@ -201,11 +201,11 @@ export const Actor: React.FC<ActorSpec> = (a) => {
           {/* v10: directional cast shadow (stretched away from the set's key light) + a tight dark contact core under the feet.
               v9 had one round blob, so every character floated a little. v20d: bigger + darker — characters still read as floating
               in wide shots (the audit: "everyone hovers") */}
-          <mesh position={[-st.light.lightDir * 0.36 * sc, 0.011 + sitDrop, 0.04 * sc]} rotation={[-Math.PI / 2, 0, st.light.lightDir * 0.32]} scale={[(1.15 + Math.abs(st.light.lightDir) * 0.8) * sc, 0.58 * sc, 1]}>
+          <mesh position={[-st.light.lightDir * 0.36 * sc, 0.011 + sitDrop, 0.04 * sc]} rotation={[-Math.PI / 2, 0, st.light.lightDir * 0.32]} scale={[(1.32 + Math.abs(st.light.lightDir) * 0.8) * sc, 0.66 * sc, 1]}>
             <planeGeometry args={[1, 1]} />
-            <meshBasicMaterial map={radialTex('shadow', [[0, 'rgba(8,6,24,0.72)'], [0.6, 'rgba(8,6,24,0.32)'], [1, 'rgba(8,6,24,0)']])} transparent depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial map={radialTex('shadow', [[0, 'rgba(8,6,24,0.78)'], [0.6, 'rgba(8,6,24,0.36)'], [1, 'rgba(8,6,24,0)']])} transparent depthWrite={false} toneMapped={false} />
           </mesh>
-          <mesh position={[0, 0.013 + sitDrop, 0.02 * sc]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.6 * sc, 0.27 * sc, 1]}>
+          <mesh position={[0, 0.013 + sitDrop, 0.02 * sc]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.86 * sc, 0.38 * sc, 1]}>
             <planeGeometry args={[1, 1]} />
             <meshBasicMaterial map={radialTex('shadowcore', [[0, 'rgba(6,4,18,0.92)'], [0.7, 'rgba(6,4,18,0.5)'], [1, 'rgba(6,4,18,0)']])} transparent depthWrite={false} toneMapped={false} />
           </mesh>

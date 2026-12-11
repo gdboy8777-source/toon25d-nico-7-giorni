@@ -334,8 +334,9 @@ export function epShot(c: EpCtx): any {
   // blur BALL dead centre (f10740). It now matches the good ots2 proportion (v20b): mostly OUTSIDE the frame edge, partially cut, blurred,
   // and its depth is clamped to ≥2.6 m from the lens so it can never fill the frame whatever the dolly does.
   const fgV = Math.max(0.35, camV - 2.6);
-  // v23 C4: u -1.35→-1.7 + scale 0.92 — at 17° off-axis it still ate 30% of the frame (f19680); now it hugs the frame edge
-  const fgHead: ActorSpec[] = fg && !two ? [{look: c.pool.filter((p) => !b.cast.includes(p))[seed % 5] ?? c.pool[0], at: rel(S0, -1.7 * side, fgV), y: y1 === undefined ? undefined : y1, legs: false, back: true, scale: 0.92, seed: seed + 77}] : [];
+  // v24 C6 (user: "composition eto kharap"): the fg blur head kept eating 20-30% of the frame even after the v23 clamp
+  // (glasses-kid blob in the classroom wide) — REMOVED entirely. Depth reads through DOF + the crowd bands, not an occluding blob.
+  const fgHead: ActorSpec[] = [];
   return {
     ...c.base, ...c.whip,
     cam: {a, b: c.pushed(a, c.push), handheld: 0.35, dof: dofC, focus: [{t: 0, p: [S0[0], eye(y1), S0[1]]}], bob: enterC ? 0.6 : undefined},

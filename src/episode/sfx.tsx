@@ -37,7 +37,8 @@ export const audioMix = (ch: Channel, hasNarration: boolean) => {
   const a = ch.audio ?? {narration: 1, sfx: 0.06, ambience: 0.04, music: 0.035};
   const cap = 0.1 * a.narration; // THE LAW: never louder than a tenth of the voice
   const duck = hasNarration ? 0.7 : 1;
-  return {narration: a.narration, sfx: Math.min(cap, a.sfx) * duck, ambience: Math.min(cap, a.ambience) * duck, music: Math.min(cap, a.music ?? 0.035) * duck};
+  // v24: bg music = exactly narration/16 (user spec), CONSTANT — it is a music BED, not a ducking layer; loops full video.
+  return {narration: a.narration, sfx: Math.min(cap, a.sfx) * duck, ambience: Math.min(cap, a.ambience) * duck, music: a.narration / 16};
 };
 
 export function planSfx(beats: Beat[], shots: CompiledShot[], from: number[], fps: number, ch: Channel, hasNarration: boolean): {events: SfxEvent[]; beds: AmbBed[]; mix: ReturnType<typeof audioMix>} {
@@ -87,11 +88,11 @@ export const Sfx: React.FC<{beats: Beat[]; shots: CompiledShot[]; from: number[]
   return (
     <>
       {/* v21 music bed: one gentle 4-chord pad loop under the whole episode (film-critic audit: 687 s of voice with NO melodic support).
-          Hard-capped at the 0.1-of-narration law by audioMix; fades in over 2 s and out over 3 s. */}
+          v24: loops the FULL video at exactly narration/16 (user spec) — gentle 1 s in / 1.5 s out so the bed reads as continuous. */}
       <Audio
         src={staticFile('sfx/music_pad.wav')}
         loop
-        volume={(f) => plan.mix.music * interpolate(f, [0, 60, Math.max(61, total - 90), Math.max(62, total - 1)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
+        volume={(f) => plan.mix.music * interpolate(f, [0, 30, Math.max(31, total - 45), Math.max(32, total - 1)], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
       />
       {plan.beds.map((bd, i) => (
         <Sequence key={`b${i}`} from={bd.from} durationInFrames={Math.max(1, bd.dur)} layout="none">

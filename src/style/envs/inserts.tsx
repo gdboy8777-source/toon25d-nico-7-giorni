@@ -171,11 +171,18 @@ const Notebook: React.FC<{lines: string[]; writing: boolean; pose: HandPose}> = 
       <mesh position={[0, 0.0135, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.28, 0.37]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
       {writing ? (
         /* v20c: NO 3-D hand — it read as a giant mitten on a stick. A long pencil enters from the bottom of the frame, tip on the
-           writing point: the hand is simply out of frame (the clean object-insert language). */
-        <group position={[px, 0.03, Math.max(-0.12, py)]} rotation={[0, -0.5, 0]}>
-          <mesh position={[0, 0.1, 0.17]} rotation={[0.95, 0, 0]}><cylinderGeometry args={[0.0055, 0.0055, 0.34, 10]} /><meshLambertMaterial color="#e9b94c" /></mesh>
-          <mesh position={[0, 0.016, 0.012]} rotation={[0.95, 0, 0]}><coneGeometry args={[0.0075, 0.03, 10]} /><meshLambertMaterial color="#f0dcb8" /></mesh>
-          <mesh position={[0, 0.004, -0.001]} rotation={[0.95, 0, 0]}><coneGeometry args={[0.0028, 0.012, 8]} /><meshLambertMaterial color="#2a2233" /></mesh>
+           writing point: the hand is simply out of frame (the clean object-insert language).
+           v24 (user: "pencil oirokom hoynah"): the old stack misaligned the cones on the barrel = an ice-cream scoop on a stick.
+           Rebuilt on ONE axis: graphite tip -> wood cone -> hexagonal barrel -> ferrule -> eraser, real pencil proportions. */
+        <group position={[px, 0.02, Math.max(-0.12, py)]} rotation={[0, -0.5, 0]}>
+          <group rotation={[1.32, 0, 0]}>
+            {/* tip at local y=0 (touches the page), +Y runs up the shaft toward the camera */}
+            <mesh position={[0, 0.011, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.0021, 0.022, 10]} /><meshLambertMaterial color="#2a2233" /></mesh>
+            <mesh position={[0, 0.042, 0]} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.005, 0.04, 12]} /><meshLambertMaterial color="#f0dcb8" /></mesh>
+            <mesh position={[0, 0.207, 0]}><cylinderGeometry args={[0.005, 0.005, 0.29, 12]} /><meshLambertMaterial color="#e9b94c" /></mesh>
+            <mesh position={[0, 0.361, 0]}><cylinderGeometry args={[0.0054, 0.0054, 0.018, 12]} /><meshLambertMaterial color="#c6c9d8" /></mesh>
+            <mesh position={[0, 0.377, 0]}><cylinderGeometry args={[0.0048, 0.0048, 0.014, 12]} /><meshLambertMaterial color="#e79aa0" /></mesh>
+          </group>
         </group>
       ) : null}
     </group>

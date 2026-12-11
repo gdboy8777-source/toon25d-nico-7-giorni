@@ -97,7 +97,7 @@ export const LOOKS: Record<string, Look> = {
   /* ===== Nico 7 giorni — v22 CRIT-P1: the transformation must READ on screen. Before: dull skin, flat brow, tired puffy face, zero sparkle.
      After: luminous warm skin, arched brows, sharp jaw + cheekbone contour, always-on eye sparkle. Same person, visibly NEW. ===== */
   nicoBefore: {hair: 'shaggy', jaw: 0, puffy: true, brow: 0.85, skin: '#dfbea6', eyeW: 0.94, eyeH: 0.88, headW: 1.02, hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
-  nicoAfter: {hair: 'curl', jaw: 1, brow: 1.45, skin: '#f8e2c8', sparkle: true, eyeW: 1.06, headW: 0.98, hairColor: '#241a1e', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
+  nicoAfter: {hair: 'curl', jaw: 1.35, brow: 1.8, skin: '#f8e2c8', sparkle: true, eyeW: 1.14, eyeH: 1.02, headW: 0.94, hairColor: '#241a1e', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true}, // v24 Chalamet: full curly mop, narrower face, strong straight brows, almond eyes
   sofia: {hair: 'long', hairColor: '#3a1f1a', top: 'jacket', topColor: '#7a3d72', inner: '#efe6d2', pants: '#2c2f4a', female: true, blush: true},
   leo: {hair: 'spiky', hairColor: '#2a1c14', top: 'hoodie', topColor: '#3f7a6a', pants: '#2b2d3d', backpack: true},
   lorenzo: {hair: 'swoop', hairColor: '#17131a', top: 'jacket', topColor: '#1d2438', inner: '#e8e4f0', pants: '#1f2236'},
@@ -532,7 +532,7 @@ const FACES: Record<Face, Ex> = {
   confused: {lid: 0.9, browY: -6, tilt: 0, browR: -16, mouth: 'wavy', fx: ['question']},
   relieved: {lid: 0, browY: -2, tilt: -0.3, mouth: 'smile', closed: 'down', fx: ['exhale']},
   jealous: {lid: 0.5, browY: 2, tilt: 0.35, mouth: 'pout', eyes: 'side', flush: 0.15},
-  tired: {lid: 0.36, browY: 5, tilt: -0.1, mouth: 'yawn', fx: ['bags']},
+  tired: {lid: 0.5, browY: 5, tilt: -0.1, mouth: 'yawn', fx: ['bags']},
   hungry: {lid: 1, browY: -6, tilt: -0.15, mouth: 'drool', eyes: 'star'},
   scheming: {lid: 0.55, browY: 3, tilt: 0.45, mouth: 'grin', fx: ['glint']},
   determined: {lid: 0.8, browY: 4, tilt: 0.55, mouth: 'clench', eyes: 'fire'},
@@ -727,7 +727,9 @@ function talkMouth(ctx: CanvasRenderingContext2D, kind: string, o: number, my: n
     // v20d: the old teeth block (40+ px tall) filled most small mouths WHITE — what was left was just the lip stroke around it,
     // reading as a "black ring / double lips". Teeth are now a thin strip at the TOP of the mouth only.
     // v23 D2: teeth fade toward grey at crowd res — at res < 0.6 the pure-white block read as a bright BOX on distant faces.
-    if (teeth > 0) { ctx.fillStyle = `rgba(248,245,255,${(0.5 + 0.5 * Math.min(1, res * 1.5)).toFixed(2)})`; ctx.fillRect(-60, my - 40, 120, 30 + Math.min(12, o * 0.8)); }
+    // v24: teeth strip scaled to the mouth + skipped on small mouths — a 30 px strip on a 15 px "o" mouth filled the WHOLE mouth
+    // white = the "white donut" around the tongue (user arrow). Only a real open mouth shows teeth.
+    if (teeth > 0 && o > 9) { const tH = Math.min(30 + Math.min(12, o * 0.8), o * 0.55); ctx.fillStyle = `rgba(248,245,255,${(0.5 + 0.5 * Math.min(1, res * 1.5)).toFixed(2)})`; ctx.fillRect(-60, my - 40, 120, tH); }
     ctx.restore();
     ctx.strokeStyle = '#1a1030'; ctx.lineJoin = 'round'; ctx.lineWidth = 4; ctx.stroke(); // v18: lip line 4 px (was the 7 px face-ink = a fat black ring round every open mouth)
   };
@@ -820,8 +822,10 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const lift = (o: number) => (moving ? Math.max(0, Math.cos(ph + o)) * 30 : 0);
     const legs: Array<[number, number, number]> = [[272, sw, 0], [368, -sw, Math.PI]];
     legs.forEach(([hx, d, o], i) => {
-      const fy = 884 - lift(o);
-      limb(ctx, [[hx, 680], [hx + d * 0.5, 780], [hx + d, fy]], 42, look.pants, bt, sd + i * 3, false);
+      // v24: fy 884→918 — the soles now reach the sprite's ground line (old shoes stopped 36 px above = "everyone floats").
+      // Slightly longer shins too: stubby legs made standing figures read as sitting on invisible stools ("vaschhe keno").
+      const fy = 918 - lift(o);
+      limb(ctx, [[hx, 680], [hx + d * 0.5, 795], [hx + d, fy]], 42, look.pants, bt, sd + i * 3, false);
       { // v11 sneaker: upper + toe cap + white sole + laces (v10 was a white ellipse blob = 'cheap' feet)
         const sc = SHOES[lookHash(look.pants + look.topColor) % SHOES.length], fx0 = hx + d, dir = i === 0 ? -1 : 1;
         shape(ctx, polyPts([[fx0 - 30 * dir, fy + 0], [fx0 + 14 * dir, fy + 0], [fx0 + 40 * dir, fy + 20], [fx0 + 46 * dir, fy + 34], [fx0 - 30 * dir, fy + 34]], 2), sc, sd + 9 + i, bt, 7, 1);
@@ -1108,7 +1112,8 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     if (!bald) {
       [-1, 1].forEach((sg) => {
         ctx.fillStyle = shadeCol(hc, 0.78);
-        ctx.beginPath(); ctx.ellipse(HX + sg * (HR + 1), HY + 26, 12, 19, sg * 0.3, 0, Math.PI * 2); ctx.fill();
+        // v24: ears 12×19 → 10×15, tucked closer — at XCU the round discs at the head sides read as big-Mickey ears (user frames)
+        ctx.beginPath(); ctx.ellipse(HX + sg * (HR - 3), HY + 30, 10, 15, sg * 0.3, 0, Math.PI * 2); ctx.fill();
       });
     }
     ctx.strokeStyle = 'rgba(186,202,255,0.55)'; ctx.lineWidth = 11; ctx.lineCap = 'round';
@@ -1181,12 +1186,18 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
       case 'curl':
         // v20 FIX: this style drew ONLY the curl wire -> every 'curl' character (curlKid, itNerd, itBimbo …) was a BALD head with a
         // floating antenna. Now a real mop of hair (fringe + sides) with the signature ahoge ATTACHED at the crown, thick and looped.
-        finishHair(() => { const N = 6; for (let k = 0; k < N; k++) { const t0 = k / N, t1 = (k + 1) / N; const x0 = sx + (ex - sx) * t0, x1 = sx + (ex - sx) * t1; const y0 = sy - 82 * Math.sin(Math.PI * t0), y1 = sy - 82 * Math.sin(Math.PI * t1); ctx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 22 + (k % 2 ? 7 : 0), x1, y1); } }, false);
+        // v24 (user: "ekta curl thakbenah — shobchul curly, Timothée Chalamet moto"): a FULL curly mop — dense scalloped curls
+        // across the crown, curl volume over the temples/ears, inner C-curl texture. The single antenna ahoge is GONE.
+        finishHair(() => { const N = 11; for (let k = 0; k < N; k++) { const t0 = k / N, t1 = (k + 1) / N; const x0 = sx + (ex - sx) * t0, x1 = sx + (ex - sx) * t1; const y0 = sy - 96 * Math.sin(Math.PI * t0) - 10, y1 = sy - 96 * Math.sin(Math.PI * t1) - 10; ctx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 26 + ((k * 7) % 3) * 6, x1, y1); } }, false);
         ctx.save();
-        ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(HX - 6, 114); ctx.quadraticCurveTo(HX - 12, 72, HX + 8, 58); ctx.stroke();
-        ctx.lineWidth = 11;
-        ctx.beginPath(); ctx.arc(HX + 24, 46, 16, Math.PI * 0.9, Math.PI * 2.6); ctx.stroke();
+        ctx.fillStyle = hc; ctx.strokeStyle = INK; ctx.lineWidth = 8 * INK_K; ctx.lineJoin = 'round';
+        [[-1, HX - 96], [1, HX + 96]].forEach(([sg, cx]) => {
+          ctx.beginPath();
+          for (let k = 0; k < 5; k++) { const a = Math.PI * (0.62 + k * 0.19), r = 40 + (k % 2) * 8; ctx.arc(cx + Math.cos(a) * 26 * (sg as number), sy - 6 + Math.sin(a) * 30, r, 0, Math.PI * 2); }
+          ctx.fill(); ctx.stroke();
+        });
+        ctx.strokeStyle = 'rgba(0,0,0,0.32)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+        for (let k = 0; k < 6; k++) { const cx = HX - 78 + k * 31, cy = sy - 74 - (k % 2) * 14; ctx.beginPath(); ctx.arc(cx, cy, 13, Math.PI * 0.15, Math.PI * 1.25); ctx.stroke(); }
         ctx.restore();
         break;
       case 'bun':
@@ -1291,7 +1302,9 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     // countdown, reject): the bead now stays ≥ 40% visible outside the actual 5-frame blink dip, and the emotion lives in brow/mouth.
     const bp = pmod(frame + s.seed * 47, 118);
     const blink = s.blink !== undefined ? clamp(s.blink) : bp < 5 ? Math.abs(bp - 2.5) / 2.5 : 1;
-    const lid = (blink < 0.6 ? ex.lid : Math.max(ex.lid, 0.42)) * blink;
+    // v24: explicitly-closed faces (sleep/laugh/proud/…) keep a CLEAN closed arc — the v23 0.42 floor used to force them into a
+    // flat half-bead with sparkle debris under the lid ("shobar chokh shada"). The floor only guards PARTIALLY-open faces.
+    const lid = ex.lid <= 0.02 ? 0 : (blink < 0.6 ? ex.lid : Math.max(ex.lid, 0.42)) * blink;
     const flush = ex.flush ?? 0;
     // v22 CRIT-P1/P2: per-look eye variety + the hero's always-on 'attractive' sparkle (hash-derived = one stable face per look)
     const hf = lookHash(look.hairColor + look.topColor + 'eyes');
@@ -1333,14 +1346,14 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         const ex0 = x + lk * 3;
         if (ex.eyes === 'heart') { const k = 1 + Math.sin(frame * 0.35) * 0.1; heartPath(ctx, ex0, cy, 24 * k); ctx.fillStyle = '#ff3f6f'; ctx.fill(); ctx.lineWidth = 5; ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.beginPath(); ctx.arc(ex0 - 9, cy - 8, 4, 0, Math.PI * 2); ctx.fill(); }
         else if (ex.eyes === 'spiral') { ctx.lineWidth = 5; ctx.beginPath(); const rot = frame * 0.45 * side; for (let i = 0; i <= 44; i++) { const a = i * 0.46 + rot, r = i * 0.64; const px = ex0 + Math.cos(a) * r, py = cy + Math.sin(a) * r; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.stroke(); }
-        else if (ex.eyes === 'tiny') { const jx = Math.sin(frame * 1.7 + side) * 1.5; ctx.fillStyle = '#fbfaff'; ctx.beginPath(); ctx.ellipse(ex0, cy, 23, 25, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex0 + jx, cy, 4.8, 0, Math.PI * 2); ctx.fill(); }
+        else if (ex.eyes === 'tiny') { const jx = Math.sin(frame * 1.7 + side) * 1.5; ctx.fillStyle = '#fbfaff'; ctx.beginPath(); ctx.ellipse(ex0, cy, 23, 25, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex0 + jx, cy, 8.5, 0, Math.PI * 2); ctx.fill(); } // v24: pupil 4.8→8.5 — the pinprick pupil on a big white eye read as "shada chokh"
         else if (ex.eyes === 'dot') { ctx.beginPath(); ctx.arc(ex0, cy + 2, 5.6, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 24, cy - 10); ctx.lineTo(x + 24, cy - 10); ctx.stroke(); }
         else if (ex.eyes === 'star') { ctx.fillStyle = INK; // v12 FIX: v11 left fillStyle='#fff' from the left eye's star, so the RIGHT eye's bead was filled WHITE (hungry/excited/dreamy)
           // v12: bigger bead + violet iris ring + crisp sparkle (v11: 13x17 bead with an 11 px white star = a white blob that read as a hole in the face)
           ctx.beginPath(); ctx.ellipse(ex0, cy, 19, 23, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#7a62c8'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(ex0, cy + 1, 14.5, 18.5, 0, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = '#fff'; starPath(ctx, ex0 + 4, cy - 6, 10 + Math.sin(frame * 0.4 + side) * 1.6, 4); ctx.fill(); ctx.beginPath(); ctx.arc(ex0 - 7, cy + 9, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(ex0 + 8, cy + 11, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(x - 26, cy - 22); ctx.quadraticCurveTo(x, cy - 34, x + 26, cy - 22); ctx.stroke(); }
         else if (ex.eyes === 'side') { ctx.beginPath(); ctx.ellipse(x + 15, cy + 2, 9, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 24, cy - 7); ctx.lineTo(x + 26, cy - 7); ctx.stroke(); }
-        else if (ex.eyes === 'blank') { ctx.fillStyle = '#fbfaff'; ctx.beginPath(); ctx.ellipse(ex0, cy, 24, 27, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = INK; }
+        else if (ex.eyes === 'blank') { ctx.fillStyle = '#fbfaff'; ctx.beginPath(); ctx.ellipse(ex0, cy, 24, 27, 0, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex0 + lk * 2, cy + 2, 7.5, 0, Math.PI * 2); ctx.fill(); } // v24: stunned eyes got a small pupil — pure-white blanks = horror-movie eyes
         else if (ex.eyes === 'puppy') { const sh = Math.sin(frame * 0.18 + side) * 1.5; ctx.beginPath(); ctx.ellipse(ex0, cy + 2, 17, 21, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.beginPath(); ctx.arc(ex0 + 6 + sh, cy - 7, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(ex0 - 6, cy + 9 + sh, 3.6, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = INK; }
         else if (ex.eyes === 'roll') { // v12 eye-roll: the pupil circles up and over once (0.9 s), then stays high
           const ph0 = clamp((s.since ?? 9) / 0.9), ph = ph0 * ph0 * (3 - 2 * ph0), an = Math.PI * 0.75 + ph * Math.PI; // v14 (A1): old end angle was 2pi = pupil parked on the RIGHT edge, the doc said 'stays high'. Now down-left -> left -> UP and stays up-right.
@@ -1359,10 +1372,10 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         ctx.ellipse(x + lk * 3, cy, (look.female ? 11 : 9.5) * (spark ? 1.5 : 1) * eyeW, (look.female ? eh * 1.12 : eh) * (spark ? 1.2 : 1) * eyeH, 0, 0, Math.PI * 2);
         ctx.fill();
         // glossy specular dot (reference: black bead eyes with a white highlight)
-        if (eh > 7) {
-          ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.92)';
-          ctx.beginPath(); ctx.arc(x + lk * 3 + 3.5, cy - eh * 0.35, spark ? 5.5 : 3.4, 0, Math.PI * 2); ctx.fill();
-          if (spark) { ctx.beginPath(); ctx.arc(x + lk * 3 - 5, cy + eh * 0.4, 3, 0, Math.PI * 2); ctx.fill(); }
+        // v24: ONE small highlight, only on clearly-open eyes (the old 2-dot spark cluster under half-closed lids read as WHITE EYES)
+        if (eh > 8 && lid > 0.5) {
+          ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.9)';
+          ctx.beginPath(); ctx.arc(x + lk * 3 + 3.5, cy - eh * 0.35, spark ? 4.4 : 3.2, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
         }
         ctx.lineWidth = 8;
