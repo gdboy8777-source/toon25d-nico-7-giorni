@@ -55,6 +55,12 @@ export interface Look {
   brow?: number;
   /** v18 soft under-eye bags + slightly puffy cheeks (the 'average / tired' read) */
   puffy?: boolean;
+  /** v22 CRIT-P2: per-look face variety — base eye width/height + head-width multipliers (hash-derived when omitted) */
+  eyeW?: number;
+  eyeH?: number;
+  headW?: number;
+  /** v22 CRIT-P1: always-on eye sparkle — the 'attractive' read of the transformed hero */
+  sparkle?: boolean;
   skin?: string;
   hair: Hair;
   hairColor: string;
@@ -88,9 +94,10 @@ export interface Look {
 
 /** Generic cast presets (change freely – this is a kit, not a story). */
 export const LOOKS: Record<string, Look> = {
-  /* ===== Nico 7 giorni — original cast (before/after share skin, head and eye design; only hair, posture-clothes refinement change) ===== */
-  nicoBefore: {hair: 'shaggy', jaw: 0, puffy: true, brow: 0.85, hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
-  nicoAfter: {hair: 'curl', jaw: 1, brow: 1.25, hairColor: '#241a1e', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
+  /* ===== Nico 7 giorni — v22 CRIT-P1: the transformation must READ on screen. Before: dull skin, flat brow, tired puffy face, zero sparkle.
+     After: luminous warm skin, arched brows, sharp jaw + cheekbone contour, always-on eye sparkle. Same person, visibly NEW. ===== */
+  nicoBefore: {hair: 'shaggy', jaw: 0, puffy: true, brow: 0.85, skin: '#dfbea6', eyeW: 0.94, eyeH: 0.88, headW: 1.02, hairColor: '#2b2024', top: 'hoodie', topColor: '#59627a', pants: '#2c3350', backpack: true},
+  nicoAfter: {hair: 'curl', jaw: 1, brow: 1.45, skin: '#f8e2c8', sparkle: true, eyeW: 1.06, headW: 0.98, hairColor: '#241a1e', top: 'jacket', topColor: '#2b3752', inner: '#59627a', pants: '#232a40', backpack: true},
   sofia: {hair: 'long', hairColor: '#3a1f1a', top: 'jacket', topColor: '#7a3d72', inner: '#efe6d2', pants: '#2c2f4a', female: true, blush: true},
   leo: {hair: 'spiky', hairColor: '#2a1c14', top: 'hoodie', topColor: '#3f7a6a', pants: '#2b2d3d', backpack: true},
   lorenzo: {hair: 'swoop', hairColor: '#17131a', top: 'jacket', topColor: '#1d2438', inner: '#e8e4f0', pants: '#1f2236'},
@@ -301,7 +308,8 @@ const eggPts = (cx: number, cy: number, r: number, n = 48, jaw = 0): P[] =>
   Array.from({length: n}, (_, i) => {
     const a = (i / n) * Math.PI * 2, sn = Math.sin(a), low = Math.max(0, sn);
     // v18 jaw: 0 = soft round cheeks; 1 = narrower cheeks (taper starts earlier, exponent 1.5) and a longer, squarer-pointed chin
-    const taper = 0.15 + 0.1 * jaw, tp = 2.2 - 0.7 * jaw, drop = 13 + 17 * jaw - 5 * (1 - jaw) * 0;
+    // v22 CRIT-P1: amplitude up (taper 0.1→0.16, drop 17→26) — the before/after jaw delta was subliminal at render size
+    const taper = 0.15 + 0.16 * jaw, tp = 2.2 - 0.8 * jaw, drop = 13 + 26 * jaw;
     return [cx + Math.cos(a) * r * (1 - taper * low ** tp), cy + sn * (r - 2 + drop * low ** (1.6 - 0.35 * jaw))] as P;
   });
 
@@ -777,7 +785,10 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
   s = {...s, seed: Math.abs(Math.round(s.seed)) % 100003};
   const bt = frame * 0.16 + s.seed * 13; // v18: continuous slow drift (was "on twos": 15 fps re-rolled noise = jitter)
   const sd = s.seed * 31;
-  const skin = look.skin ?? '#efeaf8';
+  // v22 CRIT-P3: the old paper-white '#efeaf8' base turned into a LAVENDER CORPSE under every cool light. Warm skin ladder,
+  // hash-derived per look so a crowd shows tonal variety; explicit `look.skin` still wins.
+  const SKIN_LADDER = ['#f2dcc6', '#eac9ae', '#f6e4d2', '#dcb696', '#f0d4b8', '#e2c0a4'];
+  const skin = look.skin ?? SKIN_LADDER[lookHash(look.hairColor + look.topColor) % SKIN_LADDER.length];
   const breath = Math.sin(frame * 0.06 + s.seed) * 0.012;
   const bob = Math.sin(frame * 0.045 + s.seed * 2) * 3;
   const sway = n2('sw' + s.seed, frame * 0.012, 0) * 0.025 + s.tilt;
@@ -992,12 +1003,12 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const g = ctx.createRadialGradient(HX - 50, HY - 60, 20, HX, HY, HR + 10);
     g.addColorStop(0, '#fbf9ff');
     g.addColorStop(0.55, skin);
-    g.addColorStop(1, '#c9c3e2');
-    shape(ctx, eggPts(HX, HY, HR, 48, look.jaw ?? 0), g, sd + 53, bt, 10, 2.4);
+    g.addColorStop(1, shadeCol(skin, 0.82)); // v22 CRIT-P3: edge stop was hardcoded lavender '#c9c3e2' — it poisoned every warm skin at the silhouette
+    shape(ctx, eggPts(HX, HY, HR * (look.headW ?? 1), 48, look.jaw ?? 0), g, sd + 53, bt, 10, 2.4);
     if ((look.jaw ?? 0) > 0.4 && !s.back && STYLE.mode !== 'minimal') { // v18 cheekbone + jawline contour (soft violet, inside the ink line): the structure of a model's face
-      ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(88,64,150,0.20)'; ctx.lineWidth = 14;
+      ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(88,64,150,0.32)'; ctx.lineWidth = 15;
       [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * (HR - 30), HY + 18); ctx.quadraticCurveTo(HX + sg * (HR - 46), HY + 96, HX + sg * 44, HY + HR + 8); ctx.stroke(); });
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 10; // cheekbone highlight
+      ctx.strokeStyle = 'rgba(255,255,255,0.32)'; ctx.lineWidth = 11; // cheekbone highlight
       [-1, 1].forEach((sg) => { ctx.beginPath(); ctx.moveTo(HX + sg * 100, HY + 6); ctx.quadraticCurveTo(HX + sg * 78, HY + 20, HX + sg * 64, HY + 22); ctx.stroke(); });
       ctx.restore();
     }
@@ -1089,6 +1100,15 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const g2 = ctx.createRadialGradient(HX - 46, HY - 70, 10, HX, HY + 10, HR + 20);
     g2.addColorStop(0, shadeCol(hc, bald ? 1.06 : 1.45)); g2.addColorStop(0.55, hc); g2.addColorStop(1, shadeCol(hc, 0.66));
     shape(ctx, eggPts(HX, HY + 4, HR + 5, 48), g2, sd + 70, bt, 10, 2.2);
+    // v22 CRIT-P4: the OTS back-head was a featureless BLACK BALL in blur. Ears break the circle + a cool rim light separates it from the set.
+    if (!bald) {
+      [-1, 1].forEach((sg) => {
+        ctx.fillStyle = shadeCol(hc, 0.78);
+        ctx.beginPath(); ctx.ellipse(HX + sg * (HR + 1), HY + 26, 15, 23, sg * 0.3, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    ctx.strokeStyle = 'rgba(186,202,255,0.55)'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(HX, HY + 4, HR + 2, Math.PI * 1.02, Math.PI * 1.52); ctx.stroke();
     ctx.save();
     ctx.lineCap = 'round';
     // strands radiating from the crown whorl
@@ -1204,10 +1224,11 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         break;
       case 'spiky': {
         ctx.beginPath();
-        const n = 9;
+        // v22 CRIT-P5: HR+62 spikes on 9 points read as a PAPER CROWN. More, shorter, curved spikes now.
+        const n = 13;
         for (let i = 0; i <= n; i++) {
           const a = Math.PI + 0.12 + (i / n) * (Math.PI - 0.24);
-          const r = i % 2 === 0 ? HR + 4 : HR + 62 + (i % 4) * 8;
+          const r = i % 2 === 0 ? HR + 4 : HR + 26 + (i % 4) * 5;
           const x = HX + Math.cos(a) * r, y = HY + Math.sin(a) * r;
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
@@ -1267,6 +1288,11 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const blink = s.blink !== undefined ? clamp(s.blink) : bp < 5 ? Math.abs(bp - 2.5) / 2.5 : 1;
     const lid = ex.lid * blink;
     const flush = ex.flush ?? 0;
+    // v22 CRIT-P1/P2: per-look eye variety + the hero's always-on 'attractive' sparkle (hash-derived = one stable face per look)
+    const hf = lookHash(look.hairColor + look.topColor + 'eyes');
+    const eyeW = look.eyeW ?? [1, 1.18, 0.86, 1.06][hf % 4];
+    const eyeH = look.eyeH ?? [1, 0.82, 1.16, 0.94][(hf >> 2) % 4];
+    const spark = ex.sparkle || !!look.sparkle;
     if (STYLE.mode === 'minimal' ? flush > 0.5 : (look.blush || flush > 0.02)) {
       ctx.fillStyle = `rgba(255,110,145,${STYLE.mode === 'minimal' ? 0.16 + flush * 0.16 : (look.blush ? 0.42 : 0.12) + flush * 0.34})`;
       [[-92, 44], [92, 44]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 24 + flush * 6, 14 + flush * 3, 0, 0, Math.PI * 2); ctx.fill(); });
@@ -1278,6 +1304,11 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     if (look.freckles) {
       ctx.fillStyle = 'rgba(150,100,110,0.55)';
       [[-84, 36], [-70, 46], [-98, 48], [84, 36], [98, 48], [70, 46], [-60, 40], [60, 40]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 3.6, 0, Math.PI * 2); ctx.fill(); });
+    }
+    // v22 CRIT-P2: a whisper of a nose (bridge shadow + nostril hint) — "no nose at all" was half of the same-face read
+    if (STYLE.mode !== 'minimal') {
+      ctx.strokeStyle = 'rgba(120,88,140,0.26)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(lk * 3 - 3, 16); ctx.quadraticCurveTo(lk * 3 - 8, 30, lk * 3 + 7, 33); ctx.stroke();
     }
     ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     // eyes
@@ -1319,13 +1350,13 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
         const lidOpen = clamp((lid - 0.45) / 0.55); // v10: the lid line floats ABOVE an open bead (v9 pinned it to the bead = permanently half-asleep)
         const cy = y + 6;
         ctx.beginPath();
-        ctx.ellipse(x + lk * 3, cy, (look.female ? 11 : 9.5) * (ex.sparkle ? 1.5 : 1), (look.female ? eh * 1.12 : eh) * (ex.sparkle ? 1.2 : 1), 0, 0, Math.PI * 2);
+        ctx.ellipse(x + lk * 3, cy, (look.female ? 11 : 9.5) * (spark ? 1.5 : 1) * eyeW, (look.female ? eh * 1.12 : eh) * (spark ? 1.2 : 1) * eyeH, 0, 0, Math.PI * 2);
         ctx.fill();
         // glossy specular dot (reference: black bead eyes with a white highlight)
         if (eh > 7) {
           ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.92)';
-          ctx.beginPath(); ctx.arc(x + lk * 3 + 3.5, cy - eh * 0.35, ex.sparkle ? 5.5 : 3.4, 0, Math.PI * 2); ctx.fill();
-          if (ex.sparkle) { ctx.beginPath(); ctx.arc(x + lk * 3 - 5, cy + eh * 0.4, 3, 0, Math.PI * 2); ctx.fill(); }
+          ctx.beginPath(); ctx.arc(x + lk * 3 + 3.5, cy - eh * 0.35, spark ? 5.5 : 3.4, 0, Math.PI * 2); ctx.fill();
+          if (spark) { ctx.beginPath(); ctx.arc(x + lk * 3 - 5, cy + eh * 0.4, 3, 0, Math.PI * 2); ctx.fill(); }
           ctx.restore();
         }
         ctx.lineWidth = 8;

@@ -40,8 +40,9 @@ export const AulaDecor: React.FC = () => {
     c.fillStyle = '#25382f'; c.fillRect(0, 0, w, h);
     const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(255,255,255,0.06)'); g.addColorStop(1, 'rgba(0,0,0,0.12)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
     // v21 A7: 34px script + monospace scribbles + 40 dust smears read as glyph NOISE at render distance. Bigger Dante, one clean formula line, fewer smears.
-    c.fillStyle = 'rgba(244,244,234,0.92)'; c.font = 'italic 46px serif'; c.fillText('Nel mezzo del cammin', 22, 62); c.fillText('di nostra vita…', 62, 112);
-    c.font = '34px monospace'; c.fillText('x² − 5x + 6 = 0', 272, 160);
+    // v22 CRIT-P11: 46px filled the board so completely that wides cut it mid-word ("Nel mezzo de…") — 36px keeps it whole.
+    c.fillStyle = 'rgba(244,244,234,0.92)'; c.font = 'italic 36px serif'; c.fillText('Nel mezzo del cammin', 34, 56); c.fillText('di nostra vita…', 68, 98);
+    c.font = '28px monospace'; c.fillText('x² − 5x + 6 = 0', 280, 152);
     c.strokeStyle = 'rgba(244,244,234,0.75)'; c.lineWidth = 3; c.beginPath(); c.arc(90, 156, 26, 0, 6.3); c.moveTo(90, 156); c.lineTo(116, 156); c.stroke();
     c.fillStyle = 'rgba(255,255,255,0.10)'; for (let i = 0; i < 12; i++) c.fillRect((i * 149) % w, (i * 79) % h, 34, 3); // chalk dust smears
   });
@@ -129,8 +130,9 @@ export const CameraDecor: React.FC = () => {
       <Pl p={[2.17, 1.7, -1.6]} s={[0.8, 1.12]} rot={R} map={vespa} /><Bx p={[2.15, 1.7, -1.6]} s={[0.03, 1.18, 0.86]} c="#2a2230" />
       <Pl p={[2.17, 1.65, -0.35]} s={[0.7, 0.88]} rot={R} map={mappa} /><Bx p={[2.15, 1.65, -0.35]} s={[0.03, 0.94, 0.76]} c="#2a2230" />
       <Pl p={[2.17, 2.12, 0.65]} s={[1.0, 0.28]} rot={R} map={sciarpa} />
-      {/* shelf with books, moka, vinyl records */}
-      <group position={[2.0, 1.2, 1.9]}>
+      {/* shelf with books, moka, vinyl records — v22 CRIT-P4: pushed deeper (z 1.9→1.15) + wider (x 2.0→2.3): at z 1.9 it sat 0.2-1.2 m
+          from the close-shot lens as a giant brown blur blob eating a third of the frame (f2800/f3170) */}
+      <group position={[2.3, 1.2, 1.15]}>
         <Bx p={[0, 0, 0]} s={[0.3, 0.04, 1.3]} c="#6b667a" />
         {['#c8323c', '#2f5aa0', '#e8b830', '#3f8a4e', '#f2efe6', '#7a4aa0', '#c8323c'].map((c, i) => <Bx key={i} p={[0, 0.17, -0.5 + i * 0.075]} s={[0.2, 0.3 + (i % 3) * 0.03, 0.06]} c={c} rot={[0, 0, i === 6 ? 0.18 : 0]} />)}
         <Cy p={[0, 0.14, 0.2]} r={[0.05, 0.075]} h={0.2} c="#c9ced8" seg={8} /><Cy p={[0, 0.27, 0.2]} r={[0.0, 0.05]} h={0.06} c="#c9ced8" seg={8} />
@@ -139,8 +141,9 @@ export const CameraDecor: React.FC = () => {
       {/* acoustic guitar leaning on the left wall, skateboard, football, sneakers */}
       <group position={[-2.0, 0, 1.6]} rotation={[0, 0.2, 0]}><Sp p={[0, 0.3, 0]} s={[0.17, 0.22, 0.05]} c="#b5703a" /><Sp p={[0, 0.58, 0]} s={[0.12, 0.14, 0.05]} c="#b5703a" /><Bx p={[0, 0.98, 0]} s={[0.04, 0.6, 0.03]} c="#33303a" /><Cy p={[0, 0.38, 0.05]} r={[0.05, 0.05]} h={0.01} c="#15131c" seg={10} rot={[Math.PI / 2, 0, 0]} /></group>
       <Bx p={[-2.0, 0.5, 0.6]} s={[0.04, 0.9, 0.22]} c="#d9534a" rot={[0, 0, -0.12]} />
-      <Sp p={[1.6, 0.11, 2.4]} s={[0.11, 0.11, 0.11]} c="#f2efe6" />
-      {[[1.2, 2.7], [1.38, 2.6]].map(([x, z], i) => <group key={i}><Bx p={[x, 0.05, z]} s={[0.12, 0.1, 0.3]} c={i ? '#e8e6f0' : '#c8323c'} rot={[0, 0.3 + i * 0.4, 0]} /></group>)}
+      {/* v22 CRIT-P4: football (z 2.4→0.9) + sneakers (z 2.6-2.7→1.3-1.45) were lens-hugging foreground blobs in every close shot */}
+      <Sp p={[1.9, 0.11, 0.9]} s={[0.11, 0.11, 0.11]} c="#f2efe6" />
+      {[[1.45, 1.3], [1.62, 1.45]].map(([x, z], i) => <group key={i}><Bx p={[x, 0.05, z]} s={[0.12, 0.1, 0.3]} c={i ? '#e8e6f0' : '#c8323c'} rot={[0, 0.3 + i * 0.4, 0]} /></group>)}
       {/* rug + string of paper lanterns + desk-lamp glow already exist; add warm rug */}
       <Bx p={[0.2, 0.012, 0.8]} s={[1.7, 0.02, 1.2]} c="#8f87a8" /><Bx p={[0.2, 0.014, 0.8]} s={[1.4, 0.02, 0.9]} c="#b5abd6" />
       <Plant p={[1.8, 0, -3.8]} s={1.3} />
@@ -193,7 +196,8 @@ export const FestaDecor: React.FC = () => {
     <group>
       {/* neon sign (right of the TV), tricolore bunting along the back wall */}
       <Pl p={[0.9, 1.95, -6.36]} s={[1.5, 0.5]} map={neon} unlit mul={pulse * 1.2} /><Gl p={[0.9, 1.95, -6.2]} s={2.6} c={[255, 90, 170]} />
-      {bunting.map((b, i) => <Bx key={i} p={[b.x, b.y, -6.34]} s={[0.22, 0.22, 0.01]} c={b.c} rot={[0, 0, Math.PI / 4]} />)}
+      {/* v22 CRIT-P10: rot π/4 squares read as floating diamonds — hanging pennant flags now */}
+      {bunting.map((b, i) => <Bx key={i} p={[b.x, b.y - 0.11, -6.34]} s={[0.17, 0.27, 0.01]} c={b.c} />)}
       {/* disco ball: mirror facets sparkle as it turns */}
       <group position={[1.0, 2.5, -3.6]}>
         <Cy p={[0, 0.2, 0]} r={[0.006, 0.006]} h={0.4} c="#222" seg={4} />

@@ -268,12 +268,30 @@ const CameraNicoBase: React.FC = () => {
     for (let i = 0; i < 40; i++) { ctx.fillStyle = i % 4 ? '#f0c36a' : '#9fb4ff'; ctx.globalAlpha = 0.8; ctx.fillRect((i * 53) % w, h * 0.55 + ((i * 29) % (h * 0.4)), 3, 4); }
     ctx.globalAlpha = 1;
   }, {srgb: true});
+  // v22 CRIT-P6: circle/triangle/ring abstractions read as art-class placeholders. Three DESIGNED posters now:
+  // a gig flyer, an Azzurri calcio print, a cinema manifesto — the walls of an actual 17-year-old.
   const poster = canvasTex('cam-poster', 128, 180, (ctx, w, h) => {
-    ctx.fillStyle = '#1c2140'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#e07a4a'; ctx.beginPath(); ctx.arc(64, 70, 34, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#3a4a8a'; ctx.fillRect(0, 100, w, 80); ctx.fillStyle = '#f2efe6'; ctx.fillRect(20, 150, 88, 4); ctx.fillRect(34, 160, 60, 3);
+    ctx.fillStyle = '#141834'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#e8506a'; ctx.fillRect(0, 0, w, 26);
+    ctx.fillStyle = '#f2efe6'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('VENERDÌ', w / 2, 19);
+    ctx.fillStyle = '#f2c14e'; ctx.font = 'bold 19px sans-serif'; ctx.fillText('I RAGAZZI', w / 2, 52); ctx.fillText('DELLA NOTTE', w / 2, 72);
+    ctx.fillStyle = '#8a6fd0'; ctx.beginPath(); ctx.ellipse(w / 2, 118, 26, 30, 0, 0, Math.PI * 2); ctx.fill(); // guitar body
+    ctx.fillStyle = '#3a2f55'; ctx.fillRect(w / 2 - 3, 78, 6, 34); ctx.fillRect(w / 2 - 12, 112, 24, 5);
+    ctx.fillStyle = '#f2efe6'; ctx.font = '11px sans-serif'; ctx.fillText('SALA COMUNALE · 21:30', w / 2, 168);
   }, {srgb: true});
-  const poster2 = canvasTex('cam-poster2', 96, 96, (ctx, w, h) => { ctx.fillStyle = '#26345e'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#f2c14e'; ctx.beginPath(); ctx.moveTo(10, 80); ctx.lineTo(40, 28); ctx.lineTo(60, 60); ctx.lineTo(72, 44); ctx.lineTo(90, 80); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#f2efe6'; ctx.beginPath(); ctx.arc(70, 20, 9, 0, Math.PI * 2); ctx.fill(); }, {srgb: true});
-  const poster3 = canvasTex('cam-poster3', 112, 160, (ctx, w, h) => { ctx.fillStyle = '#3a2a4e'; ctx.fillRect(0, 0, w, h); ctx.strokeStyle = '#e8506a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(56, 62, 30, 0, Math.PI * 2); ctx.stroke(); ctx.fillStyle = '#59c3b3'; ctx.fillRect(18, 112, 76, 8); ctx.fillRect(30, 128, 52, 6); }, {srgb: true});
+  const poster2 = canvasTex('cam-poster2', 96, 96, (ctx, w, h) => {
+    ctx.fillStyle = '#1d47a0'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#f2efe6'; ctx.beginPath(); ctx.moveTo(48, 12); ctx.lineTo(78, 26); ctx.lineTo(78, 58); ctx.quadraticCurveTo(78, 76, 48, 86); ctx.quadraticCurveTo(18, 76, 18, 58); ctx.lineTo(18, 26); ctx.closePath(); ctx.fill(); // scudetto shield
+    ctx.fillStyle = '#1d47a0'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ITALIA', 48, 52);
+    ctx.fillStyle = '#c8323c'; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * (Math.PI * 2 / 5); const r1 = 7, r2 = 3; ctx.lineTo(48 + Math.cos(a) * r1, 22 + Math.sin(a) * r1); const b = a + Math.PI / 5; ctx.lineTo(48 + Math.cos(b) * r2, 22 + Math.sin(b) * r2); } ctx.closePath(); ctx.fill(); // star
+  }, {srgb: true});
+  const poster3 = canvasTex('cam-poster3', 112, 160, (ctx, w, h) => {
+    ctx.fillStyle = '#241c33'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#f2c14e'; ctx.beginPath(); ctx.arc(56, 52, 22, 0, Math.PI * 2); ctx.fill(); // projector glow
+    ctx.fillStyle = '#241c33'; ctx.beginPath(); ctx.arc(65, 45, 19, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e8e2d8'; for (let i = 0; i < 6; i++) ctx.fillRect(10 + i * 16, 88, 9, 13); // film strip
+    ctx.fillStyle = '#e8506a'; ctx.font = 'bold 14px serif'; ctx.textAlign = 'center'; ctx.fillText('NUOVO', w / 2, 122); ctx.fillText('CINEMA', w / 2, 138);
+  }, {srgb: true});
   const flick = 1 + Math.sin(t * 7) * 0.02;
   return (
     <group>

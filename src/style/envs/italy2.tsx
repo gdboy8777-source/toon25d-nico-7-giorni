@@ -63,19 +63,21 @@ export const Bulb: React.FC<{p: V; s?: number; glow?: number}> = ({p, s = 0.1, g
 /* ===================== living props ===================== */
 
 /** a pigeon that pecks (head bob) and shuffles; deterministic per seed */
-export const Pigeon: React.FC<{p: V; seed?: number; rotY?: number; c?: string}> = ({p, seed = 1, rotY = 0, c = '#8c88a8'}) => {
+export const Pigeon: React.FC<{p: V; seed?: number; rotY?: number; c?: string}> = ({p, seed = 1, rotY = 0, c = '#6f6b8c'}) => {
   const {t} = useStage();
   const ph = seed * 1.9;
   const peck = Math.max(0, Math.sin(t * 5.2 + ph)) ** 6; // quick dips, long pauses
   const hop = Math.max(0, Math.sin(t * 0.9 + ph * 2)) ** 24 * 0.05;
   return (
     <group position={[p[0], p[1] + hop, p[2]]} rotation={[0, rotY + Math.sin(t * 0.4 + ph) * 0.4, 0]}>
-      <Sp p={[0, 0.13, 0]} s={[0.17, 0.11, 0.1]} c={c} />
-      <group position={[0.13, 0.19, 0]} rotation={[0, 0, -peck * 0.9]}>
-        <Sp p={[0.03, 0.04, 0]} s={[0.055, 0.055, 0.055]} c="#5e5a7c" />
-        <Bx p={[0.1, 0.03, 0]} s={[0.05, 0.015, 0.02]} c="#e0a060" />
+      {/* v22 CRIT-P9: round body + round head read as a POTATO at wide scale — slimmer body, raised neck, darker plumage for contrast */}
+      <Sp p={[-0.01, 0.135, 0]} s={[0.19, 0.085, 0.085]} c={c} />
+      <Bx p={[0.13, 0.21, 0]} s={[0.045, 0.12, 0.045]} c={c} rot={[0, 0, -0.3]} />
+      <group position={[0.16, 0.28, 0]} rotation={[0, 0, -peck * 0.9]}>
+        <Sp p={[0.03, 0.03, 0]} s={[0.05, 0.05, 0.05]} c="#4d4968" />
+        <Bx p={[0.1, 0.02, 0]} s={[0.05, 0.015, 0.02]} c="#e0a060" />
       </group>
-      <Bx p={[-0.17, 0.13, 0]} s={[0.13, 0.02, 0.07]} c="#6d6990" rot={[0, 0, 0.3]} />
+      <Bx p={[-0.21, 0.15, 0]} s={[0.16, 0.018, 0.06]} c="#565272" rot={[0, 0, 0.32]} />
       <Bx p={[0.02, 0.03, 0.03]} s={[0.012, 0.06, 0.012]} c="#c47a6a" />
       <Bx p={[0.02, 0.03, -0.03]} s={[0.012, 0.06, 0.012]} c="#c47a6a" />
     </group>

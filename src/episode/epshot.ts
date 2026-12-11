@@ -208,14 +208,17 @@ export function epShot(c: EpCtx): any {
     const nd = Math.max(0.6, Math.min(1.2, dur / 4));
     const refl: P2 = [0, -3.85];
     // camera = Nico's own eye line facing the mirror: the reflection is never hidden by a foreground head (physically correct POV)
-    const a: CamKey = {pos: [0.06 * side, 1.55, b.close ? -0.7 : 0.4], look: [0, 1.53, -3.85], fov: b.close ? 21 : 24};
+    // v22 CRIT-P7: the old fov 21/24 framing left 60% empty tiles and a tiny reflection at the story's BIGGEST beats. The mirror now
+    // fills with head+chest (or face on the close variants); `blinks: []` keeps the eyes OPEN through the reveal (a random blink used
+    // to land on the shock frame = "ti blocchi" with closed eyes).
+    const a: CamKey = {pos: [0.06 * side, 1.55, b.close ? -1.3 : -0.3], look: [0, 1.53, -3.85], fov: b.close ? 17 : 19};
     const shared = {seed, y: undefined as number | undefined};
     void shared; void nd;
     return {
       ...c.base, ...c.whip,
       cam: {a, b: c.pushed(a, c.push * 0.6), handheld: 0.25, dof: 18, focus: [{t: 0, p: [refl[0], 1.55, refl[1]]}]},
       actors: [
-        c.subjActor(refl, {y: undefined, legs: false, flip: true, facing: -0.12 * side, ...hold, light: {shadeAmt: 0.22}}),
+        c.subjActor(refl, {y: undefined, legs: false, flip: true, facing: -0.12 * side, blinks: [], ...hold, light: {shadeAmt: 0.22}}),
       ],
     };
   }

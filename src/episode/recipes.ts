@@ -81,7 +81,9 @@ function groupsAt(seed: number, centers: Array<[number, number]>, pool: string[]
         // v21 A4: a trailing comment used to swallow `res` + `seed` on this line — every group member rendered with the SAME seed
         // (identical blink/breath phase = "school-photo lineup" statues) and the shared low res. Restored.
         res: 0.34, seed: seed + g * 5 + k,
-        face: K(faceKeys), facing: sgn * (0.5 + r() * 0.3), lookX: K(gl), arms: K(armKeys), tilt: K(tilt),
+        face: K(faceKeys),
+        // v22 CRIT-P8: even staggered groups read as a LINEUP when everyone faces the lens — 1 in 4 turns near-profile/back now
+        facing: r() < 0.25 ? sgn * (1.15 + r() * 0.5) : sgn * (0.5 + r() * 0.4), lookX: K(gl), arms: K(armKeys), tilt: K(tilt),
         talk: mine.map(([a0, a1]) => [a0, a1] as [number, number]),
         ...opts,
       });

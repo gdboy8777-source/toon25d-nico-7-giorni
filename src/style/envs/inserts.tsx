@@ -276,6 +276,14 @@ export const Stadium: React.FC<{count?: number; seed?: number}> = ({count = 420,
     }
     return out;
   }, [count, seed]);
+  // v22 CRIT-P12: a sharp silhouette arc near the focus plane — the bokeh field alone read as floating BUBBLES, not people
+  const sil = useMemo(() => {
+    const r = rng(seed * 77 + 3);
+    return Array.from({length: 26}, (_, i) => {
+      const a = -0.55 + (i / 25) * 1.1, R = 4.5 + r() * 1.2;
+      return {x: Math.sin(a) * R, z: -Math.cos(a) * R * 0.95 - 2.5, s: 0.82 + r() * 0.3};
+    });
+  }, [seed]);
   useLayoutEffect(() => {
     const m = new THREE.Object3D(), c = new THREE.Color();
     data.forEach((d, i) => {
@@ -287,6 +295,13 @@ export const Stadium: React.FC<{count?: number; seed?: number}> = ({count = 420,
   }, [data]);
   return (
     <group>
+      {/* v22 CRIT-P12: dark head+shoulder silhouettes on the near arc = a legible crowd layer behind the bokeh */}
+      {sil.map((d, i) => (
+        <group key={i} position={[d.x, 0, d.z]}>
+          <mesh geometry={bg} position={[0, 0.2 * d.s, -0.01]} scale={[0.95 * d.s, 0.68 * d.s, 1]}><meshBasicMaterial color="#20244a" toneMapped={false} /></mesh>
+          <mesh geometry={hg} position={[0, 0.62 * d.s, 0]} scale={[0.5 * d.s, 0.5 * d.s, 1]}><meshBasicMaterial color="#20244a" toneMapped={false} /></mesh>
+        </group>
+      ))}
       <instancedMesh ref={bodies} args={[bg, undefined, data.length]}><meshBasicMaterial toneMapped={false} side={THREE.DoubleSide} /></instancedMesh>
       <instancedMesh ref={heads} args={[hg, undefined, data.length]}><meshBasicMaterial toneMapped={false} side={THREE.DoubleSide} /></instancedMesh>
       {/* the film's metaphor: a gold timer-orb floating over some of the heads (bokeh once the DOF blurs them) */}
