@@ -92,3 +92,24 @@ add a lot.
 
 QA state: measure gates PASS (warm 3.0 % / cool 26 % / green 0.2 % / V 0.372), tsc + lint green,
 1080p pipeline validated (16 shards, ~35 min wall clock).
+
+---
+
+# ✅ FIX STATUS (v21 round 1 — commits d9f7cc2 + 4517924)
+
+| # | Fix | Commit detail | Verified |
+|---|-----|--------------|----------|
+| 1 | **A1 insert camera** | per-kind lens in `insertShot`: phone y0.46/fov26 · watch y0.5/fov26 · case y0.66/fov30 · notebook kept · board y-z1.02/fov30 | f0477 phone fills ~65% (was ~25%) ✓ |
+| 2 | **A4 party crowd** | root cause: a trailing comment in `groupsAt` swallowed `res`+`seed` (identical clone crowd = photo lineup) — restored; fillCrowd band pick randomized (no more depth rows) | f0065 varied depth/poses ✓ |
+| 3 | **A2 grimace mouth** | hard-cornered trapezoid → `roundRect` r6 (talkMouth grimace/clench) | f13020 no more black square ✓ |
+| 4 | **A3 board insert** | chartTex lighter slate #252c5e + 72px title + 42px sub + stronger grid; tighter frontal cam | f14369 "ATTENZIONE" readable ✓ |
+| 5 | **A5 fg head** | OTS head moved to frame edge (rel −1.35·side) + depth clamp ≥2.6 m from lens (was 0.27 m off-axis = blur ball dead centre) | f10740 edge-cut OTS ✓ |
+| 6 | **A7 lavagna** | Dante 46px (was 34), one clean formula line, 12 dust smears (was 40) | visible in f18720 classroom ✓ |
+| 7 | **A8 watch** | book-slab → slim strap bands + buckle + raised 3.4 cm dial | with A1 lens ✓ |
+| 8 | **insert variety** | story-motivated swaps: b156 watch→notebook (Sofia's line documented on the page), b241 watch→window ("non vi parlate più" = rain-window silence), b86 writing→window. Watch pair b18/b97 kept as the time motif | f12600 notebook swap ✓ |
+| 9 | **music bed** | `sfx/music_pad.wav` — 32 s 4-chord pad loop (Am–F–C–G), mix 0.035, hard-capped by the 0.1-of-narration law, 2 s fade-in / 3 s fade-out | audio-only (typechecked) |
+
+**Not done (needs narration regen):** Italian sprinkles ("in direct", "verifica") — text changes would desync the existing
+narration.wav; fold into the next narration pass. **A6** (top-edge head cuts in wide shots) judged borderline-stylistic, left as-is.
+
+Before/after sheets: `docs/compare_v21/fixcmp1.jpg`, `fixcmp2.jpg`.
