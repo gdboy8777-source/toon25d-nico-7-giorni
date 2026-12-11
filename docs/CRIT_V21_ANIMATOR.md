@@ -126,3 +126,26 @@ would sell "whole school" instantly.
 8. **P9–P12** polish
 
 Evidence: `out/crit/crit_sheet1..6.jpg`, `zoom_piazza_feet.png`, `zoom_f20601_text2.png`.
+
+---
+
+# ✅ FIX STATUS (v22 — commit aade377)
+
+| # | Fix | Evidence (roastcmp sheets) |
+|---|-----|---------------------------|
+| P1 | transformation delta: nicoBefore (dull skin, flat brow, puffy, wide head, small eyes) vs nicoAfter (warm luminous skin, arched brows 1.45, sharp jaw+cheekbone, sparkle, narrow head) + amplified eggPts jaw geometry | f17600 vs f0249 — `p1_facecheck.jpg`: hair+brows+head-width+sparkle now read at a glance ✓ |
+| P2 | per-look eye W/H + head W (hash-derived, stable per look) + nose hint on every non-minimal face | f18480 crowd faces differ ✓ |
+| P3 | warm skin ladder (6 tones, hash-derived) replaces paper-white; hardcoded lavender edge `#c9c3e2` → warm shade | f0249/f20601 warmer faces ✓ (night tint still cool by design) |
+| P4 | fg decor props (football z2.4→0.9, sneakers 2.6→1.3, shelf 1.9→1.15) out of the lens-hugging zone; OTS back-head gets ears + cool rim light | f2800 blobs GONE ✓ / f13130 ball has rim+ear ✓ |
+| P5 | spiky hair: 9 giant spikes (HR+62) → 13 short (HR+26) — no more paper crowns | f18480 middle boy ✓ |
+| P6 | designed posters (gig flyer "I RAGAZZI DELLA NOTTE", Azzurri scudetto, cinema manifesto) replace circle/triangle placeholders | f2580/f2800 walls ✓ |
+| P7 | mirror fov 21/24→17/19 + camera moved in — reflection fills the frame; `blinks: []` keeps eyes open through reveals | f17600 face-filling reveal ✓ |
+| P8 | groupsAt facing: 1 in 4 turns near-profile/back (was all facing lens) | f14800 piazza mixed ✓ |
+| P9 | pigeon: slimmer body + raised neck + darker plumage (was potato at wide) | f14800 ✓ |
+| P10 | bunting: pennant flags (was rot-π/4 floating diamonds) | f0249 ✓ |
+| P11 | lavagna Dante 46→36px — wides no longer cut it mid-word | f20601 ✓ |
+| P12 | stadium: 26 dark head+shoulder silhouettes on the near arc behind the bokeh | f8330 ✓ |
+
+Notes: b42's closed groggy eyes are the `sleepy` emotion (he just woke) — kept. The OTS ball is improved
+(rim+ear) but still large by design (over-the-shoulder); its inner detail stays soft under DOF.
+Before/after: `docs/compare_v22/roastcmp1..3.jpg`, `p1_facecheck.jpg`.
